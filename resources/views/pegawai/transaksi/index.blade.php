@@ -17,8 +17,8 @@
         <div class="panel-title">1. Metode Pembayaran</div>
         <div class="two-col">
             <div>
-                <label style="display:flex;gap:.6rem;align-items:center;font-size:.88rem;cursor:pointer;margin-bottom:1rem">
-                    <input type="checkbox" name="tunai_aktif" value="1" {{ old('tunai_aktif', $pengaturan->tunai_aktif) ? 'checked' : '' }} style="width:18px;height:18px;accent-color:var(--red)">
+                <label class="checkbox-row" style="margin-bottom:1rem">
+                    <input type="checkbox" name="tunai_aktif" value="1" {{ old('tunai_aktif', $pengaturan->tunai_aktif) ? 'checked' : '' }}>
                     <strong>Tunai (cash) aktif</strong>
                 </label>
                 <div class="form-group">
@@ -47,8 +47,8 @@
         <div class="panel-title">2. Pengiriman &amp; Ambil di Toko</div>
         <div class="two-col">
             <div>
-                <label style="display:flex;gap:.6rem;align-items:center;font-size:.88rem;cursor:pointer;margin-bottom:1rem">
-                    <input type="checkbox" name="pengiriman_aktif" value="1" {{ old('pengiriman_aktif', $pengaturan->pengiriman_aktif) ? 'checked' : '' }} style="width:18px;height:18px;accent-color:var(--red)">
+                <label class="checkbox-row" style="margin-bottom:1rem">
+                    <input type="checkbox" name="pengiriman_aktif" value="1" {{ old('pengiriman_aktif', $pengaturan->pengiriman_aktif) ? 'checked' : '' }}>
                     <strong>Layanan pengiriman aktif</strong>
                 </label>
                 <div class="form-group">
@@ -62,8 +62,8 @@
                 </div>
             </div>
             <div>
-                <label style="display:flex;gap:.6rem;align-items:center;font-size:.88rem;cursor:pointer;margin-bottom:1rem">
-                    <input type="checkbox" name="ambil_di_toko_aktif" value="1" {{ old('ambil_di_toko_aktif', $pengaturan->ambil_di_toko_aktif) ? 'checked' : '' }} style="width:18px;height:18px;accent-color:var(--red)">
+                <label class="checkbox-row" style="margin-bottom:1rem">
+                    <input type="checkbox" name="ambil_di_toko_aktif" value="1" {{ old('ambil_di_toko_aktif', $pengaturan->ambil_di_toko_aktif) ? 'checked' : '' }}>
                     <strong>Ambil di toko aktif</strong>
                 </label>
                 <div class="form-group">

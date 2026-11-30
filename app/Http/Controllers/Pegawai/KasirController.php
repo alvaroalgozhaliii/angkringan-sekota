@@ -19,13 +19,15 @@ class KasirController extends PegawaiController
     public function store(Request $request, PesananService $service)
     {
         $data = $request->validate([
-            'nama_pelanggan' => 'nullable|string|max:100',
-            'nomor_wa' => 'nullable|string|max:30',
+            'nama_pelanggan' => 'required|string|max:100',
+            'nomor_wa' => 'required|string|max:30',
             'catatan' => 'nullable|string|max:500',
             'items' => 'required|string',
             'metode_pembayaran' => 'required|in:tunai,qris',
             'uang_diterima' => 'required|numeric|min:0',
         ], [
+            'nama_pelanggan.required' => 'Nama pelanggan wajib diisi.',
+            'nomor_wa.required' => 'Nomor WhatsApp wajib diisi.',
             'items.required' => 'Pilih minimal satu menu.',
             'metode_pembayaran.required' => 'Metode pembayaran wajib dipilih.',
             'uang_diterima.required' => 'Nominal uang diterima wajib diisi.',

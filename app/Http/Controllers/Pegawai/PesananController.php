@@ -6,8 +6,8 @@ use App\Models\PengaturanTransaksi;
 use App\Models\Transaksi;
 use App\Services\PesananService;
 use App\Support\OrderStatus;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class PesananController extends PegawaiController
@@ -26,8 +26,11 @@ class PesananController extends PegawaiController
                     ->orWhere('no_telepon_pelanggan', 'like', "%{$keyword}%");
             });
         }
-        if ($request->filled('status') && array_key_exists($request->status, OrderStatus::labels())) {
-            $query->where('status', $request->status);
+        if ($request->filled('status') && is_string($request->status)) {
+            $statuses = OrderStatus::grupStatus()[$request->status] ?? null;
+            if ($statuses !== null) {
+                $query->whereIn('status', $statuses);
+            }
         }
         if ($request->filled('grup') && is_string($request->grup)) {
             $statuses = OrderStatus::grupAntrean()[$request->grup] ?? null;
@@ -41,11 +44,12 @@ class PesananController extends PegawaiController
         if ($request->filled('sumber') && in_array($request->sumber, ['website', 'kasir'], true)) {
             $query->where('sumber', $request->sumber);
         }
-        if ($request->filled('tanggal_mulai')) {
-            $query->whereDate('created_at', '>=', Carbon::parse($request->tanggal_mulai)->toDateString());
+        $bulan = (int) $request->bulan;
+        if ($bulan >= 1 && $bulan <= 12) {
+            $query->whereMonth('created_at', $bulan);
         }
-        if ($request->filled('tanggal_akhir')) {
-            $query->whereDate('created_at', '<=', Carbon::parse($request->tanggal_akhir)->toDateString());
+        if ($request->filled('tahun')) {
+            $query->whereYear('created_at', (int) $request->tahun);
         }
 
         $prioritas = [
@@ -63,9 +67,23 @@ class PesananController extends PegawaiController
             ->paginate(15)
             ->withQueryString();
 
+        $driver = DB::connection()->getDriverName();
+        $tahun = Transaksi::whereNotNull('created_at')
+            ->when($driver === 'sqlite', function ($q) {
+                $q->selectRaw("DISTINCT CAST(strftime('%Y', created_at) AS INTEGER) as tahun");
+            }, function ($q) {
+                $q->selectRaw('DISTINCT YEAR(created_at) as tahun');
+            })
+            ->orderByDesc('tahun')
+            ->pluck('tahun')
+            ->push(now()->year)
+            ->unique()
+            ->sortDesc()
+            ->values();
+
         return view('pegawai.pesanan.index', [
             'pesanan' => $pesanan,
-            'statusList' => OrderStatus::labels(),
+            'tahun' => $tahun,
         ]);
     }
 

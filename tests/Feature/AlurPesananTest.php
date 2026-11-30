@@ -66,6 +66,7 @@ class AlurPesananTest extends TestCase
         $response = $this->post('/pesanan', [
             'nama_pengirim' => 'Pelanggan Test',
             'nomor_wa' => '0812-3456-7890',
+            'catatan' => '*PESANAN ANGKRINGAN SEKOTA*',
             'items' => json_encode([['id' => $produk->id, 'qty' => 2]]),
             'metode_pembayaran' => 'qris',
             'metode_pengambilan' => 'ambil_di_toko',
@@ -76,6 +77,7 @@ class AlurPesananTest extends TestCase
         $nomor = $response->json('nomor_transaksi');
         $transaksi = Transaksi::where('nomor_transaksi', $nomor)->firstOrFail();
 
+        $this->assertNull($transaksi->catatan);
         $this->assertSame(OrderStatus::MENUNGGU_VERIFIKASI, $transaksi->status);
         $this->assertSame('website', $transaksi->sumber);
         $this->assertNotNull($transaksi->batas_bayar_at);
@@ -86,11 +88,14 @@ class AlurPesananTest extends TestCase
 
         $this->get('/cek-pesanan?nomor='.$nomor)
             ->assertOk()
-            ->assertSee('Lacak pesanan Anda')
+            ->assertSee('Informasi pesanan')
+            ->assertSee('Nama Pengunjung')
+            ->assertSee('Pelanggan Test')
             ->assertSee('class="stepper"', false)
             ->assertSee('Bukti bayar terkirim')
             ->assertSee('imageLightbox', false)
-            ->assertDontSee('Kirim Bukti Bayar');
+            ->assertDontSee('Kirim Bukti Bayar')
+            ->assertDontSee('Cek Pesanan →');
 
         $pegawai = User::create([
             'name' => 'Pegawai Test',
@@ -98,6 +103,27 @@ class AlurPesananTest extends TestCase
             'password' => 'password',
             'role' => 'pegawai',
         ]);
+
+        $response = $this->actingAs($pegawai)->get('/pegawai/pesanan/'.$transaksi->id)
+            ->assertOk()
+            ->assertSee('Pemrosesan pesanan')
+            ->assertSee('Penyerahan ke pengunjung')
+            ->assertSee('Lihat bukti')
+            ->assertSee('>Tolak<', false)
+            ->assertSee('>Validasi<', false)
+            ->assertSee('formTolakPembayaran', false)
+            ->assertSee('formValidasiPembayaran', false)
+            ->assertDontSee('Detail / Proses');
+
+        $isi = $response->getContent();
+        $this->assertLessThan(strpos($isi, 'formValidasiPembayaran'), strpos($isi, 'formTolakPembayaran'));
+
+        $this->actingAs($pegawai)->get('/pegawai/pesanan')->assertOk()
+            ->assertSee('>Detail<', false)
+            ->assertDontSee('Detail / Proses');
+        $this->actingAs($pegawai)->get('/pegawai/dashboard')->assertOk()
+            ->assertSee('>Detail<', false)
+            ->assertDontSee('Detail / Proses');
 
         $this->actingAs($pegawai)
             ->post('/pegawai/pesanan/'.$transaksi->id.'/verifikasi-qris', ['keputusan' => 'valid'])
@@ -108,6 +134,15 @@ class AlurPesananTest extends TestCase
         $this->assertNotNull($transaksi->disetujui_oleh);
         $this->assertTrue($transaksi->stok_dikurangi);
         $this->assertSame(8, $produk->fresh()->stok);
+
+        $response = $this->actingAs($pegawai)->get('/pegawai/pesanan/'.$transaksi->id)
+            ->assertOk()
+            ->assertSee('>Serahkan<', false)
+            ->assertSee('formSerahkanPesanan', false)
+            ->assertDontSee('>Validasi<', false);
+
+        $isi = $response->getContent();
+        $this->assertLessThan(strpos($isi, 'formSerahkanPesanan'), strpos($isi, 'formTolakPesanan'));
 
         $this->actingAs($pegawai)
             ->post('/pegawai/pesanan/'.$transaksi->id.'/tolak', ['alasan' => 'Menu habis, silakan pesan menu lain.'])
@@ -184,6 +219,14 @@ class AlurPesananTest extends TestCase
         $transaksi->refresh();
         $this->assertSame(OrderStatus::SELESAI, $transaksi->status);
 
+        $this->actingAs($pegawai)->get('/pegawai/pesanan/'.$transaksi->id)
+            ->assertOk()
+            ->assertSee('Pesanan Selesai')
+            ->assertDontSee('Verifikasi Pembayaran')
+            ->assertDontSee('Lihat bukti')
+            ->assertDontSee('>Serahkan<', false)
+            ->assertDontSee('>Tolak<', false);
+
         $this->get('/cek-pesanan?nomor='.$transaksi->nomor_transaksi)
             ->assertOk()
             ->assertSee('Pesanan selesai diserahkan');
@@ -228,6 +271,11 @@ class AlurPesananTest extends TestCase
             'role' => 'pegawai',
         ]);
 
+        $this->actingAs($pegawai)->get('/pegawai/pesanan/'.$transaksi->id)
+            ->assertOk()
+            ->assertSee('>Terima uang<', false)
+            ->assertDontSee('Konfirmasi uang diterima dan mulai proses');
+
         $this->get('/cek-pesanan?nomor='.$transaksi->nomor_transaksi)
             ->assertOk()
             ->assertSee('Pembayaran Tunai')
@@ -269,6 +317,7 @@ class AlurPesananTest extends TestCase
         $this->actingAs($pegawai)
             ->post('/pegawai/kasir', [
                 'nama_pelanggan' => 'Pelanggan Tunai',
+                'nomor_wa' => '081234567890',
                 'items' => json_encode([['id' => $produk->id, 'qty' => 2]]),
                 'metode_pembayaran' => 'tunai',
                 'uang_diterima' => 20000,
@@ -281,6 +330,31 @@ class AlurPesananTest extends TestCase
         $this->assertTrue($transaksi->stok_dikurangi);
         $this->assertSame(4, $produk->fresh()->stok);
         $this->assertEquals(4000, $transaksi->kembalian);
+    }
+
+    public function test_kasir_menolak_pesanan_tanpa_nama_dan_whatsapp(): void
+    {
+        $produk = Produk::create([
+            'nama' => 'Kopi Wajib',
+            'kategori' => 'Minuman',
+            'harga' => 8000,
+            'stok' => 6,
+            'status' => 'tayang',
+        ]);
+
+        $pegawai = User::create([
+            'name' => 'Kasir Wajib',
+            'email' => fake()->unique()->safeEmail(),
+            'password' => 'password',
+            'role' => 'pegawai',
+        ]);
+
+        $this->actingAs($pegawai)
+            ->post('/pegawai/kasir', [
+                'items' => json_encode([['id' => $produk->id, 'qty' => 1]]),
+                'metode_pembayaran' => 'tunai',
+                'uang_diterima' => 10000,
+            ])->assertSessionHasErrors(['nama_pelanggan', 'nomor_wa']);
     }
 
     public function test_owner_dapat_menginput_qris_lewat_pengaturan_transaksi(): void

@@ -43,47 +43,77 @@ final class OrderStatus
         ];
     }
 
+    public static function grupStatus(): array
+    {
+        return [
+            'menunggu' => [
+                self::MENUNGGU_PERSETUJUAN,
+                self::MENUNGGU_PEMBAYARAN,
+                self::MENUNGGU_VERIFIKASI,
+            ],
+            'proses' => [
+                self::DIBAYAR,
+                self::DITERIMA,
+                self::DIPROSES,
+            ],
+            'selesai' => [
+                self::DIKIRIM,
+                self::SIAP_DIAMBIL,
+                self::SELESAI,
+            ],
+        ];
+    }
+
+    public static function grupDariStatus(string $status): ?string
+    {
+        foreach (self::grupStatus() as $grup => $statuses) {
+            if (in_array($status, $statuses, true)) {
+                return $grup;
+            }
+        }
+
+        return null;
+    }
+
     public static function label(string $status): string
     {
-        return self::labels()[$status] ?? ucfirst(str_replace('_', ' ', $status));
+        $grup = self::grupDariStatus($status);
+
+        if ($grup !== null) {
+            return ucfirst($grup);
+        }
+
+        return match ($status) {
+            self::DIBATALKAN, 'batal' => 'Dibatalkan',
+            self::KEDALUWARSA => 'Kedaluwarsa',
+            default => self::labels()[$status] ?? ucfirst(str_replace('_', ' ', $status)),
+        };
     }
 
     public static function badge(string $status): string
     {
         return match ($status) {
-            self::MENUNGGU_PERSETUJUAN => 'purple',
-            self::MENUNGGU_PEMBAYARAN, self::MENUNGGU_VERIFIKASI => 'warning',
-            self::DIBAYAR => 'info',
-            self::DITERIMA, self::DIPROSES, self::DIKIRIM, self::SIAP_DIAMBIL => 'primary',
-            self::SELESAI => 'success',
-            default => 'danger',
+            self::DIBATALKAN, 'batal', self::KEDALUWARSA => 'danger',
+            default => match (self::grupDariStatus($status)) {
+                'menunggu' => 'warning',
+                'proses' => 'primary',
+                'selesai' => 'success',
+                default => 'gray',
+            },
         };
     }
 
     public static function grupAntrean(): array
     {
-        return [
-            'menunggu_konfirmasi' => [
-                self::MENUNGGU_PERSETUJUAN,
-                self::MENUNGGU_PEMBAYARAN,
-                self::MENUNGGU_VERIFIKASI,
-            ],
-            'dalam_proses' => [
-                self::DIBAYAR,
-                self::DITERIMA,
-                self::DIPROSES,
-                self::DIKIRIM,
-            ],
-            'siap_diambil' => [self::SIAP_DIAMBIL],
-        ];
+        return self::grupStatus();
     }
 
     public static function labelGrupAntrean(string $grup): ?string
     {
         return [
-            'menunggu_konfirmasi' => 'Menunggu konfirmasi',
-            'dalam_proses' => 'Dalam proses',
-            'siap_diambil' => 'Siap diambil',
+            'menunggu' => 'Menunggu',
+            'proses' => 'Proses',
+            'selesai' => 'Selesai',
         ][$grup] ?? null;
     }
 

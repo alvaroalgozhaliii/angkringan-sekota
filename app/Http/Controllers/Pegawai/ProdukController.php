@@ -32,17 +32,14 @@ class ProdukController extends PegawaiController
         }
 
         $produk = $query->orderBy('urutan')->orderBy('id')->paginate(15)->withQueryString();
-        $edit = null;
-        if ($request->filled('edit')) {
-            $edit = Produk::find($request->integer('edit'));
-        }
 
-        return view('pegawai.produk.index', compact('produk', 'edit'));
+        return view('pegawai.produk.index', compact('produk'));
     }
 
     public function store(Request $request)
     {
         $data = $this->validasi($request);
+        $data['urutan'] = 0;
         $data['gambar'] = $request->hasFile('gambar')
             ? UploadGambar::simpan($request->file('gambar'), 'produk')
             : null;
@@ -59,7 +56,7 @@ class ProdukController extends PegawaiController
 
     public function update(Request $request, Produk $produk)
     {
-        $data = $this->validasi($request, $produk->id);
+        $data = $this->validasi($request);
         $sebelum = $this->ringkas($produk);
         $gambarLama = null;
 
@@ -124,7 +121,7 @@ class ProdukController extends PegawaiController
         return back()->with('success', 'Tanda best seller berhasil diubah.');
     }
 
-    private function validasi(Request $request, ?int $id = null): array
+    private function validasi(Request $request): array
     {
         $data = $request->validate([
             'nama' => 'required|string|max:255',
@@ -132,7 +129,6 @@ class ProdukController extends PegawaiController
             'harga' => 'required|numeric|min:0|max:999999999',
             'stok' => 'required|integer|min:0|max:999999',
             'status' => 'required|in:tayang,aktif,nonaktif',
-            'urutan' => 'nullable|integer|min:0|max:999',
             'deskripsi' => 'nullable|string|max:2000',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:'.UploadGambar::UKURAN_MAKSIMAL,
         ], [
@@ -149,7 +145,6 @@ class ProdukController extends PegawaiController
             'gambar.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
 
-        $data['urutan'] = $data['urutan'] ?? 0;
         $data['kategori'] = trim((string) ($data['kategori'] ?? '')) ?: 'Lainnya';
 
         return $data;

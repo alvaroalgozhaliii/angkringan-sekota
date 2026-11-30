@@ -9,28 +9,14 @@
         <div class="page-sub">Ringkasan operasional dan pesanan Angkringan Sekota hari ini.</div>
     </div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-        <a href="{{ route('pegawai.kasir.index') }}" class="btn-sm btn-red">Buka Kasir</a>
         <a href="{{ route('home') }}" target="_blank" rel="noopener" class="btn-sm btn-white">Lihat web publik</a>
     </div>
 </div>
 
 @include('partials.ringkasan-dashboard', ['ruteAntrian' => 'pegawai.pesanan.index'])
 
-<div class="two-col" style="margin-bottom:1.5rem">
-    <div class="panel">
-        <h2 class="panel-title">Aksi Cepat Operasional</h2>
-        <div class="btn-row">
-            <a href="{{ route('pegawai.kasir.index') }}" class="btn-sm btn-lg btn-red">Buka Kasir</a>
-            <a href="{{ route('pegawai.pesanan.index') }}" class="btn-sm btn-lg btn-white">Pesanan dan Pembayaran</a>
-            <a href="{{ route('pegawai.produk.index') }}" class="btn-sm btn-lg btn-white">Produk dan Stok</a>
-            <a href="{{ route('pegawai.konten.index') }}" class="btn-sm btn-lg btn-white">Tampilan Website</a>
-        </div>
-        <div class="divider"></div>
-        <div class="hint">Transaksi kasir hari ini: {{ $transaksiHariIniCount }}. Ketuk menu di atas untuk mengelola transaksi, pesanan pelanggan, atau stok menu.</div>
-    </div>
-
-    <div class="panel">
-        <div class="panel-title-row">
+<div class="panel" style="margin-bottom:1.5rem">
+    <div class="panel-title-row">
             <h2 class="panel-title" style="margin-bottom:0;border:none;padding-bottom:0">Peringatan Stok Menipis ({{ $stokMenipisCount }})</h2>
             <a href="{{ route('pegawai.produk.index', ['stok_menipis' => 1]) }}" class="action-link">Lihat semua</a>
         </div>
@@ -50,8 +36,7 @@
                     </div>
                 @endforeach
             </div>
-        @endif
-    </div>
+    @endif
 </div>
 
 <div class="panel">
@@ -83,12 +68,12 @@
                         <td>{{ $item->formatted_total }}</td>
                         <td><span class="badge badge-{{ \App\Support\OrderStatus::badge($item->status) }}">{{ $item->status_label }}</span></td>
                         <td>
-                            <a href="{{ route('pegawai.pesanan.show', $item) }}" class="action-link">Detail / Proses</a>
+                            <a href="{{ route('pegawai.pesanan.show', $item) }}" class="btn-sm btn-outline-red">Detail</a>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" style="text-align:center;color:var(--muted);padding:1.5rem">Belum ada pesanan masuk. Buka Kasir untuk membuat transaksi.</td>
+                        <td colspan="6" style="text-align:center;color:var(--muted);padding:1.5rem">Belum ada pesanan masuk.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -8,13 +8,13 @@
         <div class="page-title">{{ $transaksi->nomor_transaksi }}</div>
         <div class="page-sub">Dipesan {{ $transaksi->formatted_tanggal_waktu }} • {{ $transaksi->nama_pelanggan ?: 'Pelanggan' }}</div>
     </div>
-    <a href="{{ route('pegawai.pesanan.index') }}" class="btn-sm btn-white">← Kembali</a>
+    <a href="{{ route('pegawai.pesanan.index') }}" class="btn-sm btn-white">Kembali</a>
 </div>
 
 <div class="two-col">
     <div class="panel">
         <div class="panel-title">Ringkasan Pesanan</div>
-        <table>
+        <table class="summary-stack">
             <tbody>
                 <tr><th>Status</th><td><span class="badge badge-{{ \App\Support\OrderStatus::badge($transaksi->status) }}">{{ $transaksi->status_label }}</span></td></tr>
                 <tr><th>Sumber</th><td>{{ $transaksi->sumber_label }}</td></tr>
@@ -24,7 +24,7 @@
                 @if($transaksi->alamat_pengiriman)<tr><th>Alamat</th><td>{{ $transaksi->alamat_pengiriman }}</td></tr>@endif
                 <tr><th>WhatsApp</th><td>
                     {{ $transaksi->no_telepon_pelanggan ?: '-' }}
-                    @if($transaksi->linkWhatsapp()) <a class="link-wa" href="{{ $transaksi->linkWhatsapp() }}" target="_blank" rel="noopener">Chat WA ↗</a>@endif
+                    @if($transaksi->linkWhatsapp()) <a class="link-wa" href="{{ $transaksi->linkWhatsapp() }}" target="_blank" rel="noopener">Chat WA</a>@endif
                 </td></tr>
                 <tr><th>Batas bayar</th><td>{{ $transaksi->batas_bayar_at?->translatedFormat('d M Y, H:i') ?: '-' }}</td></tr>
                 <tr><th>Uang diterima</th><td>{{ $transaksi->formatted_uang_diterima }}</td></tr>
@@ -58,10 +58,7 @@
         @php
             $status = $transaksi->status;
             $tahapSaatIni = \App\Support\OrderStatus::tahapPublik($status);
-            $tahapList = [
-                ['Pemrosesan pesanan', 'Validasi pembayaran otomatis memulai tahap ini.'],
-                ['Penyerahan ke pengunjung', 'Pesanan diserahkan dan dinyatakan selesai.'],
-            ];
+            $langkahLabel = ['Pemrosesan pesanan', 'Penyerahan ke pengunjung'];
             $bolehTolak = in_array($status, [
                 \App\Support\OrderStatus::MENUNGGU_PERSETUJUAN,
                 \App\Support\OrderStatus::MENUNGGU_PEMBAYARAN,
@@ -75,77 +72,76 @@
 
         <div class="panel">
             <div class="panel-title">Tahap Pesanan</div>
-            <div class="hint" style="margin-bottom:.9rem">Validasi pembayaran otomatis memulai Pemrosesan. Pegawai hanya perlu melakukan Penyerahan ke pengunjung.</div>
-            @foreach($tahapList as $index => $tahap)
-                @php
-                    $selesai = $index < $tahapSaatIni;
-                    $aktif = $index === $tahapSaatIni;
-                    $warna = $selesai ? '#16A34A' : ($aktif ? '#DC2626' : '#D1D5DB');
-                @endphp
-                <div style="display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--border)">
-                    <span style="flex:0 0 28px;height:28px;border-radius:50%;background:{{ $warna }};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem">{{ $selesai ? 'OK' : $index + 1 }}</span>
-                    <div>
-                        <strong style="font-size:.85rem">{{ $tahap[0] }}</strong>
-                        <div class="hint">{{ $tahap[1] }}</div>
-                        @if($aktif)<div class="hint" style="color:#DC2626;font-weight:600">Tahap saat ini</div>@endif
+            <div class="stepper">
+                @foreach($langkahLabel as $index => $label)
+                    <div class="step @if($index < $tahapSaatIni) done @endif @if($index === $tahapSaatIni) active @endif">
+                        <span class="step-line"></span>
+                        <div class="step-dot">{{ $index < $tahapSaatIni ? 'OK' : $index + 1 }}</div>
+                        <div class="step-label">{{ $label }}</div>
                     </div>
-                </div>
-            @endforeach
-
-            @if($tahapanBerikutnya === \App\Support\OrderStatus::SELESAI)
-                <div class="divider"></div>
-                <form method="POST" action="{{ route('pegawai.pesanan.serahkan', $transaksi) }}" onsubmit="return confirm('Pesanan sudah diserahkan ke pengunjung?')">
-                    @csrf
-                    <button class="btn-sm btn-lg btn-green">Serahkan ke pengunjung</button>
-                </form>
-            @endif
+                @endforeach
+            </div>
 
             @if($bolehTolak)
-                <form method="POST" action="{{ route('pegawai.pesanan.tolak', $transaksi) }}" onsubmit="return confirm('Tolak pesanan ini? Pelanggan akan mendapat notifikasi alasan.')" style="margin-top:.75rem">
+                <form id="formTolakPesanan" method="POST" action="{{ route('pegawai.pesanan.tolak', $transaksi) }}" onsubmit="return confirm('Tolak pesanan ini? Pelanggan akan mendapat notifikasi alasan.')">
                     @csrf
                     <div class="form-group">
                         <label class="form-label" for="alasan_tahapan">Alasan penolakan</label>
                         <textarea id="alasan_tahapan" name="alasan" class="form-control" rows="2" minlength="5" maxlength="500" required placeholder="Contoh: Menu habis, silakan pesan menu lain."></textarea>
                     </div>
-                    <button class="btn-sm btn-lg btn-red">Tolak pesanan</button>
                 </form>
+            @endif
+
+            @if($tahapanBerikutnya === \App\Support\OrderStatus::SELESAI)
+                <form id="formSerahkanPesanan" class="action-form" method="POST" action="{{ route('pegawai.pesanan.serahkan', $transaksi) }}" onsubmit="return confirm('Pesanan sudah diserahkan ke pengunjung?')">
+                    @csrf
+                </form>
+            @endif
+
+            @if($bolehTolak || $tahapanBerikutnya === \App\Support\OrderStatus::SELESAI)
+                <div class="action-pair">
+                    @if($bolehTolak)<button class="btn-sm btn-red" type="submit" form="formTolakPesanan">Tolak</button>@endif
+                    @if($tahapanBerikutnya === \App\Support\OrderStatus::SELESAI)<button class="btn-sm btn-green" type="submit" form="formSerahkanPesanan">Serahkan</button>@endif
+                </div>
             @endif
         </div>
 
         <div class="panel">
-            <div class="panel-title">Verifikasi Pembayaran</div>
-            @if($transaksi->metode_pembayaran === 'qris')
-                <div class="hint" style="margin-bottom:.75rem">Periksa gambar bukti transfer, nominal, waktu transaksi, dan nama merchant QRIS sebelum memproses pesanan.</div>
+            <div class="panel-title">{{ $status === \App\Support\OrderStatus::SELESAI ? 'Pesanan Selesai' : 'Verifikasi Pembayaran' }}</div>
+            @if($status === \App\Support\OrderStatus::SELESAI)
+                <div><span class="badge badge-success">Selesai</span></div>
+                <div class="hint">Selesai {{ $transaksi->status_updated_at?->translatedFormat('d M Y, H:i') ?: '-' }}</div>
+            @elseif($transaksi->metode_pembayaran === 'qris')
+                <div class="hint" style="margin-bottom:.75rem">Periksa bukti transfer, nominal, waktu transaksi, dan merchant sebelum memvalidasi.</div>
                 @if($transaksi->bukti_pembayaran)
-                    <a href="{{ $transaksi->bukti_url }}" target="_blank" rel="noopener">
-                        <img src="{{ $transaksi->bukti_url }}" alt="Bukti bayar QRIS" class="thumb-lg" style="max-height:340px;object-fit:contain">
-                    </a>
-                    <div class="hint">Klik gambar untuk memperbesar. Merchant: {{ $pengaturan->qris_nama_merchant ?: '-' }}</div>
+                    <a class="btn-sm btn-outline-red proof-link" href="{{ $transaksi->bukti_url }}" target="_blank" rel="noopener">Lihat bukti</a>
+                    <div class="hint">Merchant: {{ $pengaturan->qris_nama_merchant ?: '-' }}</div>
                 @else
                     <div class="hint">Pelanggan belum mengunggah bukti bayar.</div>
                 @endif
 
-                @if($transaksi->status === \App\Support\OrderStatus::MENUNGGU_VERIFIKASI)
-                    <div class="divider"></div>
-                    <form method="POST" action="{{ route('pegawai.pesanan.verifikasiQris', $transaksi) }}" onsubmit="return confirm('Validasi pembayaran ini? Stok akan dikurangi otomatis.')">
-                        @csrf
-                        <input type="hidden" name="keputusan" value="valid">
-                        <button class="btn-sm btn-lg btn-green">Validasi bukti dan mulai proses</button>
-                    </form>
-                    <form method="POST" action="{{ route('pegawai.pesanan.verifikasiQris', $transaksi) }}" onsubmit="return confirm('Tolak pembayaran ini? Pelanggan harus mengunggah ulang bukti bayar.')" style="margin-top:.75rem">
+                @if($status === \App\Support\OrderStatus::MENUNGGU_VERIFIKASI)
+                    <form id="formTolakPembayaran" method="POST" action="{{ route('pegawai.pesanan.verifikasiQris', $transaksi) }}" onsubmit="return confirm('Tolak pembayaran ini? Pelanggan harus mengunggah ulang bukti bayar.')">
                         @csrf
                         <input type="hidden" name="keputusan" value="tolak">
                         <div class="form-group">
                             <label class="form-label" for="alasan">Alasan penolakan</label>
                             <textarea id="alasan" name="alasan" class="form-control" rows="2" minlength="5" maxlength="500" required placeholder="Contoh: Bukti bayar buram, tidak terlihat nominalnya."></textarea>
                         </div>
-                        <button class="btn-sm btn-lg btn-red">✕ Tolak pembayaran</button>
                     </form>
+                    <form id="formValidasiPembayaran" class="action-form" method="POST" action="{{ route('pegawai.pesanan.verifikasiQris', $transaksi) }}" onsubmit="return confirm('Validasi pembayaran ini? Stok akan dikurangi otomatis.')">
+                        @csrf
+                        <input type="hidden" name="keputusan" value="valid">
+                    </form>
+                    <div class="action-pair">
+                        <button class="btn-sm btn-red" type="submit" form="formTolakPembayaran">Tolak</button>
+                        <button class="btn-sm btn-green" type="submit" form="formValidasiPembayaran">Validasi</button>
+                    </div>
                 @endif
             @else
                 <div class="hint">Syarat: {{ $pengaturan->tunai_syarat ?: '-' }}</div>
                 <div class="hint">Instruksi: {{ $pengaturan->tunai_instruksi ?: '-' }}</div>
-                @if(in_array($transaksi->status, [\App\Support\OrderStatus::MENUNGGU_PEMBAYARAN, \App\Support\OrderStatus::MENUNGGU_VERIFIKASI], true))
+                @if(in_array($status, [\App\Support\OrderStatus::MENUNGGU_PEMBAYARAN, \App\Support\OrderStatus::MENUNGGU_VERIFIKASI], true))
                     <div class="divider"></div>
                     <form method="POST" action="{{ route('pegawai.pesanan.konfirmasiTunai', $transaksi) }}" onsubmit="return confirm('Uang sudah diterima? Pesanan langsung diproses dan stok dikurangi.')">
                         @csrf
@@ -153,7 +149,7 @@
                             <label class="form-label" for="uang_diterima">Uang diterima (Rp)</label>
                             <input id="uang_diterima" name="uang_diterima" type="number" min="0" step="1" class="form-control" value="{{ $transaksi->total_harga }}" required>
                         </div>
-                        <button class="btn-sm btn-lg btn-green">Konfirmasi uang diterima dan mulai proses</button>
+                        <button class="btn-sm btn-green">Terima uang</button>
                     </form>
                 @endif
             @endif

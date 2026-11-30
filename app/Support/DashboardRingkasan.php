@@ -40,6 +40,40 @@ final class DashboardRingkasan
             'antrian' => $antrian,
             'pengunjungTotal' => $pengunjungTotal,
             'pemasukanTotal' => $pemasukanTotal,
+            'tren' => self::trenHarian(),
         ];
+    }
+
+    public static function trenHarian(int $hari = 7): array
+    {
+        $hari = max(1, min(30, $hari));
+        $awal = today()->subDays($hari - 1)->startOfDay();
+
+        $data = Transaksi::query()
+            ->whereNotIn('status', [OrderStatus::DIBATALKAN, OrderStatus::KEDALUWARSA])
+            ->where('created_at', '>=', $awal)
+            ->selectRaw(
+                'DATE(created_at) as tanggal, SUM(total_harga) as uang, SUM(CASE WHEN verified_by IS NOT NULL OR status = ? THEN 1 ELSE 0 END) as pengunjung',
+                [OrderStatus::SELESAI]
+            )
+            ->groupByRaw('DATE(created_at)')
+            ->get()
+            ->keyBy('tanggal');
+
+        $tren = [];
+        for ($i = $hari - 1; $i >= 0; $i--) {
+            $tanggal = today()->subDays($i);
+            $kunci = $tanggal->toDateString();
+            $baris = $data->get($kunci);
+
+            $tren[] = [
+                'tanggal' => $kunci,
+                'label' => $tanggal->locale('id')->translatedFormat('d M'),
+                'uang' => (float) ($baris->uang ?? 0),
+                'pengunjung' => (int) ($baris->pengunjung ?? 0),
+            ];
+        }
+
+        return $tren;
     }
 }

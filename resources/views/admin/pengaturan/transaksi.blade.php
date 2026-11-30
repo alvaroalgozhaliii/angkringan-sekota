@@ -16,16 +16,16 @@
         @method('PUT')
 
         <div class="form-group">
-            <label style="display:flex;align-items:center;gap:.6rem;font-size:.9rem;cursor:pointer">
-                <input type="checkbox" name="tunai_aktif" value="1" {{ old('tunai_aktif', $pengaturan->tunai_aktif) ? 'checked' : '' }} style="width:18px;height:18px;accent-color:var(--red)">
+            <label class="checkbox-row">
+                <input type="checkbox" name="tunai_aktif" value="1" {{ old('tunai_aktif', $pengaturan->tunai_aktif) ? 'checked' : '' }}>
                 Cash / Tunai aktif
             </label>
             <div class="hint">Pesanan tunai dari website langsung masuk. Pembayaran dilakukan di kasir saat pengambilan atau pengiriman.</div>
         </div>
 
         <div class="form-group">
-            <label style="display:flex;align-items:center;gap:.6rem;font-size:.9rem;cursor:pointer">
-                <input type="checkbox" name="qris_aktif" value="1" {{ old('qris_aktif', $pengaturan->qris_aktif) ? 'checked' : '' }} style="width:18px;height:18px;accent-color:var(--red)">
+            <label class="checkbox-row">
+                <input type="checkbox" name="qris_aktif" value="1" {{ old('qris_aktif', $pengaturan->qris_aktif) ? 'checked' : '' }}>
                 QRIS aktif
             </label>
             <div class="hint">Pelanggan mengunggah bukti bayar, lalu Pegawai mengecek bukti transaksi sebelum menyetujui.</div>

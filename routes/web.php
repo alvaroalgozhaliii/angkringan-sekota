@@ -51,6 +51,7 @@ Route::post('/kirim-ulasan', [UlasanPublikController::class, 'store'])->name('ul
 Route::post('/pesanan', [PesananPublikController::class, 'store'])->name('pesanan.store');
 Route::post('/pesanan/{transaksi}/bukti', [PesananPublikController::class, 'unggahBukti'])->name('pesanan.bukti');
 Route::get('/cek-pesanan', [PesananPublikController::class, 'cek'])->name('pesanan.cek');
+Route::get('/nota-pesanan', [PesananPublikController::class, 'nota'])->name('pesanan.nota');
 
 // ============================================================
 //  ADMIN — Panel Admin (/admin/...)
@@ -114,9 +115,7 @@ Route::prefix('pegawai')->name('pegawai.')
     ->group(function () {
         Route::get('/dashboard', [PegawaiDashboardController::class, 'index'])->name('dashboard');
         Route::get('/konten', [KontenController::class, 'index'])->name('konten.index');
-        Route::put('/konten/halaman', [KontenController::class, 'updateHalaman'])->name('konten.halaman');
-        Route::put('/konten/info', [KontenController::class, 'updateInfo'])->name('konten.info');
-        Route::put('/konten/tampilan', [KontenController::class, 'updateTampilan'])->name('konten.tampilan');
+        Route::put('/konten', [KontenController::class, 'update'])->name('konten.update');
         Route::post('/banner', [BannerController::class, 'store'])->name('banner.store');
         Route::put('/banner/{banner}', [BannerController::class, 'update'])->name('banner.update');
         Route::delete('/banner/{banner}', [BannerController::class, 'destroy'])->name('banner.destroy');

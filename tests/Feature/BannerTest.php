@@ -18,11 +18,19 @@ class BannerTest extends TestCase
     public function test_form_admin_banner_hanya_memuat_gambar_urutan_dan_status(): void
     {
         $pegawai = $this->buatUser('pegawai');
+        Banner::create([
+            'gambar' => 'banner/promo.jpg',
+            'urutan' => 1,
+            'is_aktif' => true,
+        ]);
 
         $this->actingAs($pegawai)->get('/pegawai/konten')->assertOk()
             ->assertSee('name="gambar"', false)
             ->assertSee('name="urutan"', false)
             ->assertSee('name="is_aktif"', false)
+            ->assertSee('konten-banner-thumb', false)
+            ->assertDontSee('<table', false)
+            ->assertDontSee('konten-banner-inline', false)
             ->assertDontSee('name="judul"', false)
             ->assertDontSee('name="deskripsi"', false)
             ->assertDontSee('name="link"', false);
@@ -100,6 +108,7 @@ class BannerTest extends TestCase
 
     public function test_bagian_banner_hilang_saat_tidak_ada_banner_aktif(): void
     {
+        Banner::query()->delete();
         ProfilUsaha::getSingleton()->update(['tampilkan_banner' => true]);
         Banner::create([
             'gambar' => 'banner/nonaktif.jpg',
@@ -125,8 +134,9 @@ class BannerTest extends TestCase
             ->assertDontSee('<section class="promo-banner-section"', false);
     }
 
-    public function test_kontrol_carousel_hanya_tampil_untuk_lebih_dari_satu_banner(): void
+    public function test_banner_tanpa_kontrol_autoplay_overlay_dan_drag_aktif(): void
     {
+        Banner::query()->delete();
         ProfilUsaha::getSingleton()->update(['tampilkan_banner' => true]);
 
         Banner::create([
@@ -134,11 +144,6 @@ class BannerTest extends TestCase
             'urutan' => 1,
             'is_aktif' => true,
         ]);
-
-        $this->get('/')->assertOk()
-            ->assertDontSee('id="bannerPrevBtn"', false)
-            ->assertDontSee('id="bannerPauseBtn"', false);
-
         Banner::create([
             'gambar' => 'banner/promo-2.jpg',
             'urutan' => 2,
@@ -146,13 +151,18 @@ class BannerTest extends TestCase
         ]);
 
         $this->get('/')->assertOk()
-            ->assertSee('id="bannerPrevBtn"', false)
-            ->assertSee('id="bannerNextBtn"', false)
-            ->assertSee('id="bannerPauseBtn"', false)
-            ->assertSee('aria-label="Jeda banner otomatis"', false)
+            ->assertDontSee('id="bannerPrevBtn"', false)
+            ->assertDontSee('id="bannerNextBtn"', false)
+            ->assertDontSee('id="bannerPauseBtn"', false)
+            ->assertDontSee('id="bannerDotsWrap"', false)
+            ->assertDontSee('class="banner-dot', false)
+            ->assertDontSee('ArrowLeft', false)
+            ->assertDontSee('ArrowRight', false)
             ->assertSee('data-autoplay-delay="5000"', false)
-            ->assertSee('aria-label="Tampilkan banner 1"', false)
-            ->assertSee('aria-label="Tampilkan banner 2"', false);
+            ->assertSee('touch-action: pan-y', false)
+            ->assertSee('class="promo-banner-veil"', false)
+            ->assertSee('Banner promo Angkringan Sekota 1')
+            ->assertSee('Banner promo Angkringan Sekota 2');
     }
 
     private function buatUser(string $role): User

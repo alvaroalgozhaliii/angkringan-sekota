@@ -23,7 +23,6 @@ class PesananPublikController extends Controller
             'nama_pengirim' => 'required|string|max:100',
             'nomor_wa' => 'required|string|max:30',
             'email' => 'nullable|email|max:255',
-            'catatan' => 'nullable|string|max:1000',
             'items' => 'required|string',
             'metode_pembayaran' => 'required|in:tunai,qris',
             'metode_pengambilan' => 'required|in:ambil_di_toko,pengiriman',
@@ -96,7 +95,6 @@ class PesananPublikController extends Controller
                 'nama_pelanggan' => $data['nama_pengirim'],
                 'no_telepon_pelanggan' => $data['nomor_wa'],
                 'email_pelanggan' => $data['email'] ?? null,
-                'catatan' => $data['catatan'] ?? null,
                 'total_harga' => $total,
                 'metode_pembayaran' => $data['metode_pembayaran'],
                 'metode_pengambilan' => $data['metode_pengambilan'],
@@ -121,8 +119,7 @@ class PesananPublikController extends Controller
             $isi = 'Pesanan baru '.$transaksi->nomor_transaksi."\n"
                 .'Pemesan: '.$data['nama_pengirim']."\n"
                 .'Metode bayar: '.strtoupper($data['metode_pembayaran'])."\n"
-                .'Total: Rp '.number_format($total, 0, ',', '.')."\n\n"
-                .($data['catatan'] ?? '-');
+                .'Total: Rp '.number_format($total, 0, ',', '.');
             Pesan::create([
                 'nama_pengirim' => $data['nama_pengirim'],
                 'nomor_wa' => $data['nomor_wa'],
@@ -231,6 +228,24 @@ class PesananPublikController extends Controller
             'error' => $error,
             'pengaturan' => PengaturanTransaksi::current(),
             'nomor' => $request->nomor,
+        ]);
+    }
+
+    public function nota(Request $request)
+    {
+        $transaksi = null;
+        if ($request->filled('nomor')) {
+            $transaksi = Transaksi::with('details')
+                ->where('nomor_transaksi', trim($request->nomor))
+                ->first();
+        }
+
+        abort_if(! $transaksi, 404);
+
+        return view('public.nota', [
+            'profil' => ProfilUsaha::getSingleton(),
+            'transaksi' => $transaksi,
+            'pengaturan' => PengaturanTransaksi::current(),
         ]);
     }
 

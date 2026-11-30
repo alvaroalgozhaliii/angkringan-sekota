@@ -38,7 +38,7 @@
                 <label class="form-label" for="status">Status</label>
                 <select id="status" name="status" class="form-control">
                     <option value="selesai" {{ old('status', $transaksi->status) === 'selesai' ? 'selected' : '' }}>Selesai</option>
-                    <option value="batal" {{ old('status', $transaksi->status) === 'batal' ? 'selected' : '' }}>Batal</option>
+                    <option value="batal" {{ old('status', $transaksi->status) === 'batal' ? 'selected' : '' }}>Dibatalkan</option>
                 </select>
             </div>
         </div>

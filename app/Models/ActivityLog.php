@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\OrderStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -53,6 +54,11 @@ class ActivityLog extends Model
         foreach ($kunci as $kunciData) {
             $dari = $this->formatRingkas($sebelum[$kunciData] ?? null);
             $ke = $this->formatRingkas($sesudah[$kunciData] ?? null);
+
+            if ($kunciData === 'status') {
+                $dari = $dari !== null ? OrderStatus::label($dari) : null;
+                $ke = $ke !== null ? OrderStatus::label($ke) : null;
+            }
 
             if ($dari !== null && $ke !== null && $dari !== $ke) {
                 $bagian[] = $kunciData.': '.$dari.' menjadi '.$ke;

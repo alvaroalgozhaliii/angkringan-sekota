@@ -65,14 +65,14 @@
                             }
                         @endphp
 
-                        <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 mb-4 flex items-center justify-between gap-3">
-                            <div>
+                        <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+                            <div class="min-w-0">
                                 <span class="text-xs text-stone-500 block">Nomor Resmi:</span>
-                                <span class="font-mono font-bold text-stone-900 text-base sm:text-lg tracking-wide">
+                                <span class="font-mono font-bold text-stone-900 text-sm sm:text-lg tracking-wide break-all">
                                     {{ $profil->whatsapp ?? '0812-3456-7890' }}
                                 </span>
                             </div>
-                            <span class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">
+                            <span class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 self-start sm:self-auto shrink-0">
                                 Aktif Setiap Hari
                             </span>
                         </div>
@@ -143,38 +143,31 @@
                             </div>
 
                             {{-- Baris Sosial Media (jika ada) --}}
-                            @if(!empty($profil->instagram) || !empty($profil->facebook) || !empty($profil->tiktok))
-                            <div class="pt-2 border-t border-stone-100 flex items-center gap-3">
-                                <span class="text-xs text-stone-500">Media Sosial:</span>
-                                <div class="flex items-center gap-2">
+                            @if(!empty($profil->instagram) || !empty($profil->tiktok))
+                            <div class="pt-2 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                                <span class="text-xs text-stone-500 shrink-0">Media Sosial:</span>
+                                <div class="flex flex-wrap items-center gap-2 min-w-0">
                                     @if(!empty($profil->instagram))
                                     <a href="https://instagram.com/{{ ltrim($profil->instagram, '@') }}" 
                                        target="_blank" 
                                        rel="noopener" 
-                                       class="min-h-[44px] inline-flex items-center text-xs font-medium text-stone-700 hover:text-[#C8102E] bg-stone-100 hover:bg-stone-200 px-3 py-2 rounded transition-colors"
+                                       class="min-h-[44px] inline-flex items-center break-all text-xs font-medium text-stone-700 hover:text-[#C8102E] bg-stone-100 hover:bg-stone-200 px-3 py-2 rounded transition-colors"
                                        title="Buka Instagram Angkringan Sekota">
-                                        Instagram: {{ $profil->instagram }}
-                                    </a>
-                                    @endif
-                                    @if(!empty($profil->facebook))
-                                    <a href="#" 
-                                       class="min-h-[44px] inline-flex items-center text-xs font-medium text-stone-700 hover:text-[#C8102E] bg-stone-100 hover:bg-stone-200 px-3 py-2 rounded transition-colors"
-                                       title="Buka Facebook Angkringan Sekota">
-                                        Facebook
-                                    </a>
-                                    @endif
-                                    @if(!empty($profil->tiktok))
-                                    <a href="https://www.tiktok.com/{{ ltrim($profil->tiktok, '@') }}"
-                                       target="_blank"
-                                       rel="noopener"
-                                       class="min-h-[44px] inline-flex items-center text-xs font-medium text-stone-700 hover:text-[#C8102E] bg-stone-100 hover:bg-stone-200 px-3 py-2 rounded transition-colors"
-                                       title="Buka TikTok Angkringan Sekota">
-                                        TikTok: {{ $profil->tiktok }}
-                                    </a>
-                                    @endif
-                                </div>
-                            </div>
-                            @endif
+                                         Instagram: {{ $profil->instagram }}
+                                     </a>
+                                     @endif
+                                     @if(!empty($profil->tiktok))
+                                     <a href="https://www.tiktok.com/{{ ltrim($profil->tiktok, '@') }}"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="min-h-[44px] inline-flex items-center break-all text-xs font-medium text-stone-700 hover:text-[#C8102E] bg-stone-100 hover:bg-stone-200 px-3 py-2 rounded transition-colors"
+                                        title="Buka TikTok Angkringan Sekota">
+                                         TikTok: {{ $profil->tiktok }}
+                                     </a>
+                                     @endif
+                                 </div>
+                             </div>
+                             @endif
                         </div>
                     </div>
 
@@ -230,7 +223,7 @@
                     </div>
 
                     {{-- Kontainer Iframe Peta --}}
-                    <div class="relative w-full flex-1 min-h-[340px] sm:min-h-[400px] rounded-xl overflow-hidden border border-stone-200 bg-stone-100 shadow-inner">
+                    <div class="relative w-full flex-1 aspect-[4/3] sm:aspect-auto min-h-[280px] sm:min-h-[400px] rounded-xl overflow-hidden border border-stone-200 bg-stone-100 shadow-inner">
                         <iframe 
                             src="https://maps.google.com/maps?q=-8.0593353,111.9106113&hl=id&z=17&output=embed"
                             width="100%" 
@@ -391,8 +384,8 @@
                     <div class="reviews-feed-scroll max-h-[500px] overflow-y-auto space-y-3 pr-1" id="reviewsFeedList">
                         @forelse($daftarUlasan as $itemUlasan)
                         <div class="review-item-card bg-stone-50 border border-stone-200/90 rounded-xl p-4 transition-all duration-150 hover:bg-stone-100/70">
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <div class="flex items-center gap-2.5">
+                            <div class="flex items-start justify-between gap-2 mb-2 flex-wrap sm:flex-nowrap">
+                                <div class="flex items-center gap-2.5 min-w-0">
                                     <div class="w-8 h-8 rounded-full bg-[#C8102E] text-white font-bold text-xs flex items-center justify-center shrink-0">
                                         {{ $itemUlasan->inisial ?? 'AS' }}
                                     </div>
@@ -405,7 +398,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                <span class="text-xs text-stone-400 shrink-0">
+                                <span class="text-xs text-stone-400 text-left sm:text-right break-words">
                                     {{ $itemUlasan->waktu_format ?? ($itemUlasan->created_at ? $itemUlasan->created_at->diffForHumans() : 'Baru saja') }}
                                 </span>
                             </div>

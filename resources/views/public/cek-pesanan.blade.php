@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cek Status Pesanan — {{ $profil->nama_usaha }}</title>
+    <title>Cek Status Pesanan - {{ $profil->nama_usaha }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,6 +18,14 @@
             --muted: #666666;
             --border: #ECE6E2;
             --shadow: 0 12px 32px rgba(80, 30, 20, .08);
+            --fs-xs: clamp(0.68rem, 0.64rem + 0.2vw, 0.78rem);
+            --fs-sm: clamp(0.78rem, 0.74rem + 0.2vw, 0.88rem);
+            --fs-md: clamp(0.86rem, 0.82rem + 0.2vw, 0.96rem);
+            --fs-title: clamp(1.15rem, 1rem + 0.7vw, 1.75rem);
+            --pad-x: clamp(0.9rem, 0.6rem + 1.4vw, 2rem);
+            --pad-y: clamp(1.5rem, 1.1rem + 1.8vw, 4rem);
+            --gap: clamp(0.6rem, 0.5rem + 0.4vw, 1.25rem);
+            --tap-min: 44px;
         }
         * { box-sizing: border-box; }
         body {
@@ -26,43 +34,48 @@
             color: var(--ink);
             background: radial-gradient(circle at top left, var(--cream-dark) 0, transparent 42%), var(--cream);
             line-height: 1.55;
-            min-height: 100vh;
+            min-height: 100dvh;
         }
         a { color: var(--red); text-decoration: none; }
         a:hover { text-decoration: underline; }
-        .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 64px; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: var(--pad-y) var(--pad-x) calc(var(--pad-y) + 1rem); }
 
         .site-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 26px;
+            gap: var(--gap);
+            margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
         }
-        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand { display: flex; align-items: center; gap: clamp(0.5rem, 2vw, 0.75rem); min-width: 0; }
         .brand-logo {
-            width: 46px; height: 46px; border-radius: 50%; background: var(--white);
+            width: clamp(40px, 11vw, 46px);
+            height: clamp(40px, 11vw, 46px);
+            border-radius: 50%; background: var(--white);
             border: 2px solid rgba(255,255,255,.7); padding: 3px; flex-shrink: 0;
             box-shadow: 0 4px 14px rgba(0,0,0,.1);
         }
         .brand-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block; }
-        .brand-name { font-size: .82rem; font-weight: 800; line-height: 1.2; color: var(--red); text-transform: uppercase; letter-spacing: .03em; }
-        .brand-sub { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+        .brand-name { font-size: clamp(0.68rem, 2.4vw, 0.82rem); font-weight: 800; line-height: 1.2; color: var(--red); text-transform: uppercase; letter-spacing: .03em; overflow-wrap: anywhere; }
+        .brand-sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
         .btn-back {
-            display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            padding: 9px clamp(0.7rem, 2.5vw, 0.875rem);
+            min-height: var(--tap-min);
             border: 1px solid var(--border); border-radius: 999px; background: var(--white);
-            color: var(--ink); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer;
+            color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer;
             box-shadow: 0 3px 10px rgba(0,0,0,.03); white-space: nowrap;
         }
         .btn-back:hover { border-color: var(--red); color: var(--red); text-decoration: none; }
 
-        .hero { margin-bottom: 20px; }
-        .hero h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 5px; font-weight: 800; }
-        .hero p { margin: 0; color: var(--muted); font-size: .87rem; }
+        .hero { margin-bottom: clamp(1rem, 2.5vw, 1.25rem); }
+        .hero h1 { font-size: var(--fs-title); line-height: 1.2; margin: 0 0 5px; font-weight: 800; overflow-wrap: anywhere; }
+        .hero p { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
 
         .alert {
-            display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
-            border-radius: 12px; margin-bottom: 16px; font-size: .84rem; font-weight: 500;
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: clamp(0.65rem, 2vw, 0.75rem) clamp(0.75rem, 2.5vw, 0.875rem);
+            border-radius: 12px; margin-bottom: 16px; font-size: var(--fs-sm); font-weight: 500;
         }
         .alert span { font-size: 1rem; line-height: 1.2; }
         .alert.ok { background: #DCFCE7; color: #166534; }
@@ -72,30 +85,35 @@
 
         .card {
             background: var(--white); border: 1px solid var(--border); border-radius: 18px;
-            padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+            padding: clamp(1rem, 3vw, 1.375rem); box-shadow: var(--shadow); margin-bottom: 18px;
+            min-width: 0;
         }
         .card-title {
             display: flex; align-items: center; gap: 10px; margin: 0 0 16px;
-            font-size: .98rem; font-weight: 800;
+            font-size: var(--fs-md); font-weight: 800; overflow-wrap: anywhere;
         }
         .card-title .icon {
-            width: 34px; height: 34px; border-radius: 10px; background: #FFF1F3;
+            width: clamp(30px, 8vw, 34px); height: clamp(30px, 8vw, 34px);
+            border-radius: 10px; background: #FFF1F3;
             color: var(--red); display: grid; place-items: center; font-size: .95rem; flex-shrink: 0;
         }
 
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .field label { display: block; font-size: .76rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); }
+        .field label { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); margin-bottom: 6px; }
         .input {
-            width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 11px;
-            font: inherit; font-size: .86rem; color: var(--ink); background: var(--white);
+            width: 100%; padding: 11px 13px; min-height: 46px; border: 1px solid var(--border); border-radius: 11px;
+            font: inherit; font-size: 16px; color: var(--ink); background: var(--white);
             transition: border-color .2s, box-shadow .2s;
         }
         .input:focus { outline: 0; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,.12); }
         .search-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
         .btn {
-            border: 0; border-radius: 11px; padding: 11px 18px; font: inherit;
-            font-size: .84rem; font-weight: 700; cursor: pointer;
+            border: 0; border-radius: 11px;
+            padding: 11px clamp(0.85rem, 2.5vw, 1.125rem);
+            min-height: var(--tap-min); font: inherit;
+            font-size: var(--fs-sm); font-weight: 700; cursor: pointer;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            text-align: center;
             transition: transform .2s, box-shadow .2s, background .2s;
         }
         .btn:hover { transform: translateY(-1px); text-decoration: none; }
@@ -107,15 +125,19 @@
 
         .summary-card { padding: 0; overflow: hidden; }
         .summary-top {
-            padding: 20px 22px; background: linear-gradient(135deg, #FFF8F5, #FFF1F3);
+            padding: clamp(1rem, 3vw, 1.25rem) clamp(0.9rem, 3vw, 1.375rem);
+            background: linear-gradient(135deg, #FFF8F5, #FFF1F3);
             border-bottom: 1px solid var(--border);
-            display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+            display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gap); flex-wrap: wrap;
+            min-width: 0;
         }
-        .summary-top h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 800; color: var(--ink); }
-        .summary-meta { font-size: .78rem; color: var(--muted); }
+        .summary-top h2 { margin: 0 0 4px; font-size: clamp(1rem, 3vw, 1.1rem); font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+        .summary-meta { font-size: var(--fs-xs); color: var(--muted); overflow-wrap: anywhere; }
         .badge {
-            display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-            border-radius: 999px; font-size: .74rem; font-weight: 800; white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 6px 12px; min-height: var(--tap-min);
+            border-radius: 999px; font-size: var(--fs-xs); font-weight: 800;
+            white-space: normal; text-align: center; max-width: 100%;
         }
         .badge-warning { background: #FEF3C7; color: #92400E; }
         .badge-success { background: #DCFCE7; color: #166534; }
@@ -126,7 +148,7 @@
 
         .stepper {
             display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
-            padding: 18px 22px 20px;
+            padding: clamp(1rem, 3vw, 1.125rem) var(--pad-x) clamp(1.1rem, 3vw, 1.25rem);
         }
         .step { position: relative; text-align: center; min-width: 0; }
         .step-line {
@@ -142,47 +164,67 @@
         }
         .step.done .step-dot { background: #DCFCE7; color: #166534; box-shadow: 0 0 0 3px var(--white), 0 0 0 4px #BBF7D0; }
         .step.active .step-dot { background: var(--red); color: var(--white); box-shadow: 0 0 0 4px rgba(200,16,46,.14); }
-        .step-label { font-size: .68rem; font-weight: 600; color: var(--muted); }
+        .step-label { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
         .step.active .step-label { color: var(--red); font-weight: 800; }
 
-        .content-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 18px; align-items: start; }
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--gap); align-items: start; }
         .stack { display: flex; flex-direction: column; gap: 18px; }
         .left-stack { order: 1; }
         .right-stack { order: 2; }
 
-        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .data-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
-        .data-table th, .data-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+        .data-table th, .data-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
         .data-table thead th {
             background: #FAF7F5; color: var(--muted); font-size: .68rem; font-weight: 800;
             text-transform: uppercase; letter-spacing: .04em;
         }
         .data-table tbody tr:nth-child(even) { background: #FFFCFA; }
         .data-table tfoot td { background: #FFF5F6; color: var(--red); font-weight: 800; border-top: 2px solid #FEE2E2; }
-        .section-subtitle { font-size: .8rem; font-weight: 800; color: var(--muted); margin: 20px 0 10px; }
+        .section-subtitle { font-size: var(--fs-sm); font-weight: 800; color: var(--muted); margin: 20px 0 10px; }
 
-        .qris-layout { display: grid; grid-template-columns: 156px 1fr; gap: 18px; align-items: start; }
+        .receipt {
+            border: 1px solid var(--border); border-radius: 14px; background: #FFFCFA;
+            padding: clamp(0.9rem, 2.5vw, 1.125rem); min-width: 0;
+        }
+        .receipt-head { border-bottom: 1px dashed var(--border); padding-bottom: 12px; margin-bottom: 12px; }
+        .receipt-shop { font-size: var(--fs-sm); font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: .03em; overflow-wrap: anywhere; }
+        .receipt-label { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+        .receipt-number { font-size: clamp(0.95rem, 2.4vw, 1.05rem); font-weight: 800; margin-top: 8px; overflow-wrap: anywhere; }
+        .receipt-meta { display: grid; gap: 6px; margin-bottom: 14px; }
+        .receipt-meta-row { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-sm); }
+        .receipt-meta-row span { color: var(--muted); }
+        .receipt-meta-row strong { text-align: right; max-width: 65%; overflow-wrap: anywhere; }
+        .receipt .section-subtitle { margin: 16px 0 8px; }
+        .receipt-foot { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 10px; }
+        .receipt-total { display: flex; justify-content: space-between; gap: 12px; font-weight: 800; color: var(--red); font-size: clamp(0.95rem, 2.4vw, 1.05rem); font-variant-numeric: tabular-nums; }
+        .receipt-total span:first-child { color: var(--muted); }
+        .receipt-print { display: flex; margin-top: 12px; }
+        .receipt-print .btn { width: 100%; }
+        .receipt .data-table td:last-child, .receipt .data-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+        .qris-layout { display: grid; grid-template-columns: clamp(120px, 22vw, 156px) minmax(0, 1fr); gap: var(--gap); align-items: start; }
         .qris-preview {
             border: 1px solid var(--border); border-radius: 14px; background: var(--white);
             padding: 10px; text-align: center;
         }
-        .preview-img { width: 100%; max-width: 240px; display: block; margin: 0 auto; border-radius: 8px; cursor: zoom-in; }
+        .preview-img { width: 100%; max-width: 240px; aspect-ratio: 1 / 1; object-fit: contain; display: block; margin: 0 auto; border-radius: 8px; cursor: zoom-in; }
         .info-list { display: grid; gap: 8px; margin: 0 0 14px; }
-        .info-row { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; padding-bottom: 7px; border-bottom: 1px dashed var(--border); }
+        .info-row { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-sm); padding-bottom: 7px; border-bottom: 1px dashed var(--border); }
         .info-row span:first-child { color: var(--muted); }
-        .info-row strong { font-weight: 800; text-align: right; }
+        .info-row strong { font-weight: 800; text-align: right; max-width: 65%; overflow-wrap: anywhere; word-break: break-word; }
         .countdown {
             background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; border-radius: 12px;
-            padding: 10px 12px; font-size: .78rem; margin-bottom: 14px;
+            padding: 10px 12px; font-size: var(--fs-sm); margin-bottom: 14px;
         }
-        .upload-box { border: 1px dashed #F1B9C4; background: #FFF9FA; border-radius: 14px; padding: 14px; }
+        .upload-box { border: 1px dashed #F1B9C4; background: #FFF9FA; border-radius: 14px; padding: clamp(0.75rem, 2.5vw, 0.875rem); }
         .upload-box .input { background: var(--white); }
-        .hint { font-size: .72rem; color: var(--muted); margin-top: 5px; }
+        .hint { font-size: var(--fs-xs); color: var(--muted); margin-top: 5px; overflow-wrap: anywhere; }
         .hint.error { color: #991B1B; font-weight: 700; }
         .upload-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
         .instruction {
             border-left: 4px solid var(--red); background: #FFF8F5; border-radius: 12px;
-            padding: 14px; font-size: .82rem;
+            padding: clamp(0.75rem, 2.5vw, 0.875rem); font-size: var(--fs-sm);
         }
         .instruction strong { display: block; margin-bottom: 4px; }
 
@@ -196,13 +238,14 @@
             background: #FFF1F3; color: var(--red); display: grid; place-items: center; font-size: .7rem; font-weight: 800;
         }
         .timeline li:first-child .timeline-dot { background: var(--red); color: var(--white); }
-        .timeline-title { font-size: .82rem; font-weight: 700; }
-        .timeline-message { font-size: .78rem; color: #444; margin-top: 2px; }
-        .timeline-meta { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+        .timeline-title { font-size: var(--fs-sm); font-weight: 700; overflow-wrap: anywhere; }
+        .timeline-message { font-size: var(--fs-xs); color: #444; margin-top: 2px; overflow-wrap: anywhere; }
+        .timeline-meta { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
 
         .lightbox {
             display: none; position: fixed; inset: 0; z-index: 6000; background: rgba(0,0,0,.78);
-            align-items: center; justify-content: center; padding: 20px;
+            align-items: center; justify-content: center;
+            padding: calc(clamp(0.75rem, 3vw, 1.25rem) + env(safe-area-inset-top)) var(--pad-x) calc(clamp(0.75rem, 3vw, 1.25rem) + env(safe-area-inset-bottom));
         }
         .lightbox-box {
             position: relative; max-width: min(92vw, 520px); width: 100%; background: var(--white);
@@ -215,33 +258,75 @@
         }
         .lightbox-box img { width: 100%; max-height: min(72vh, 70dvh); object-fit: contain; }
 
-        @media (max-width: 820px) {
-            .content-grid { grid-template-columns: 1fr; }
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .wrap { padding: clamp(1.25rem, 3vw, 1.5rem) var(--pad-x) calc(var(--pad-y) + 1rem); }
+            .site-header { margin-bottom: 22px; }
+            .hero h1 { font-size: clamp(1.5rem, 3.5vw, 1.75rem); }
+            .card { padding: clamp(1rem, 3vw, 1.25rem); }
+            .content-grid { gap: 16px; }
             .left-stack { order: 2; }
             .right-stack { order: 1; }
+            .badge { max-width: 100%; white-space: normal; }
+            .btn { min-height: 44px; }
         }
         @media (max-width: 600px) {
-            .wrap { padding: 18px 14px 48px; }
-            .site-header { margin-bottom: 20px; }
-            .brand-name { font-size: .72rem; }
-            .btn-back { min-width: 44px; min-height: 44px; padding: 9px 12px; }
+            .wrap { padding: clamp(1.1rem, 4vw, 1.5rem) var(--pad-x) calc(var(--pad-y) + 1rem); }
+            .site-header { align-items: flex-start; margin-bottom: 20px; }
+            .brand-logo { width: 44px; height: 44px; }
+            .brand-name { font-size: 0.72rem; }
+            .brand-sub { font-size: 0.64rem; }
+            .btn-back { min-width: var(--tap-min); min-height: var(--tap-min); padding: 9px 12px; }
             .btn-back .label { display: none; }
-            .hero h1 { font-size: 1.45rem; }
+            .hero h1 { font-size: clamp(1.35rem, 6vw, 1.6rem); overflow-wrap: anywhere; }
+            .hero p { font-size: var(--fs-xs); }
+            .alert { font-size: var(--fs-xs); padding: 11px 12px; }
+            .alert span { flex-shrink: 0; }
+            .card { padding: 1rem; border-radius: 14px; }
+            .card-title { font-size: 0.92rem; }
             .form-grid { grid-template-columns: 1fr; }
             .input { font-size: 16px; min-height: 46px; }
+            .search-actions { justify-content: stretch; }
             .search-actions .btn { width: 100%; }
             .btn { min-height: 44px; }
-            .card { padding: 16px; border-radius: 14px; }
             .summary-top { padding: 18px 16px; }
+            .summary-meta { overflow-wrap: anywhere; }
+            .badge { max-width: 100%; white-space: normal; text-align: center; }
             .stepper { padding: 16px 12px; }
             .step-label { font-size: .64rem; line-height: 1.35; overflow-wrap: anywhere; }
             .step-dot { width: 28px; height: 28px; }
             .step-line { top: 14px; }
+            .content-grid { grid-template-columns: 1fr; gap: 16px; }
+            .left-stack { order: 2; }
+            .right-stack { order: 1; }
+            .table-wrap { overflow: visible; }
+            .data-table { font-size: .76rem; }
+            .data-table thead { display: none; }
+            .data-table, .data-table tbody, .data-table tfoot, .data-table tr, .data-table th, .data-table td { display: block; width: 100%; }
+            .data-table tr { border: 1px solid var(--border); border-radius: 12px; padding: .5rem .65rem; margin-bottom: .6rem; background: var(--white); }
+            .data-table tbody tr:nth-child(even) { background: var(--white); }
+            .data-table th, .data-table td { border: 0; padding: .3rem 0; display: flex; justify-content: space-between; gap: .75rem; text-align: left; }
+            .data-table td { text-align: right; }
+            .data-table td::before { content: attr(data-label); flex: 0 0 auto; color: var(--muted); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+            .data-table tfoot tr { background: #FFF5F6; border-color: #FEE2E2; }
+            .data-table tfoot td { color: var(--red); font-weight: 800; background: transparent; }
             .qris-layout { grid-template-columns: 1fr; }
             .qris-preview { max-width: 220px; margin: 0 auto; }
+            .preview-img { max-width: 100%; height: auto; }
+            .info-row { align-items: flex-start; }
+            .info-row strong { max-width: 60%; }
+            .receipt-meta-row { align-items: flex-start; }
+            .receipt-meta-row strong { max-width: 60%; }
             .upload-actions .btn { width: 100%; }
-            .data-table { font-size: .76rem; }
-            .data-table th, .data-table td { padding: 9px 8px; }
+            .lightbox { padding: 12px; }
+            .lightbox-box { padding: 14px; }
+            .lightbox-box img { max-height: min(68vh, 64dvh); }
+        }
+        @media (min-width: 1025px) {
+            .wrap { padding: 32px 20px 72px; }
+            .content-grid { gap: 18px; }
+            .left-stack { order: 1; }
+            .right-stack { order: 2; }
+            .card { padding: 22px; }
         }
     </style>
 </head>
@@ -250,19 +335,18 @@
     <div class="site-header">
         <div class="brand">
             <div class="brand-logo">
-                <img src="{{ $profil->logo_url ?? asset('images/logo.png') }}" alt="{{ $profil->nama_usaha }}">
+                <img src="{{ $profil->logo_url ?? asset('images/logo.png') }}" alt="{{ $profil->nama_usaha }}" width="46" height="46">
             </div>
             <div>
                 <div class="brand-name">{{ $profil->nama_usaha }}</div>
                 <div class="brand-sub">Status pesanan online</div>
             </div>
         </div>
-        <a class="btn-back" href="{{ route('home') }}">← <span class="label">Kembali ke beranda</span></a>
+        <a class="btn-back" href="{{ route('home') }}" aria-label="Kembali ke beranda"><span aria-hidden="true">←</span> <span class="label">Kembali ke beranda</span></a>
     </div>
 
     <div class="hero">
         <h1>Cek Status Pesanan</h1>
-        <p>Masukkan nomor pesanan dan nomor WhatsApp yang dipakai saat memesan.</p>
     </div>
 
     @if(session('success')) <div class="alert ok"><span>✅</span><div>{{ session('success') }}</div></div> @endif
@@ -270,19 +354,22 @@
     @if($error) <div class="alert err"><span>⚠️</span><div>{{ $error }}</div></div> @endif
 
     <div class="card">
-        <h2 class="card-title"><span class="icon">🔎</span> Lacak pesanan Anda</h2>
+        <h2 class="card-title">Informasi pesanan</h2>
         <form method="GET" action="{{ route('pesanan.cek') }}">
             <div class="form-grid">
                 <div class="field">
                     <label for="nomor">Nomor Pesanan</label>
-                    <input class="input" id="nomor" name="nomor" value="{{ old('nomor', $nomor) }}" placeholder="TRX-20261118-001" required>
+                    <input class="input" id="nomor" name="nomor" value="{{ $nomor }}" readonly>
+                </div>
+                <div class="field">
+                    <label for="nama-pengunjung">Nama Pengunjung</label>
+                    <input class="input" id="nama-pengunjung" value="{{ $transaksi?->nama_pelanggan ?: '-' }}" readonly>
                 </div>
                 <div class="field">
                     <label for="telepon">Nomor WhatsApp</label>
-                    <input class="input" id="telepon" name="telepon" value="{{ old('telepon', request('telepon')) }}" placeholder="0812-3456-7890">
+                    <input class="input" id="telepon" name="telepon" value="{{ $transaksi?->no_telepon_pelanggan ?: '-' }}" readonly>
                 </div>
             </div>
-            <div class="search-actions"><button class="btn btn-primary" type="submit">Cek Pesanan →</button></div>
         </form>
     </div>
 
@@ -339,37 +426,48 @@
         <div class="content-grid">
             <div class="stack left-stack">
                 <div class="card">
-                    <h2 class="card-title"><span class="icon">🧾</span> Rincian Pesanan</h2>
-                    <div class="table-wrap">
-                        <table class="data-table">
-                            <tbody>
-                                <tr><th>Metode pembayaran</th><td>{{ strtoupper($transaksi->metode_pembayaran) }}</td></tr>
-                                <tr><th>Cara pesanan</th><td>{{ $transaksi->metode_pengambilan === 'pengiriman' ? 'Dikirim' : 'Ambil di toko' }}</td></tr>
-                                @if($transaksi->alamat_pengiriman)<tr><th>Alamat pengiriman</th><td>{{ $transaksi->alamat_pengiriman }}</td></tr>@endif
-                                @if($transaksi->catatan)<tr><th>Catatan</th><td>{{ $transaksi->catatan }}</td></tr>@endif
-                            </tbody>
-                        </table>
-                    </div>
+                    <h2 class="card-title">Rincian Pesanan</h2>
+                    <div class="receipt">
+                        <div class="receipt-head">
+                            <div class="receipt-shop">{{ $profil->nama_usaha }}</div>
+                            <div class="receipt-label">Nota pesanan</div>
+                            <div class="receipt-number">{{ $transaksi->nomor_transaksi }}</div>
+                            <div class="receipt-label">{{ $transaksi->formatted_tanggal_waktu }}</div>
+                        </div>
+                        <div class="receipt-meta">
+                            <div class="receipt-meta-row"><span>Nama</span><strong>{{ $transaksi->nama_pelanggan ?: 'Pelanggan' }}</strong></div>
+                            <div class="receipt-meta-row"><span>WhatsApp</span><strong>{{ $transaksi->no_telepon_pelanggan ?: '-' }}</strong></div>
+                            <div class="receipt-meta-row"><span>Cara pesanan</span><strong>{{ $transaksi->metode_pengambilan === 'pengiriman' ? 'Dikirim' : 'Ambil di toko' }}</strong></div>
+                            <div class="receipt-meta-row"><span>Metode pembayaran</span><strong>{{ strtoupper($transaksi->metode_pembayaran) }}</strong></div>
+                            <div class="receipt-meta-row"><span>Status</span><strong>{{ $transaksi->status_label }}</strong></div>
+                            @if($transaksi->alamat_pengiriman)<div class="receipt-meta-row"><span>Alamat pengiriman</span><strong>{{ $transaksi->alamat_pengiriman }}</strong></div>@endif
+                        </div>
 
-                    <div class="section-subtitle">Menu yang dipesan</div>
-                    <div class="table-wrap">
-                        <table class="data-table">
-                            <thead><tr><th>Menu</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr></thead>
-                            <tbody>
-                                @foreach($transaksi->details as $detail)
-                                    <tr>
-                                        <td>{{ $detail->nama_produk }}</td>
-                                        <td>Rp{{ number_format($detail->harga_satuan, 0, ',', '.') }}</td>
-                                        <td>{{ $detail->jumlah }}</td>
-                                        <td>{{ $detail->subtotal_format }}</td>
-                                    </tr>
-                                @endforeach
-                                @if($transaksi->metode_pengambilan === 'pengiriman')
-                                    <tr><td colspan="3">Ongkos kirim</td><td>Rp{{ number_format($pengaturan->tarif_pengiriman, 0, ',', '.') }}</td></tr>
-                                @endif
-                            </tbody>
-                            <tfoot><tr><td colspan="3">Total</td><td>{{ $transaksi->formatted_total }}</td></tr></tfoot>
-                        </table>
+                        <div class="section-subtitle">Menu yang dipesan</div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead><tr><th>Menu</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr></thead>
+                                <tbody>
+                                    @foreach($transaksi->details as $detail)
+                                        <tr>
+                                            <td data-label="Menu">{{ $detail->nama_produk }}</td>
+                                            <td data-label="Harga">Rp{{ number_format($detail->harga_satuan, 0, ',', '.') }}</td>
+                                            <td data-label="Jumlah">{{ $detail->jumlah }}</td>
+                                            <td data-label="Subtotal">{{ $detail->subtotal_format }}</td>
+                                        </tr>
+                                    @endforeach
+                                    @if($transaksi->metode_pengambilan === 'pengiriman')
+                                        <tr><td colspan="3" data-label="Biaya">Ongkos kirim</td><td data-label="Nominal">Rp{{ number_format($pengaturan->tarif_pengiriman, 0, ',', '.') }}</td></tr>
+                                    @endif
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="receipt-foot">
+                            <div class="receipt-total"><span>Total</span><span>{{ $transaksi->formatted_total }}</span></div>
+                            <div class="receipt-print">
+                                <a class="btn btn-outline" href="{{ route('pesanan.nota', ['nomor' => $transaksi->nomor_transaksi]) }}" target="_blank" rel="noopener">Lihat nota 58mm</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

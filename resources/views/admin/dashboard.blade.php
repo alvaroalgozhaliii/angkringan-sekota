@@ -13,19 +13,7 @@
 
 @include('partials.ringkasan-dashboard', ['ruteAntrian' => 'admin.pesanan.index'])
 
-<div class="two-col">
-    <div class="panel">
-        <h2 class="panel-title">Aksi cepat</h2>
-        <div class="btn-row">
-            <a href="{{ route('admin.pesanan.index') }}" class="btn-sm btn-lg btn-red">Pantau pesanan</a>
-            <a href="{{ route('admin.pengaturan.transaksi') }}" class="btn-sm btn-lg btn-white">Pengaturan transaksi</a>
-            <a href="{{ route('admin.pelanggan.index') }}" class="btn-sm btn-lg btn-white">Data pelanggan</a>
-        </div>
-        <div class="divider"></div>
-        <div class="hint">Stok menipis saat ini: {{ $stokMenipis }} produk. Data di halaman ini diambil langsung dari transaksi dan stok yang tersimpan.</div>
-    </div>
-
-    <div class="panel">
+<div class="panel">
         <h2 class="panel-title">Aktivitas terbaru</h2>
         @forelse($logTerbaru as $log)
             <div style="padding:.55rem 0;border-bottom:1px solid var(--border)">
@@ -34,7 +22,6 @@
             </div>
         @empty
             <div class="hint">Belum ada aktivitas tercatat. Buka pesanan untuk melihat aktivitas.</div>
-        @endforelse
-    </div>
+    @endforelse
 </div>
 @endsection

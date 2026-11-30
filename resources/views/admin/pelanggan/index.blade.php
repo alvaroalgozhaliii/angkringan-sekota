@@ -17,12 +17,12 @@
             <input class="form-control" type="text" id="q" name="q" value="{{ request('q') }}" placeholder="Nama pelanggan">
         </div>
         <div class="form-group">
-            <button type="submit" class="btn-sm btn-red" style="min-height:42px">Cari</button>
+            <button type="submit" class="btn-sm btn-red">Cari</button>
         </div>
     </form>
 
     <div class="table-wrap">
-        <table>
+        <table class="data-stack">
             <thead>
                 <tr>
                     <th>Nama</th>
@@ -35,11 +35,11 @@
             <tbody>
                 @forelse($pelanggan as $item)
                     <tr>
-                        <td><strong>{{ $item->nama_pelanggan }}</strong></td>
-                        <td>{{ $item->jumlah_pesanan }}</td>
-                        <td>Rp{{ number_format($item->total_belanja, 0, ',', '.') }}</td>
-                        <td style="white-space:nowrap">{{ $item->terakhir ? \Illuminate\Support\Carbon::parse($item->terakhir)->translatedFormat('d M Y, H:i') : '-' }}</td>
-                        <td><a href="{{ route('admin.pelanggan.show', ['nama' => $item->nama_pelanggan]) }}" class="action-link">Lihat riwayat</a></td>
+                        <td data-label="Nama"><strong>{{ $item->nama_pelanggan }}</strong></td>
+                        <td data-label="Jumlah pesanan">{{ $item->jumlah_pesanan }}</td>
+                        <td data-label="Total belanja">Rp{{ number_format($item->total_belanja, 0, ',', '.') }}</td>
+                        <td data-label="Terakhir">{{ $item->terakhir ? \Illuminate\Support\Carbon::parse($item->terakhir)->translatedFormat('d M Y, H:i') : '-' }}</td>
+                        <td data-label="Aksi"><a href="{{ route('admin.pelanggan.show', ['nama' => $item->nama_pelanggan]) }}" class="action-link">Lihat riwayat</a></td>
                     </tr>
                 @empty
                     <tr>

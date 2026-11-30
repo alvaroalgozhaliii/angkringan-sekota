@@ -56,12 +56,12 @@
 {{-- Tabel Ulasan --}}
 <div class="panel">
     <div class="table-wrap">
-        <table>
+        <table class="data-stack">
             <thead>
                 <tr>
                     <th>Pengunjung</th>
                     <th>Rating</th>
-                    <th style="min-width:280px">Isi Ulasan</th>
+                    <th>Isi Ulasan</th>
                     <th>Sumber</th>
                     <th>Status</th>
                     <th>Tanggal</th>
@@ -71,7 +71,7 @@
             <tbody>
                 @forelse($ulasan as $u)
                 <tr>
-                    <td>
+                    <td data-label="Pengunjung">
                         <div style="display:flex;align-items:center;gap:.6rem">
                             <div style="width:32px;height:32px;border-radius:50%;background:#C8102E;color:#fff;font-weight:700;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">
                                 {{ $u->inisial }}
@@ -79,7 +79,7 @@
                             <span style="font-weight:600;font-size:.85rem">{{ $u->customer_name }}</span>
                         </div>
                     </td>
-                    <td>
+                    <td data-label="Rating">
                         <span style="color:#F59E0B;font-weight:700;font-size:.9rem">
                             @for($i = 1; $i <= 5; $i++)
                                 {{ $i <= $u->rating ? '★' : '☆' }}
@@ -87,38 +87,36 @@
                         </span>
                         <div style="font-size:.7rem;color:var(--muted)">{{ $u->rating }}/5</div>
                     </td>
-                    <td>
+                    <td data-label="Isi Ulasan">
                         <p style="font-size:.82rem;color:var(--text);line-height:1.5;max-width:300px">
                             &ldquo;{{ Str::limit($u->review, 120) }}&rdquo;
                         </p>
                     </td>
-                    <td>
+                    <td data-label="Sumber">
                         <span style="font-size:.78rem;background:#F3F4F6;color:var(--muted);padding:2px 8px;border-radius:6px;font-weight:500">
                             {{ $u->source ?? 'Web' }}
                         </span>
                     </td>
-                    <td>
+                    <td data-label="Status">
                         @if($u->is_active)
                             <span class="badge badge-green">Ditampilkan</span>
                         @else
                             <span class="badge badge-yellow">Disembunyikan</span>
                         @endif
                     </td>
-                    <td style="color:var(--muted);font-size:.78rem;white-space:nowrap">
+                    <td data-label="Tanggal" style="color:var(--muted);font-size:.78rem">
                         {{ $u->created_at ? $u->created_at->format('d M Y, H:i') : '-' }}
                     </td>
-                    <td>
-                        <div style="display:flex;gap:.6rem;align-items:center">
-                            {{-- Toggle Tampil/Sembunyikan --}}
+                    <td data-label="Aksi">
+                        <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
                             <form method="POST" action="{{ route('admin.ulasan.toggle', $u) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="action-link"
-                                        style="background:none;border:none;cursor:pointer;padding:0;font-size:.82rem;white-space:nowrap"
+                                        style="background:none;border:none;cursor:pointer;padding:0;font-size:.82rem"
                                         title="{{ $u->is_active ? 'Sembunyikan ulasan ini' : 'Tampilkan ulasan ini' }}">
                                     {{ $u->is_active ? 'Sembunyikan' : 'Tampilkan' }}
                                 </button>
                             </form>
-                            {{-- Hapus --}}
                             <form method="POST" action="{{ route('admin.ulasan.destroy', $u) }}"
                                   onsubmit="return confirm('Hapus ulasan dari {{ addslashes($u->customer_name) }}?')">
                                 @csrf @method('DELETE')

@@ -156,3 +156,274 @@ if (!kurangiGerak.matches) {
     });
   });
 }
+
+(function () {
+  document.querySelectorAll('.ringkasan-grafik-trigger').forEach((button) => {
+    const kecil = button.querySelector('.ringkasan-grafik-kecil');
+    const besar = button.querySelector('.ringkasan-grafik-besar');
+    const item = button.closest('.ringkasan-item');
+    if (!kecil || !besar) return;
+
+    button.addEventListener('click', () => {
+      const melebar = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!melebar));
+      kecil.hidden = !melebar;
+      besar.hidden = melebar;
+      button.setAttribute('aria-label', melebar ? button.dataset.labelPerbesar : button.dataset.labelKecilkan);
+      if (item) item.classList.toggle('is-besar', !melebar);
+    });
+  });
+})();
+
+(function () {
+  document.querySelectorAll('[data-filter-modal-open]').forEach((button) => {
+    const modal = document.getElementById(button.dataset.filterModalOpen);
+    if (!modal) return;
+
+    const closeButton = modal.querySelector('[data-filter-modal-close]');
+
+    const tutup = () => {
+      modal.hidden = true;
+      document.body.classList.remove('filter-modal-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.focus();
+    };
+
+    button.addEventListener('click', () => {
+      modal.hidden = false;
+      document.body.classList.add('filter-modal-open');
+      button.setAttribute('aria-expanded', 'true');
+      (modal.querySelector('select,input') || closeButton)?.focus();
+    });
+
+    closeButton?.addEventListener('click', tutup);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) tutup();
+    });
+    modal.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        tutup();
+      }
+    });
+  });
+})();
+
+(function () {
+  const modal = document.getElementById('logDetailModal');
+  if (!modal) return;
+
+  const body = modal.querySelector('#logDetailBody');
+  const closeButtons = modal.querySelectorAll('[data-log-detail-close]');
+  let trigger = null;
+
+  const tutup = () => {
+    modal.hidden = true;
+    document.body.classList.remove('filter-modal-open');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    }
+  };
+
+  const pasangField = (label, value) => {
+    const baris = document.createElement('div');
+    baris.className = 'log-detail-field';
+
+    const kunci = document.createElement('dt');
+    kunci.textContent = label;
+
+    const isi = document.createElement('dd');
+    isi.textContent = value || '-';
+
+    baris.append(kunci, isi);
+
+    return baris;
+  };
+
+  const pasangBlok = (label, items) => {
+    const box = document.createElement('div');
+    box.className = 'log-box';
+
+    const judul = document.createElement('span');
+    judul.className = 'log-box-label';
+    judul.textContent = label;
+    box.appendChild(judul);
+
+    if (!Array.isArray(items) || items.length === 0) {
+      const kosong = document.createElement('div');
+      kosong.className = 'log-box-value';
+      kosong.textContent = 'Tidak ada data';
+      box.appendChild(kosong);
+
+      return box;
+    }
+
+    items.forEach((item) => {
+      const baris = document.createElement('div');
+      baris.className = 'log-box-row';
+
+      const isi = document.createElement('span');
+      isi.className = 'log-box-value';
+
+      const kunci = document.createElement('strong');
+      kunci.textContent = (item && item.label ? item.label : '') + ':';
+
+      isi.append(kunci, document.createTextNode(' ' + (item && item.value ? item.value : '-')));
+      baris.appendChild(isi);
+      box.appendChild(baris);
+    });
+
+    return box;
+  };
+
+  document.querySelectorAll('[data-log-detail-trigger]').forEach((button) => {
+    button.addEventListener('click', () => {
+      let data = {};
+      try {
+        data = JSON.parse(button.dataset.logDetail || '{}');
+      } catch (error) {
+        data = {};
+      }
+
+      trigger = button;
+      body.replaceChildren();
+
+      const fields = document.createElement('dl');
+      fields.className = 'log-detail-fields';
+      [
+        ['Waktu', data.waktu],
+        ['Oleh', data.oleh],
+        ['Modul', data.modul],
+        ['Aksi', data.aksi],
+        ['Keterangan', data.keterangan],
+      ].forEach(([label, value]) => fields.appendChild(pasangField(label, value)));
+      body.appendChild(fields);
+      body.appendChild(pasangBlok('Sebelum', data.sebelum));
+      body.appendChild(pasangBlok('Sesudah', data.sesudah));
+
+      modal.hidden = false;
+      document.body.classList.add('filter-modal-open');
+      button.setAttribute('aria-expanded', 'true');
+      modal.querySelector('[data-log-detail-close]')?.focus();
+    });
+  });
+
+  closeButtons.forEach((button) => button.addEventListener('click', tutup));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) tutup();
+  });
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      tutup();
+    }
+  });
+})();
+
+(function () {
+  const modal = document.getElementById('produkEditModal');
+  if (!modal) return;
+
+  const form = document.getElementById('produkEditForm');
+  const judul = document.getElementById('produkEditTitle');
+  const gambar = document.getElementById('edit_gambarPreview');
+  const field = (name) => form?.querySelector(`[name="${name}"]`);
+  let trigger = null;
+
+  const bacaData = (button) => {
+    try {
+      return JSON.parse(button?.dataset.produkEdit || '{}');
+    } catch (error) {
+      return {};
+    }
+  };
+
+  const isi = (name, value) => {
+    const element = field(name);
+    if (!element) return;
+
+    const teks = String(value ?? '');
+    if (element.tagName === 'SELECT') {
+      const opsi = Array.from(element.options);
+      let cocok = opsi.find((item) => item.value === teks)
+        || opsi.find((item) => item.value.toLowerCase() === teks.toLowerCase());
+
+      if (!cocok && teks) {
+        cocok = document.createElement('option');
+        cocok.value = teks;
+        cocok.textContent = teks;
+        element.appendChild(cocok);
+      }
+
+      element.value = cocok ? cocok.value : '';
+      return;
+    }
+
+    element.value = teks;
+  };
+
+  const tutup = () => {
+    modal.hidden = true;
+    document.body.classList.remove('filter-modal-open');
+    trigger?.setAttribute('aria-expanded', 'false');
+    trigger?.focus();
+  };
+
+  const buka = (button, isiDariBaris = true) => {
+    const data = bacaData(button);
+    trigger = button;
+
+    const idForm = form?.querySelector('[name="edit_produk_id"]');
+    if (form && data.action) form.action = data.action;
+    if (idForm) idForm.value = String(data.id ?? '');
+    if (judul) judul.textContent = 'Ubah produk: ' + (data.nama || '');
+
+    if (isiDariBaris) {
+      isi('nama', data.nama);
+      isi('kategori', data.kategori);
+      isi('harga', data.harga);
+      isi('stok', data.stok);
+      isi('status', data.status);
+      isi('deskripsi', data.deskripsi);
+
+      if (gambar) {
+        if (data.gambar) {
+          gambar.src = data.gambar;
+          gambar.hidden = false;
+        } else {
+          gambar.removeAttribute('src');
+          gambar.hidden = true;
+        }
+      }
+
+      const berkas = document.getElementById('edit_gambar');
+      if (berkas) berkas.value = '';
+    }
+
+    modal.hidden = false;
+    document.body.classList.add('filter-modal-open');
+    button?.setAttribute('aria-expanded', 'true');
+    modal.querySelector('[name="nama"]')?.focus();
+  };
+
+  const triggers = Array.from(document.querySelectorAll('[data-produk-edit]'));
+  triggers.forEach((button) => button.addEventListener('click', () => buka(button)));
+
+  modal.querySelectorAll('[data-produk-edit-close]').forEach((button) => button.addEventListener('click', tutup));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) tutup();
+  });
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      tutup();
+    }
+  });
+
+  if (modal.dataset.bukaError === '1') {
+    const id = form?.querySelector('[name="edit_produk_id"]')?.value;
+    const target = triggers.find((button) => String(bacaData(button).id || '') === String(id || ''));
+    if (target) buka(target, false);
+  }
+})();

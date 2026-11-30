@@ -37,7 +37,7 @@
                 <select id="status" name="status" class="form-control">
                     <option value="">Semua</option>
                     <option value="selesai" {{ request('status') === 'selesai' ? 'selected' : '' }}>Selesai</option>
-                    <option value="batal" {{ request('status') === 'batal' ? 'selected' : '' }}>Batal</option>
+                    <option value="batal" {{ request('status') === 'batal' ? 'selected' : '' }}>Dibatalkan</option>
                 </select>
             </div>
             <button type="submit" class="btn-sm btn-red">Filter</button>
@@ -47,7 +47,7 @@
 
 <div class="panel">
     <div class="table-wrap">
-        <table>
+        <table class="data-stack">
             <thead>
                 <tr>
                     <th>Nomor</th>
@@ -63,18 +63,18 @@
             <tbody>
                 @forelse($pesanan as $t)
                 <tr>
-                    <td><strong>{{ $t->nomor_transaksi }}</strong></td>
-                    <td>{{ $t->formatted_tanggal_waktu }}</td>
-                    <td>{{ $t->nama_kasir }}</td>
-                    <td>{{ $t->nama_pelanggan ?: '-' }}</td>
-                    <td>{{ $t->formatted_total }}</td>
-                    <td>{{ strtoupper($t->metode_pembayaran) }}</td>
-                    <td>
-                        <span class="badge {{ $t->status === 'selesai' ? 'badge-green' : 'badge-red' }}">
-                            {{ $t->status === 'selesai' ? 'Selesai' : 'Batal' }}
+                    <td data-label="Nomor"><strong>{{ $t->nomor_transaksi }}</strong></td>
+                    <td data-label="Waktu">{{ $t->formatted_tanggal_waktu }}</td>
+                    <td data-label="Kasir">{{ $t->nama_kasir }}</td>
+                    <td data-label="Pelanggan">{{ $t->nama_pelanggan ?: '-' }}</td>
+                    <td data-label="Total">{{ $t->formatted_total }}</td>
+                    <td data-label="Bayar">{{ strtoupper($t->metode_pembayaran) }}</td>
+                    <td data-label="Status">
+                        <span class="badge {{ $t->status === 'selesai' ? 'badge-success' : 'badge-danger' }}">
+                            {{ \App\Support\OrderStatus::label($t->status) }}
                         </span>
                     </td>
-                    <td style="white-space:nowrap">
+                    <td data-label="Aksi">
                         <a href="{{ route('admin.pesanan.edit', $t) }}" class="action-link">Koreksi</a>
                         @if($t->status !== 'batal')
                         <form method="POST" action="{{ route('admin.pesanan.batal', $t) }}" style="display:inline" onsubmit="return confirm('Batalkan pesanan ini?')">
