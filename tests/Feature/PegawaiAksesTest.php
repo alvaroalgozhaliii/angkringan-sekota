@@ -26,7 +26,20 @@ class PegawaiAksesTest extends TestCase
         $this->actingAs($pegawai)->get('/pegawai')->assertNotFound();
         $this->actingAs($pegawai)->get('/pegawai/profil')->assertNotFound();
         $this->actingAs($pegawai)->get('/admin/pesan')->assertNotFound();
-        $this->actingAs($pegawai)->get('/owner/dashboard')->assertForbidden();
+        $this->actingAs($pegawai)->get('/admin/dashboard')->assertForbidden();
+        $this->actingAs($pegawai)->put('/admin/dashboard/qris', [])->assertForbidden();
+    }
+
+    public function test_pegawai_tidak_memiliki_panel_metode_transaksi(): void
+    {
+        $pegawai = $this->buatUser('pegawai');
+
+        $this->actingAs($pegawai)->get('/pegawai/dashboard')->assertOk()
+            ->assertSee('Tampilan Website')
+            ->assertSee('Log Aktivitas')
+            ->assertDontSee('Metode Transaksi');
+        $this->actingAs($pegawai)->get('/pegawai/transaksi')->assertNotFound();
+        $this->actingAs($pegawai)->put('/pegawai/transaksi', [])->assertNotFound();
     }
 
     public function test_panel_admin_memakai_aset_statis_tanpa_vite(): void
@@ -106,7 +119,12 @@ class PegawaiAksesTest extends TestCase
             ->assertSee('.login-shell{width:25%;', false)
             ->assertSee('.login-bg{left:25%;right:0', false)
             ->assertSee('background:#FDF5F0', false)
-            ->assertSee('background:#fff;border-color:#9A9182;color:#1A1A1A', false)
+            ->assertSee('background:#FFFDF2;border-color:#FFFDF2;color:#1A1A1A', false)
+            ->assertSee('background:#C8102E;border-radius:16px', false)
+            ->assertSee('.btn-login{background:#FFFDF2;color:#C8102E}', false)
+            ->assertSee('class="login-photo-brand"', false)
+            ->assertSee('ANGKRINGAN SEKOTA')
+            ->assertSee(asset('images/logo.png'))
             ->assertDontSee('id="slidePause"', false)
             ->assertDontSee('Jeda foto')
             ->assertDontSee('Lanjutkan foto')
@@ -186,6 +204,7 @@ class PegawaiAksesTest extends TestCase
             'harga' => 12000,
             'stok' => 8,
             'status' => 'tayang',
+            'is_best_seller' => true,
             'urutan' => 7,
         ]);
 
@@ -196,8 +215,14 @@ class PegawaiAksesTest extends TestCase
             ->assertSee('id="produkEditModal"', false)
             ->assertSee('id="tambah_nama"', false)
             ->assertSee('id="edit_nama"', false)
+            ->assertSee('id="edit_is_best_seller"', false)
             ->assertSee('data-produk-edit=', false)
             ->assertSee('class="produk-form-grid"', false)
+            ->assertSee('Best Seller')
+            ->assertDontSee('id="tambah_is_best_seller"', false)
+            ->assertDontSee('Jadikan best seller')
+            ->assertDontSee('Hapus best seller')
+            ->assertDontSee('best-seller', false)
             ->assertDontSee('name="urutan"', false)
             ->assertDontSee('id="urutan"', false)
             ->assertDontSee('?edit=', false)
@@ -213,9 +238,24 @@ class PegawaiAksesTest extends TestCase
             'harga' => 13000,
             'stok' => 9,
             'status' => 'tayang',
+            'is_best_seller' => 1,
             'urutan' => 99,
         ])->assertRedirect();
+        $this->assertTrue((bool) $produk->fresh()->is_best_seller);
         $this->assertSame(7, (int) $produk->fresh()->urutan);
+
+        $this->actingAs($pegawai)->put('/pegawai/produk/'.$produk->id, [
+            'nama' => 'Nasi Kucing Diubah',
+            'kategori' => 'Makanan',
+            'harga' => 13000,
+            'stok' => 9,
+            'status' => 'tayang',
+            'urutan' => 99,
+        ])->assertRedirect();
+        $this->assertFalse((bool) $produk->fresh()->is_best_seller);
+        $this->assertSame(7, (int) $produk->fresh()->urutan);
+
+        $this->actingAs($pegawai)->patch('/pegawai/produk/'.$produk->id.'/best-seller')->assertNotFound();
 
         $this->actingAs($pegawai)->post('/pegawai/produk', [
             'nama' => 'Produk Baru Uji',
@@ -225,17 +265,23 @@ class PegawaiAksesTest extends TestCase
             'status' => 'tayang',
             'urutan' => 88,
         ])->assertRedirect();
-        $this->assertSame(0, (int) Produk::where('nama', 'Produk Baru Uji')->value('urutan'));
+        $baru = Produk::where('nama', 'Produk Baru Uji')->firstOrFail();
+        $this->assertSame(0, (int) $baru->urutan);
+        $this->assertFalse((bool) $baru->is_best_seller);
     }
 
-    public function test_owner_bisa_membuka_dashboard_owner(): void
+    public function test_super_admin_bisa_membuka_dashboard_dan_log(): void
     {
-        $owner = $this->buatUser('owner');
+        $superAdmin = $this->buatUser('super_admin');
 
-        $this->actingAs($owner)->get('/owner/dashboard')->assertOk()
+        $this->actingAs($superAdmin)->get('/admin/dashboard')->assertOk()
             ->assertSee('Ringkasan kondisi Angkringan Sekota hari ini.')
+            ->assertSee('Pengaturan QRIS')
             ->assertSee('Pantau pesanan');
-        $this->actingAs($owner)->get('/pegawai/kasir')->assertForbidden();
+        $this->actingAs($superAdmin)->get('/admin/log')->assertOk()
+            ->assertSee('Log Aktivitas');
+        $this->actingAs($superAdmin)->get('/owner/dashboard')->assertRedirect(route('admin.dashboard'));
+        $this->actingAs($superAdmin)->get('/owner/log')->assertRedirect(route('admin.log.index'));
     }
 
     public function test_pegawai_tidak_bisa_mengubah_profil_usaha(): void
@@ -296,11 +342,11 @@ class PegawaiAksesTest extends TestCase
     public function test_log_aktivitas_bisa_difilter_role_modul_bulan_tahun_dan_pencarian(): void
     {
         $pegawai = $this->buatUser('pegawai');
-        $owner = $this->buatUser('owner');
+        $superAdmin = $this->buatUser('super_admin');
 
         ActivityLog::create([
-            'user_nama' => $owner->name,
-            'role' => 'owner',
+            'user_nama' => $superAdmin->name,
+            'role' => 'super_admin',
             'modul' => 'Pesanan',
             'aksi' => 'Menyetujui pesanan',
             'data_sebelum' => ['status' => 'menunggu_persetujuan'],
@@ -316,19 +362,49 @@ class PegawaiAksesTest extends TestCase
             'created_at' => now()->setDate(2026, 10, 5),
         ]);
 
-        $this->actingAs($pegawai)->get('/pegawai/log?role=owner&modul=Pesanan&bulan=11&tahun=2026&q=Menyetujui')->assertOk()
+        $this->actingAs($pegawai)->get('/pegawai/log?role=super_admin&modul=Pesanan&bulan=11&tahun=2026&q=Menyetujui')->assertOk()
             ->assertSee('id="filterFormLog"', false)
             ->assertSee('data-filter-modal-open="filterModalLog"', false)
             ->assertSee('id="filterModalLog"', false)
             ->assertDontSee('class="log-filters"', false)
             ->assertSee('Menyetujui pesanan')
-            ->assertSee('(Owner)')
+            ->assertSee('(Super Admin)')
             ->assertDontSee('Memperbarui stok');
+    }
+
+    public function test_super_admin_membuka_log_aktivitas_dengan_filter_route_sendiri(): void
+    {
+        $superAdmin = $this->buatUser('super_admin');
+        $pegawai = $this->buatUser('pegawai');
+
+        ActivityLog::create([
+            'user_nama' => $superAdmin->name,
+            'role' => 'super_admin',
+            'modul' => 'Pesanan',
+            'aksi' => 'Menyetujui pesanan',
+            'created_at' => now(),
+        ]);
+
+        $this->actingAs($superAdmin)->get('/admin/log')->assertOk()
+            ->assertSee('Log Aktivitas')
+            ->assertSee(route('admin.log.index'), false)
+            ->assertSee('Menyetujui pesanan')
+            ->assertSee('(Super Admin)')
+            ->assertDontSee(route('pegawai.log.index'), false);
+
+        $this->actingAs($superAdmin)->get('/admin/log?role=super_admin')->assertOk()
+            ->assertSee('href="'.route('admin.log.index').'"', false)
+            ->assertDontSee('href="'.route('pegawai.log.index').'"', false);
+
+        $this->actingAs($superAdmin)->get('/pegawai/log')->assertOk();
+        $this->actingAs($pegawai)->get('/admin/log')->assertForbidden();
+        $this->actingAs($pegawai)->get('/pegawai/log')->assertOk()
+            ->assertSee(route('pegawai.log.index'), false);
     }
 
     public function test_helper_log_memetakan_role_dan_memadatkan_ringkasan(): void
     {
-        $this->assertSame('Admin', (new ActivityLog(['role' => 'super_admin']))->roleLabel());
+        $this->assertSame('Super Admin', (new ActivityLog(['role' => 'super_admin']))->roleLabel());
         $this->assertSame('Pegawai', (new ActivityLog(['role' => 'pegawai']))->roleLabel());
         $this->assertSame('Sistem', (new ActivityLog(['role' => 'sistem']))->roleLabel());
         $this->assertSame('Owner', (new ActivityLog(['role' => 'owner']))->roleLabel());
@@ -341,13 +417,47 @@ class PegawaiAksesTest extends TestCase
         $this->assertSame('status: Proses menjadi Selesai, stok: 10 menjadi 9, +1', $log->ringkasanPerubahan(2, 120));
     }
 
-    public function test_super_admin_bisa_membuka_dashboard_owner_dan_panel_pegawai(): void
+    public function test_super_admin_bisa_membuka_semua_panel(): void
     {
         $superAdmin = $this->buatUser('super_admin');
 
-        $this->actingAs($superAdmin)->get('/owner/dashboard')->assertOk();
-        $this->actingAs($superAdmin)->get('/pegawai/kasir')->assertOk();
+        $this->actingAs($superAdmin)->get('/admin/dashboard')->assertOk();
+        $this->actingAs($superAdmin)->get('/admin/log')->assertOk();
+        $this->actingAs($superAdmin)->get('/admin/pengguna')->assertOk()
+            ->assertDontSee('value="owner"', false)
+            ->assertSee('value="super_admin"', false)
+            ->assertSee('value="pegawai"', false);
         $this->actingAs($superAdmin)->get('/admin/profil')->assertOk();
+        $this->actingAs($superAdmin)->get('/admin/pengaturan/transaksi')->assertRedirect(route('admin.dashboard'));
+        $this->actingAs($superAdmin)->get('/admin/pesanan')->assertOk();
+        $this->actingAs($superAdmin)->get('/admin/pelanggan')->assertOk();
+        $this->actingAs($superAdmin)->get('/admin/ulasan')->assertOk();
+        $this->actingAs($superAdmin)->get('/pegawai/kasir')->assertOk();
+    }
+
+    public function test_login_super_admin_diarahkan_ke_dashboard(): void
+    {
+        $superAdmin = $this->buatUser('super_admin');
+
+        $this->post('/admin/login', [
+            'username' => $superAdmin->email,
+            'password' => 'password',
+        ])->assertRedirect(route('admin.dashboard'));
+    }
+
+    public function test_pengguna_menolak_role_owner(): void
+    {
+        $superAdmin = $this->buatUser('super_admin');
+
+        $this->actingAs($superAdmin)->post('/admin/pengguna', [
+            'name' => 'Owner Lama',
+            'email' => 'owner.lama@example.test',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+            'role' => 'owner',
+        ])->assertSessionHasErrors('role');
+
+        $this->assertDatabaseMissing('users', ['email' => 'owner.lama@example.test']);
     }
 
     private function buatUser(string $role): User

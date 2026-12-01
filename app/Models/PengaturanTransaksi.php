@@ -49,13 +49,15 @@ class PengaturanTransaksi extends Model
         ]);
     }
 
+    public function qrisTersedia(): bool
+    {
+        return $this->qrisUrl() !== null;
+    }
+
     public function metodeDiizinkan(): array
     {
-        $metode = [];
-        if ($this->tunai_aktif) {
-            $metode[] = 'tunai';
-        }
-        if ($this->qris_aktif) {
+        $metode = ['tunai'];
+        if ($this->qrisTersedia()) {
             $metode[] = 'qris';
         }
 

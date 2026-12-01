@@ -19,6 +19,8 @@
 body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
 a[href],button,summary,select,label[for],input[type="checkbox"],input[type="radio"]{cursor:pointer}
 input[type="checkbox"]{width:22px;height:22px;accent-color:var(--red)}
+input[type="number"]{appearance:textfield;-moz-appearance:textfield;-webkit-appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;margin:0}
 button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .sidebar a:focus-visible,.sidebar button:focus-visible{outline-color:#fff}
@@ -90,6 +92,7 @@ h1,h2,h3{line-height:1.25}
 .panel-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:2px solid #FEE2E2}
 .panel-title-row .panel-title{margin-bottom:0;padding-bottom:0;border-bottom:none}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.qr-preview{display:block;max-height:220px;max-width:100%;width:auto;object-fit:contain;margin-bottom:.6rem}
 .konten-panel{padding:1rem 1.15rem}
 .konten-form,#formKonten{display:none}
 .konten-kartu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
@@ -218,6 +221,7 @@ tbody tr:hover{background:#FAFAFA}
 .filter-grid-actions .btn-sm{min-height:44px}
 .produk-check{display:flex;gap:.5rem;align-items:center;font-size:.83rem;cursor:pointer;padding-top:.35rem}
 .produk-check input{width:16px;height:16px;min-height:0}
+.produk-form-grid .produk-check{min-height:44px;padding-top:0}
 .thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:#F3F4F6}
 .thumb-lg{width:100%;max-width:420px;border-radius:10px;border:1px solid var(--border)}
 .hint{font-size:.75rem;color:var(--muted);margin-top:.3rem;line-height:1.5}
@@ -315,6 +319,7 @@ body.filter-modal-open{overflow:hidden}
     .ringkasan-utama{grid-template-columns:1fr;gap:1rem}
     .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:.75rem}
     .two-col{grid-template-columns:1fr}
+    .qr-preview{max-height:160px}
     .konten-kartu{grid-template-columns:1fr}
     .konten-banner-form-mini,.konten-banner-form-tambah{grid-template-columns:1fr}
     .content{padding:1rem;min-width:0}

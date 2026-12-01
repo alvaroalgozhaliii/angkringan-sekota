@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\PelangganController;
-use App\Http\Controllers\Admin\PengaturanTransaksiController;
 use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\Admin\ProfilAkunController;
@@ -13,10 +13,8 @@ use App\Http\Controllers\Pegawai\BannerController;
 use App\Http\Controllers\Pegawai\DashboardController as PegawaiDashboardController;
 use App\Http\Controllers\Pegawai\KasirController;
 use App\Http\Controllers\Pegawai\KontenController;
-use App\Http\Controllers\Pegawai\LogController;
 use App\Http\Controllers\Pegawai\PesananController as PegawaiPesananController;
 use App\Http\Controllers\Pegawai\ProdukController as PegawaiProdukController;
-use App\Http\Controllers\Pegawai\TransaksiController;
 use App\Http\Controllers\PesananPublikController;
 use App\Http\Controllers\PesanPublikController;
 use App\Http\Controllers\UlasanPublikController;
@@ -70,6 +68,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/profil-pengguna', [ProfilAkunController::class, 'update'])->name('profil-akun.update');
 
         Route::middleware('role:super_admin')->group(function () {
+            Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+            Route::put('/dashboard/qris', [DashboardController::class, 'updateQris'])->name('dashboard.qris');
+            Route::get('/pengaturan/transaksi', fn () => redirect()->route('admin.dashboard'));
+            Route::put('/pengaturan/transaksi', fn () => redirect()->route('admin.dashboard'));
+            Route::get('/log', [LogController::class, 'index'])->name('log.index');
+
             Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
             Route::put('/profil/update', [ProfilController::class, 'update'])->name('profil.update');
 
@@ -77,11 +81,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/pengguna', [PenggunaController::class, 'store'])->name('pengguna.store');
             Route::patch('/pengguna/{user}/role', [PenggunaController::class, 'updateRole'])->name('pengguna.role');
             Route::delete('/pengguna/{user}', [PenggunaController::class, 'destroy'])->name('pengguna.destroy');
-        });
-
-        Route::middleware('role:owner,super_admin')->group(function () {
-            Route::get('/pengaturan/transaksi', [PengaturanTransaksiController::class, 'edit'])->name('pengaturan.transaksi');
-            Route::put('/pengaturan/transaksi', [PengaturanTransaksiController::class, 'update'])->name('pengaturan.transaksi.update');
 
             Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
             Route::get('/pesanan/{transaksi}/koreksi', [PesananController::class, 'edit'])->name('pesanan.edit');
@@ -101,9 +100,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 Route::prefix('owner')->name('owner.')
-    ->middleware([AdminMiddleware::class, 'role:owner,super_admin'])
+    ->middleware([AdminMiddleware::class, 'role:super_admin'])
     ->group(function () {
-        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard', fn () => redirect()->route('admin.dashboard'))->name('dashboard');
+        Route::get('/log', fn () => redirect()->route('admin.log.index'))->name('log.index');
     });
 
 // ============================================================
@@ -125,13 +125,9 @@ Route::prefix('pegawai')->name('pegawai.')
         Route::put('/produk/{produk}', [PegawaiProdukController::class, 'update'])->name('produk.update');
         Route::delete('/produk/{produk}', [PegawaiProdukController::class, 'destroy'])->name('produk.destroy');
         Route::patch('/produk/{produk}/stok', [PegawaiProdukController::class, 'updateStok'])->name('produk.stok');
-        Route::patch('/produk/{produk}/best-seller', [PegawaiProdukController::class, 'toggleBestSeller'])->name('produk.bestSeller');
 
         Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
         Route::post('/kasir', [KasirController::class, 'store'])->name('kasir.store');
-
-        Route::get('/transaksi', [TransaksiController::class, 'edit'])->name('transaksi.edit');
-        Route::put('/transaksi', [TransaksiController::class, 'update'])->name('transaksi.update');
 
         Route::get('/pesanan', [PegawaiPesananController::class, 'index'])->name('pesanan.index');
         Route::get('/pesanan/{transaksi}', [PegawaiPesananController::class, 'show'])->name('pesanan.show');

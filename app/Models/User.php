@@ -27,11 +27,6 @@ class User extends Authenticatable
         'role',
     ];
 
-    public function isOwner(): bool
-    {
-        return $this->role === 'owner';
-    }
-
     public function isPegawai(): bool
     {
         return $this->role === 'pegawai';
@@ -44,7 +39,7 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return in_array($this->role, ['super_admin', 'owner', 'pegawai'], true);
+        return in_array($this->role, ['super_admin', 'pegawai'], true);
     }
 
     public function isPegawaiPanel(): bool
@@ -71,11 +66,7 @@ class User extends Authenticatable
 
     public function roleLabel(): string
     {
-        return match ($this->role) {
-            'super_admin' => 'Super Admin',
-            'owner' => 'Admin',
-            default => 'Pegawai',
-        };
+        return $this->role === 'super_admin' ? 'Super Admin' : 'Pegawai';
     }
 
     /**

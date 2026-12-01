@@ -61,10 +61,8 @@ class AuthController extends Controller
 
     private function redirectAfterLogin()
     {
-        return Auth::user()->isSuperAdmin()
-            ? redirect()->route('admin.pengguna.index')
-            : (Auth::user()->isOwner()
-                ? redirect()->route('owner.dashboard')
-                : redirect()->route('pegawai.dashboard'));
+        return redirect()->route(
+            Auth::user()->isSuperAdmin() ? 'admin.dashboard' : 'pegawai.dashboard'
+        );
     }
 }

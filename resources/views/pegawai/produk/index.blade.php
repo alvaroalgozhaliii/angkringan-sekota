@@ -6,7 +6,7 @@
 <div class="page-header">
     <div>
         <div class="page-title">Produk &amp; Stok</div>
-        <div class="page-sub">Kelola menu, gambar, stok, status tayang, dan tanda best seller.</div>
+        <div class="page-sub">Kelola menu, gambar, stok, status tayang, dan tanda Best Seller.</div>
     </div>
 </div>
 
@@ -61,7 +61,7 @@
                         <td data-label="Gambar"><img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" class="thumb"></td>
                         <td data-label="Nama">
                             <strong>{{ $item->nama }}</strong>
-                            @if($item->is_best_seller)<div class="hint">Best seller</div>@endif
+                            @if($item->is_best_seller)<div class="hint">Best Seller</div>@endif
                         </td>
                         <td data-label="Kategori">{{ $item->kategori }}</td>
                         <td data-label="Harga">{{ $item->harga_format }}</td>
@@ -83,16 +83,13 @@
                                     'harga' => $item->harga,
                                     'stok' => $item->stok,
                                     'status' => $item->status,
+                                    'best_seller' => (bool) $item->is_best_seller,
                                     'deskripsi' => $item->deskripsi,
                                     'gambar' => $item->gambar_url,
                                 ];
                             @endphp
                             <div class="produk-row-actions">
                                 <button type="button" class="action-link" data-produk-edit='{{ json_encode($dataEdit, JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_TAG | JSON_HEX_QUOT) }}' aria-controls="produkEditModal" aria-expanded="false" aria-label="Ubah {{ $item->nama }}">Ubah</button>
-                                <form method="POST" action="{{ route('pegawai.produk.bestSeller', $item) }}">
-                                    @csrf @method('PATCH')
-                                    <button class="action-link">{{ $item->is_best_seller ? 'Hapus best seller' : 'Jadikan best seller' }}</button>
-                                </form>
                                 <form method="POST" action="{{ route('pegawai.produk.destroy', $item) }}" onsubmit="return confirm('Hapus produk {{ addslashes($item->nama) }}?')">
                                     @csrf @method('DELETE')
                                     <button class="action-link del">Hapus</button>

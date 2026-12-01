@@ -3608,7 +3608,7 @@
                              decoding="async">
                     </div>
                     <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best seller">⭐</span>@endif</div>
+                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
                         @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
                         <div class="product-card-footer">
                             <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
@@ -3778,7 +3778,7 @@
                              loading="lazy">
                     </div>
                     <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best seller">⭐</span>@endif</div>
+                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
                         @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
                         <div class="product-card-footer">
                             <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
@@ -3809,7 +3809,7 @@
                              loading="lazy">
                     </div>
                     <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best seller">⭐</span>@endif</div>
+                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
                         @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
                         <div class="product-card-footer">
                             <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
@@ -3840,7 +3840,7 @@
                              loading="lazy">
                     </div>
                     <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best seller">⭐</span>@endif</div>
+                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
                         @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
                         <div class="product-card-footer">
                             <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
@@ -4140,10 +4140,10 @@
                 <div class="order-form-group">
                     <label>Metode Pembayaran <span style="color:#DC2626">*</span></label>
                     <select id="orderMetodeBayar" class="order-input">
-                        @if($pengaturanTransaksi->tunai_aktif)<option value="tunai">Cash / Tunai (bayar di kasir)</option>@endif
-                        @if($pengaturanTransaksi->qris_aktif)<option value="qris">QRIS (unggah bukti bayar)</option>@endif
+                        <option value="tunai">Cash / Tunai (bayar di kasir)</option>
+                        @if($pengaturanTransaksi->qrisTersedia())<option value="qris">QRIS (unggah bukti bayar)</option>@endif
                     </select>
-                    @if($pengaturanTransaksi->qris_aktif)
+                    @if($pengaturanTransaksi->qrisTersedia())
                         <div id="qrisPanel" style="display:none;margin-top:12px;padding:12px;border:1px solid #F3D2D8;border-radius:12px;background:#FFF8F8">
                             <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
                                 @if($pengaturanTransaksi->qrisUrl())
@@ -4169,12 +4169,7 @@
                             </div>
                         </div>
                     @endif
-                    @if($pengaturanTransaksi->tunai_aktif)
-                        <div class="hint" style="font-size:.75rem;color:#666;margin-top:.4rem">Cash / tunai dibayarkan di kasir saat pengambilan atau pengiriman.</div>
-                    @endif
-                    @if($pengaturanTransaksi->tunai_aktif && $pengaturanTransaksi->tunai_syarat)
-                        <div class="hint" style="font-size:.75rem;color:#666;margin-top:.4rem">Tunai: {{ $pengaturanTransaksi->tunai_syarat }}</div>
-                    @endif
+                    <div class="hint" style="font-size:.75rem;color:#666;margin-top:.4rem">Cash / tunai dibayarkan di kasir saat pengambilan atau pengiriman.</div>
                 </div>
 
                 <div class="order-form-group">

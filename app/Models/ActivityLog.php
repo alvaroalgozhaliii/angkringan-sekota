@@ -33,7 +33,7 @@ class ActivityLog extends Model
         $role = $this->role ?: $this->user?->role;
 
         return match ($role) {
-            'super_admin' => 'Admin',
+            'super_admin' => 'Super Admin',
             'owner' => 'Owner',
             'pegawai' => 'Pegawai',
             default => 'Sistem',

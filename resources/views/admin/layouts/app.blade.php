@@ -21,26 +21,21 @@
 <nav class="sidebar" id="sidebar" aria-label="Navigasi utama">
     <div class="sidebar-brand">
         <div class="sidebar-logo-title">Angkringan<br>Sekota</div>
-        <div class="sidebar-logo-sub">{{ auth()->user()->isSuperAdmin() ? 'Super Admin' : (auth()->user()->isOwner() ? 'Admin sistem' : 'Panel operasional') }}</div>
+        <div class="sidebar-logo-sub">{{ auth()->user()->isSuperAdmin() ? 'Super Admin' : 'Panel operasional' }}</div>
     </div>
     <div class="sidebar-nav" id="sidebarNav">
         <div class="sidebar-indicator" id="sidebarIndicator"></div>
         @if(auth()->user()->isSuperAdmin())
+        <div class="nav-group-label">Ringkasan</div>
+        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Dashboard</a>
         <div class="nav-group-label">Pengelolaan</div>
         <a href="{{ route('admin.pengguna.index') }}" class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}" @if(request()->routeIs('admin.pengguna.*')) aria-current="page" @endif>Manajemen akun dan role</a>
-        <a href="{{ route('admin.pengaturan.transaksi') }}" class="{{ request()->routeIs('admin.pengaturan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.pengaturan.*')) aria-current="page" @endif>Pengaturan transaksi</a>
         <a href="{{ route('admin.pesanan.index') }}" class="{{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.pesanan.*')) aria-current="page" @endif>Pantau pesanan</a>
         <a href="{{ route('admin.pelanggan.index') }}" class="{{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.pelanggan.*')) aria-current="page" @endif>Data pelanggan</a>
         <a href="{{ route('admin.profil.index') }}" class="{{ request()->routeIs('admin.profil.*') ? 'active' : '' }}" @if(request()->routeIs('admin.profil.*')) aria-current="page" @endif>Profil Usaha</a>
+        <a href="{{ route('admin.log.index') }}" class="{{ request()->routeIs('admin.log.*') ? 'active' : '' }}" @if(request()->routeIs('admin.log.*')) aria-current="page" @endif>Log Aktivitas</a>
         <div class="nav-group-label">Lainnya</div>
         <a href="{{ route('admin.ulasan.index') }}" class="{{ request()->routeIs('admin.ulasan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.ulasan.*')) aria-current="page" @endif>Ulasan Pengunjung</a>
-        @elseif(auth()->user()->isOwner())
-        <div class="nav-group-label">Ringkasan</div>
-        <a href="{{ route('owner.dashboard') }}" class="{{ request()->routeIs('owner.dashboard') ? 'active' : '' }}" @if(request()->routeIs('owner.dashboard')) aria-current="page" @endif>Dashboard</a>
-        <div class="nav-group-label">Pengelolaan</div>
-        <a href="{{ route('admin.pengaturan.transaksi') }}" class="{{ request()->routeIs('admin.pengaturan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.pengaturan.*')) aria-current="page" @endif>Pengaturan transaksi</a>
-        <a href="{{ route('admin.pesanan.index') }}" class="{{ request()->routeIs('admin.pesanan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.pesanan.*')) aria-current="page" @endif>Pantau pesanan</a>
-        <a href="{{ route('admin.pelanggan.index') }}" class="{{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.pelanggan.*')) aria-current="page" @endif>Data pelanggan</a>
         @else
         <div class="nav-group-label">Operasional</div>
         <a href="{{ route('pegawai.dashboard') }}" class="{{ request()->routeIs('pegawai.dashboard') ? 'active' : '' }}" @if(request()->routeIs('pegawai.dashboard')) aria-current="page" @endif>Dashboard</a>
@@ -65,7 +60,6 @@
         <a href="{{ route('pegawai.produk.index') }}" class="{{ request()->routeIs('pegawai.produk.*') ? 'active' : '' }}" @if(request()->routeIs('pegawai.produk.*')) aria-current="page" @endif>Produk dan Stok</a>
         <div class="nav-group-label">Pengaturan</div>
         <a href="{{ route('pegawai.konten.index') }}" class="{{ request()->routeIs('pegawai.konten.*', 'pegawai.banner.*') ? 'active' : '' }}" @if(request()->routeIs('pegawai.konten.*', 'pegawai.banner.*')) aria-current="page" @endif>Tampilan Website</a>
-        <a href="{{ route('pegawai.transaksi.edit') }}" class="{{ request()->routeIs('pegawai.transaksi.*') ? 'active' : '' }}" @if(request()->routeIs('pegawai.transaksi.*')) aria-current="page" @endif>Metode Transaksi</a>
         <a href="{{ route('pegawai.log.index') }}" class="{{ request()->routeIs('pegawai.log.*') ? 'active' : '' }}" @if(request()->routeIs('pegawai.log.*')) aria-current="page" @endif>Log Aktivitas</a>
         <a href="{{ route('admin.ulasan.index') }}" class="{{ request()->routeIs('admin.ulasan.*') ? 'active' : '' }}" @if(request()->routeIs('admin.ulasan.*')) aria-current="page" @endif>Ulasan Pengunjung
             @php $pendingUlasan = \App\Models\Testimonial::where('is_active', 0)->count(); @endphp

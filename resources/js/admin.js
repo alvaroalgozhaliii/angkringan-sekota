@@ -343,6 +343,11 @@ if (!kurangiGerak.matches) {
     const element = field(name);
     if (!element) return;
 
+    if (element.type === 'checkbox') {
+      element.checked = value === true || value === 1 || value === '1';
+      return;
+    }
+
     const teks = String(value ?? '');
     if (element.tagName === 'SELECT') {
       const opsi = Array.from(element.options);
@@ -385,6 +390,7 @@ if (!kurangiGerak.matches) {
       isi('harga', data.harga);
       isi('stok', data.stok);
       isi('status', data.status);
+      isi('is_best_seller', data.best_seller);
       isi('deskripsi', data.deskripsi);
 
       if (gambar) {

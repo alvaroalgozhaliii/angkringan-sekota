@@ -25,8 +25,8 @@ class AlurPesananTest extends TestCase
     public function test_pilihan_qris_tampil_di_halaman_menu(): void
     {
         PengaturanTransaksi::current()->update([
-            'tunai_aktif' => true,
-            'qris_aktif' => true,
+            'tunai_aktif' => false,
+            'qris_aktif' => false,
             'qris_gambar' => 'pengaturan/qris.png',
         ]);
 
@@ -40,6 +40,20 @@ class AlurPesananTest extends TestCase
             ->assertSee('id="orderSuccessPanel"', false)
             ->assertSee('id="btnCekStatusPesanan"', false)
             ->assertSee('Cek Status Pesanan');
+    }
+
+    public function test_qris_tidak_tampil_tanpa_gambar(): void
+    {
+        PengaturanTransaksi::current()->update([
+            'tunai_aktif' => true,
+            'qris_aktif' => true,
+            'qris_gambar' => null,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Cash / Tunai (bayar di kasir)')
+            ->assertDontSee('QRIS (unggah bukti bayar)');
     }
 
     public function test_pesanan_qris_diverifikasi_dan_stok_dipotong_sekali(): void
@@ -357,19 +371,35 @@ class AlurPesananTest extends TestCase
             ])->assertSessionHasErrors(['nama_pelanggan', 'nomor_wa']);
     }
 
-    public function test_owner_dapat_menginput_qris_lewat_pengaturan_transaksi(): void
+    public function test_super_admin_dapat_mengatur_qris_dari_dashboard(): void
     {
-        $owner = User::create([
-            'name' => 'Owner QRIS',
+        $superAdmin = User::create([
+            'name' => 'Super Admin QRIS',
             'email' => fake()->unique()->safeEmail(),
             'password' => 'password',
-            'role' => 'owner',
+            'role' => 'super_admin',
         ]);
 
-        $this->actingAs($owner)
-            ->put('/admin/pengaturan/transaksi', [
-                'tunai_aktif' => 1,
-                'qris_aktif' => 1,
+        $response = $this->actingAs($superAdmin)->get('/admin/dashboard')->assertOk()
+            ->assertSee('Pengaturan QRIS')
+            ->assertSee('id="qris_nama_merchant"', false)
+            ->assertSee('id="qris_gambar"', false)
+            ->assertSee('id="batas_bayar_menit"', false)
+            ->assertDontSee('name="tunai_aktif"', false)
+            ->assertDontSee('name="qris_aktif"', false)
+            ->assertDontSee('Metode pembayaran');
+
+        $response->assertSeeInOrder([
+            'Aktivitas terbaru',
+            'Pengaturan QRIS',
+            'id="qris_nama_merchant"',
+        ], false);
+
+        $this->actingAs($superAdmin)->get('/admin/pengaturan/transaksi')->assertRedirect(route('admin.dashboard'));
+        $this->actingAs($superAdmin)->put('/admin/pengaturan/transaksi', [])->assertRedirect(route('admin.dashboard'));
+
+        $this->actingAs($superAdmin)
+            ->put('/admin/dashboard/qris', [
                 'qris_nama_merchant' => 'ANGKRINGAN TEST',
                 'qris_gambar' => UploadedFile::fake()->image('qris.png', 120, 120),
                 'batas_bayar_menit' => 20,
@@ -378,6 +408,10 @@ class AlurPesananTest extends TestCase
         $pengaturan = PengaturanTransaksi::current();
         $this->assertSame('ANGKRINGAN TEST', $pengaturan->qris_nama_merchant);
         $this->assertSame(20, (int) $pengaturan->batas_bayar_menit);
+        $this->assertTrue($pengaturan->qris_aktif);
+        $this->assertTrue($pengaturan->qrisTersedia());
         Storage::disk('public')->assertExists($pengaturan->qris_gambar);
+
+        $this->get('/')->assertOk()->assertSee('QRIS (unggah bukti bayar)');
     }
 }

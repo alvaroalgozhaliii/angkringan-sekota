@@ -12,29 +12,32 @@ class PenggunaController extends Controller
 {
     public function index()
     {
-        if (!Auth::user()->isSuperAdmin()) {
+        if (! Auth::user()->isSuperAdmin()) {
             abort(403, 'Hanya Super Admin yang dapat mengelola akun dan role.');
         }
         $pengguna = User::orderBy('created_at', 'desc')->get();
+
         return view('admin.pengguna.index', compact('pengguna'));
     }
 
     public function store(Request $request)
     {
-        if (!Auth::user()->isSuperAdmin()) abort(403);
+        if (! Auth::user()->isSuperAdmin()) {
+            abort(403);
+        }
 
         $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed',
-            'role'     => 'required|in:super_admin,owner,pegawai',
+            'role' => 'required|in:super_admin,pegawai',
         ]);
 
         User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
+            'name' => $request->name,
+            'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role'     => $request->role,
+            'role' => $request->role,
         ]);
 
         return back()->with('success', 'Pengguna berhasil ditambahkan.');
@@ -42,12 +45,12 @@ class PenggunaController extends Controller
 
     public function updateRole(Request $request, User $user)
     {
-        if (!Auth::user()->isSuperAdmin()) {
+        if (! Auth::user()->isSuperAdmin()) {
             abort(403);
         }
 
         $data = $request->validate([
-            'role' => 'required|in:super_admin,owner,pegawai',
+            'role' => 'required|in:super_admin,pegawai',
         ]);
 
         if ($user->id === Auth::id() && $data['role'] !== 'super_admin') {
@@ -60,12 +63,14 @@ class PenggunaController extends Controller
 
         $user->update(['role' => $data['role']]);
 
-        return back()->with('success', 'Hak akses ' . $user->name . ' diperbarui.');
+        return back()->with('success', 'Hak akses '.$user->name.' diperbarui.');
     }
 
     public function destroy(User $user)
     {
-        if (!Auth::user()->isSuperAdmin()) abort(403);
+        if (! Auth::user()->isSuperAdmin()) {
+            abort(403);
+        }
         if ($user->id === Auth::id()) {
             return back()->with('error', 'Anda tidak dapat menghapus akun sendiri.');
         }
@@ -73,6 +78,7 @@ class PenggunaController extends Controller
             return back()->with('error', 'Harus ada minimal satu akun Super Admin.');
         }
         $user->delete();
+
         return back()->with('success', 'Pengguna berhasil dihapus!');
     }
 }

@@ -139,8 +139,6 @@
                     </div>
                 @endif
             @else
-                <div class="hint">Syarat: {{ $pengaturan->tunai_syarat ?: '-' }}</div>
-                <div class="hint">Instruksi: {{ $pengaturan->tunai_instruksi ?: '-' }}</div>
                 @if(in_array($status, [\App\Support\OrderStatus::MENUNGGU_PEMBAYARAN, \App\Support\OrderStatus::MENUNGGU_VERIFIKASI], true))
                     <div class="divider"></div>
                     <form method="POST" action="{{ route('pegawai.pesanan.konfirmasiTunai', $transaksi) }}" onsubmit="return confirm('Uang sudah diterima? Pesanan langsung diproses dan stok dikurangi.')">

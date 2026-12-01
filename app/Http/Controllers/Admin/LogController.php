@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Http\Controllers\Pegawai;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class LogController extends PegawaiController
+class LogController extends Controller
 {
     public function index(Request $request)
     {
@@ -52,6 +53,8 @@ class LogController extends PegawaiController
             ->orderByDesc('tahun')
             ->pluck('tahun');
 
-        return view('pegawai.log.index', compact('logs', 'modul', 'tahun'));
+        $ruteLog = $request->routeIs('pegawai.*') ? 'pegawai.log.index' : 'admin.log.index';
+
+        return view('pegawai.log.index', compact('logs', 'modul', 'tahun', 'ruteLog'));
     }
 }

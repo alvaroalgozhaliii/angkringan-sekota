@@ -42,6 +42,15 @@
         @if($formAktif) @error('status') <div class="field-error">{{ $message }}</div> @enderror @endif
     </div>
 
+    @if($editMode)
+        <div class="form-group produk-span-2">
+            <label class="produk-check" for="{{ $id('is_best_seller') }}">
+                <input id="{{ $id('is_best_seller') }}" name="is_best_seller" type="checkbox" value="1" {{ $nilai('is_best_seller') ? 'checked' : '' }}>
+                <span>Best Seller</span>
+            </label>
+        </div>
+    @endif
+
     <div class="form-group">
         <label class="form-label" for="{{ $id('harga') }}">Harga (Rp)</label>
         <input id="{{ $id('harga') }}" name="harga" type="number" min="0" step="1" class="form-control" value="{{ $nilai('harga', $produk?->harga) }}" required>

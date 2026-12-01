@@ -540,8 +540,6 @@
                         <h2 class="card-title"><span class="icon">💵</span> Pembayaran Tunai</h2>
                         <div class="instruction">
                             <strong>Instruksi pembayaran</strong>
-                            @if($pengaturan->tunai_syarat)<div>{{ $pengaturan->tunai_syarat }}</div>@endif
-                            @if($pengaturan->tunai_instruksi)<div>{{ $pengaturan->tunai_instruksi }}</div>@endif
                             <div class="hint">Bayar ke kasir saat pesanan diambil/dikirim. Stok dipotong setelah kasir mengonfirmasi uang diterima.</div>
                         </div>
                     </div>

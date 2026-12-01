@@ -108,19 +108,6 @@ class ProdukController extends PegawaiController
         return back()->with('success', 'Stok '.$produk->nama.' diperbarui menjadi '.$produk->stok.'.');
     }
 
-    public function toggleBestSeller(Produk $produk)
-    {
-        DB::transaction(function () use ($produk) {
-            $sebelum = ['best_seller' => $produk->is_best_seller ? 'ya' : 'tidak'];
-            $produk->update(['is_best_seller' => ! $produk->is_best_seller]);
-            ActivityLogger::log('Produk & Stok', 'Ubah tanda best seller', $sebelum, [
-                'best_seller' => $produk->is_best_seller ? 'ya' : 'tidak',
-            ], 'produk', $produk->id);
-        });
-
-        return back()->with('success', 'Tanda best seller berhasil diubah.');
-    }
-
     private function validasi(Request $request): array
     {
         $data = $request->validate([
@@ -129,6 +116,7 @@ class ProdukController extends PegawaiController
             'harga' => 'required|numeric|min:0|max:999999999',
             'stok' => 'required|integer|min:0|max:999999',
             'status' => 'required|in:tayang,aktif,nonaktif',
+            'is_best_seller' => 'nullable|boolean',
             'deskripsi' => 'nullable|string|max:2000',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:'.UploadGambar::UKURAN_MAKSIMAL,
         ], [
@@ -146,6 +134,7 @@ class ProdukController extends PegawaiController
         ]);
 
         $data['kategori'] = trim((string) ($data['kategori'] ?? '')) ?: 'Lainnya';
+        $data['is_best_seller'] = $request->boolean('is_best_seller');
 
         return $data;
     }

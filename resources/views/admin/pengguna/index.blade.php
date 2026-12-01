@@ -58,7 +58,6 @@
                 <label class="form-label">Peran (Role)</label>
                 <select name="role" class="form-control" required>
                     <option value="pegawai" {{ old('role') === 'pegawai' ? 'selected' : '' }}>Pegawai</option>
-                    <option value="owner" {{ old('role') === 'owner' ? 'selected' : '' }}>Owner</option>
                     <option value="super_admin" {{ old('role') === 'super_admin' ? 'selected' : '' }}>Super Admin</option>
                 </select>
             </div>
@@ -100,7 +99,7 @@
                         </td>
                         <td data-label="Email">{{ $u->email }}</td>
                         <td data-label="Role">
-                            <span class="badge {{ $u->isSuperAdmin() ? 'badge-red' : ($u->isOwner() ? 'badge-green' : 'badge-gray') }}">
+                            <span class="badge {{ $u->isSuperAdmin() ? 'badge-red' : 'badge-gray' }}">
                                 {{ $u->roleLabel() }}
                             </span>
                         </td>
@@ -111,7 +110,6 @@
                                 @method('PATCH')
                                 <select name="role" class="form-control" aria-label="Role {{ $u->name }}">
                                     <option value="pegawai" {{ $u->role === 'pegawai' ? 'selected' : '' }}>Pegawai</option>
-                                    <option value="owner" {{ $u->role === 'owner' ? 'selected' : '' }}>Owner</option>
                                     <option value="super_admin" {{ $u->role === 'super_admin' ? 'selected' : '' }}>Super Admin</option>
                                 </select>
                                 <button type="submit" class="action-link" style="background:none;border:none;cursor:pointer;padding:0">Simpan</button>

@@ -41,32 +41,36 @@
         .login-back{margin-top:1.1rem;font-size:.78rem;color:rgba(255,255,255,.82);text-align:center}
         .login-back a{color:#fff;font-weight:600;text-decoration:none}
         .login-back a:hover{text-decoration:underline}
+        .login-photo-brand{display:none}
         @media(min-width:901px){
             body{align-items:stretch;justify-content:flex-start;padding:0;background:#FDF5F0}
             .login-bg{left:25%;right:0;background:#7A0C20}
-            .login-bg::after{background:linear-gradient(90deg,rgba(38,5,12,.16) 0%,rgba(38,5,12,.28) 100%)}
-            .login-shell{width:25%;max-width:none;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:clamp(1.5rem,3vw,3rem);background:#FDF5F0}
-            .login-card{width:min(100%,360px);padding:0;background:transparent;border-radius:0;box-shadow:none;color:#1A1A1A}
-            .brand-logo{background:transparent}
-            .brand-name{color:#1A1A1A}
-            .brand-sub{color:#5B5348}
-            .login-heading h1{color:#1A1A1A}
-            .login-heading p{color:#5B5348}
-            .alert-error{background:#FEE2E2;border-color:#FECACA;color:#991B1B}
-            .form-label{color:#5B5348}
-            .form-control{background:#fff;border-color:#9A9182;color:#1A1A1A}
-            .form-control::placeholder{color:#7A7267}
+            .login-bg::after{background:linear-gradient(90deg,rgba(38,5,12,.16) 0%,rgba(38,5,12,.28) 100%),radial-gradient(circle at 62.5% 50%,rgba(38,5,12,.38) 0%,rgba(38,5,12,0) 42%)}
+            .login-photo-brand{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;color:#FFFDF2;text-align:center;pointer-events:none}
+            .login-photo-brand img{width:clamp(64px,6vw,96px);height:clamp(64px,6vw,96px);object-fit:contain}
+            .login-photo-brand span{font-size:clamp(1.5rem,3vw,2.75rem);font-weight:800;letter-spacing:.14em;line-height:1.2}
+            .login-shell{width:25%;max-width:none;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:clamp(1rem,2vw,2rem);background:#FDF5F0}
+            .login-card{width:100%;max-width:360px;padding:clamp(1.25rem,2.2vw,2rem);background:#C8102E;border-radius:16px;box-shadow:0 12px 32px rgba(122,12,32,.18);color:#fff}
+            .brand-logo{background:#fff}
+            .brand-name{color:#fff}
+            .brand-sub{color:rgba(255,255,255,.78)}
+            .login-heading h1{color:#fff}
+            .login-heading p{color:rgba(255,255,255,.86)}
+            .alert-error{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.35);color:#fff}
+            .form-label{color:rgba(255,255,255,.9)}
+            .form-control{background:#FFFDF2;border-color:#FFFDF2;color:#1A1A1A}
+            .form-control::placeholder{color:#6B6256}
             .form-control:hover{background:#fff}
-            .form-control:focus{outline:3px solid rgba(200,16,46,.2);outline-offset:2px;background:#fff;border-color:#C8102E}
-            .form-control.error{border-color:#C8102E}
-            .remember-row input{accent-color:#C8102E}
-            .remember-row label{color:#5B5348}
-            .btn-login{background:#C8102E;color:#fff}
-            .btn-login:hover{background:#9E0C23}
-            .btn-login:active{background:#7A0C20}
-            .btn-login:focus-visible,.login-back a:focus-visible{outline-color:#C8102E}
-            .login-back{color:#5B5348}
-            .login-back a{color:#C8102E}
+            .form-control:focus{outline:3px solid rgba(255,253,242,.45);outline-offset:2px;background:#fff;border-color:#fff}
+            .form-control.error{border-color:#FFB3BC}
+            .remember-row input{accent-color:#FFFDF2}
+            .remember-row label{color:rgba(255,255,255,.9)}
+            .btn-login{background:#FFFDF2;color:#C8102E}
+            .btn-login:hover{background:#fff}
+            .btn-login:active{background:#FDF5F0}
+            .btn-login:focus-visible,.login-back a:focus-visible{outline-color:#FFFDF2}
+            .login-back{color:rgba(255,255,255,.82)}
+            .login-back a{color:#FFFDF2}
         }
         @media(max-width:700px){
             body{align-items:flex-start;padding:1rem}
@@ -90,6 +94,10 @@
     <div class="login-slide active" style="background-image:url('{{ asset('images/hero/slide1.jpg') }}')"></div>
     <div class="login-slide" style="background-image:url('{{ asset('images/hero/slide2.jpg') }}')"></div>
     <div class="login-slide" style="background-image:url('{{ asset('images/hero/slide3.jpg') }}')"></div>
+    <div class="login-photo-brand" aria-hidden="true">
+        <img src="{{ asset('images/logo.png') }}" alt="">
+        <span>ANGKRINGAN SEKOTA</span>
+    </div>
 </div>
 
 <main class="login-shell">

@@ -16,14 +16,14 @@ class DashboardRingkasanTest extends TestCase
     public function test_panel_ringkasan_menampilkan_angka_dari_transaksi(): void
     {
         $baseline = DashboardRingkasan::hitung();
-        $owner = $this->buatUser('owner');
+        $superAdmin = $this->buatUser('super_admin');
         $pegawai = $this->buatUser('pegawai');
 
-        $this->buatTransaksi('RINGKASAN-001', 50000, OrderStatus::DIPROSES, $owner->id);
+        $this->buatTransaksi('RINGKASAN-001', 50000, OrderStatus::DIPROSES, $superAdmin->id);
         $this->buatTransaksi('RINGKASAN-002', 25000, OrderStatus::SELESAI);
         $this->buatTransaksi('RINGKASAN-003', 10000, OrderStatus::MENUNGGU_VERIFIKASI);
-        $this->buatTransaksi('RINGKASAN-004', 99999, OrderStatus::DIBATALKAN, $owner->id);
-        $kemarin = $this->buatTransaksi('RINGKASAN-005', 30000, OrderStatus::SELESAI, $owner->id);
+        $this->buatTransaksi('RINGKASAN-004', 99999, OrderStatus::DIBATALKAN, $superAdmin->id);
+        $kemarin = $this->buatTransaksi('RINGKASAN-005', 30000, OrderStatus::SELESAI, $superAdmin->id);
         Transaksi::whereKey($kemarin->id)->update(['created_at' => now()->subDay()]);
 
         $aktual = DashboardRingkasan::hitung();
@@ -37,7 +37,7 @@ class DashboardRingkasanTest extends TestCase
 
         $rupiahHariIni = 'Rp'.number_format($aktual['uangMasukHariIni'], 0, ',', '.');
 
-        $this->actingAs($owner)->get('/owner/dashboard')->assertOk()
+        $this->actingAs($superAdmin)->get('/admin/dashboard')->assertOk()
             ->assertSee('Uang masuk hari ini')
             ->assertSee('Pengunjung hari ini')
             ->assertSee('Antrian saat ini')
@@ -72,11 +72,11 @@ class DashboardRingkasanTest extends TestCase
     public function test_tren_tujuh_hari_terakhir_memakai_filter_yang_sama(): void
     {
         $sebelum = collect(DashboardRingkasan::trenHarian())->keyBy('tanggal');
-        $owner = $this->buatUser('owner');
+        $superAdmin = $this->buatUser('super_admin');
 
         $selesai = $this->buatTransaksi('TREN-001', 10000, OrderStatus::SELESAI);
         $diproses = $this->buatTransaksi('TREN-002', 40000, OrderStatus::DIPROSES);
-        $batal = $this->buatTransaksi('TREN-003', 99999, OrderStatus::DIBATALKAN, $owner->id);
+        $batal = $this->buatTransaksi('TREN-003', 99999, OrderStatus::DIBATALKAN, $superAdmin->id);
         Transaksi::whereKey($selesai->id)->update(['created_at' => now()->subDays(2)]);
         Transaksi::whereKey($diproses->id)->update(['created_at' => now()->subDays(5)]);
         Transaksi::whereKey($batal->id)->update(['created_at' => now()->subDays(3)]);
@@ -101,13 +101,13 @@ class DashboardRingkasanTest extends TestCase
 
     public function test_tautan_antrian_membuka_daftar_pesanan_tersaring(): void
     {
-        $owner = $this->buatUser('owner');
+        $superAdmin = $this->buatUser('super_admin');
         $pegawai = $this->buatUser('pegawai');
 
-        $diproses = $this->buatTransaksi('RINGKASAN-FILTER-001', 50000, OrderStatus::DIPROSES, $owner->id);
+        $diproses = $this->buatTransaksi('RINGKASAN-FILTER-001', 50000, OrderStatus::DIPROSES, $superAdmin->id);
         $menunggu = $this->buatTransaksi('RINGKASAN-FILTER-002', 10000, OrderStatus::MENUNGGU_VERIFIKASI);
 
-        $this->actingAs($owner)->get('/admin/pesanan?grup=proses')->assertOk()
+        $this->actingAs($superAdmin)->get('/admin/pesanan?grup=proses')->assertOk()
             ->assertSee('Menampilkan antrian')
             ->assertSee('Proses')
             ->assertSee($diproses->nomor_transaksi)
@@ -122,9 +122,9 @@ class DashboardRingkasanTest extends TestCase
 
     public function test_tautan_data_pelanggan_memiliki_halaman(): void
     {
-        $owner = $this->buatUser('owner');
+        $superAdmin = $this->buatUser('super_admin');
 
-        $this->actingAs($owner)->get('/admin/pelanggan')->assertOk()
+        $this->actingAs($superAdmin)->get('/admin/pelanggan')->assertOk()
             ->assertSee('Data pelanggan')
             ->assertSee('Jumlah pesanan');
     }

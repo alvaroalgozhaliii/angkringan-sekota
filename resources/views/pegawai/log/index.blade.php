@@ -12,7 +12,7 @@
 
 @php
     $roleOptions = [
-        'super_admin' => 'Admin',
+        'super_admin' => 'Super Admin',
         'pegawai' => 'Pegawai',
         'sistem' => 'Sistem',
         'owner' => 'Owner',
@@ -32,7 +32,7 @@
 @endphp
 
 <div class="panel">
-    <form method="GET" action="{{ route('pegawai.log.index') }}" class="filter-bar" id="filterFormLog">
+    <form method="GET" action="{{ route($ruteLog) }}" class="filter-bar" id="filterFormLog">
         <div class="filter-field filter-field-search">
             <label class="form-label" for="q">Cari log</label>
             <input id="q" type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Aksi, modul, nama, atau data">
@@ -90,7 +90,7 @@
         <div class="filter-modal-actions">
             <button type="submit" form="filterFormLog" class="btn-sm btn-red">Terapkan</button>
             @if(request()->hasAny(['q', 'role', 'modul', 'bulan', 'tahun']))
-                <a href="{{ route('pegawai.log.index') }}" class="btn-sm btn-white">Atur ulang</a>
+                <a href="{{ route($ruteLog) }}" class="btn-sm btn-white">Atur ulang</a>
             @endif
         </div>
     </div>
