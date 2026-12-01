@@ -38,7 +38,7 @@ class Banner extends Model
     public function getGambarUrlAttribute(): string
     {
         if (! $this->gambar) {
-            return asset('images/hero/slide1.jpg');
+            return asset('images/hero/slide1.jpeg');
         }
 
         if (str_starts_with($this->gambar, 'http://') || str_starts_with($this->gambar, 'https://')) {

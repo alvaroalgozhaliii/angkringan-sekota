@@ -7,6 +7,9 @@
     <style>
         @page { size: 58mm auto; margin: 0; }
         * { box-sizing: border-box; }
+        input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; display: none; margin: 0; }
         html, body { margin: 0; padding: 0; background: #fff; }
         body { color: #111; font-family: 'Courier New', Courier, monospace; font-size: 10px; line-height: 1.35; }
         .print-bar { display: flex; justify-content: center; padding: 12px; font-family: Arial, sans-serif; }

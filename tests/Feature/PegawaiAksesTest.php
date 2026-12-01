@@ -112,9 +112,8 @@ class PegawaiAksesTest extends TestCase
     {
         $this->get('/admin/login')->assertOk()
             ->assertSee('<title>Login Admin - Angkringan Sekota</title>', false)
-            ->assertSee("background-image:url('".asset('images/hero/slide1.jpg')."')", false)
-            ->assertSee("background-image:url('".asset('images/hero/slide2.jpg')."')", false)
-            ->assertSee("background-image:url('".asset('images/hero/slide3.jpg')."')", false)
+            ->assertSee("background-image:url('".asset('images/hero/slide1.jpeg')."')", false)
+            ->assertSee("background-image:url('".asset('images/hero/slide3.jpeg')."')", false)
             ->assertSee('@media(min-width:901px)', false)
             ->assertSee('.login-shell{width:25%;', false)
             ->assertSee('.login-bg{left:25%;right:0', false)

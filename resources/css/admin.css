@@ -20,7 +20,7 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);dis
 a[href],button,summary,select,label[for],input[type="checkbox"],input[type="radio"]{cursor:pointer}
 input[type="checkbox"]{width:22px;height:22px;accent-color:var(--red)}
 input[type="number"]{appearance:textfield;-moz-appearance:textfield;-webkit-appearance:textfield}
-input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;margin:0}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;display:none;margin:0}
 button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .sidebar a:focus-visible,.sidebar button:focus-visible{outline-color:#fff}

@@ -48,6 +48,17 @@
         input, textarea, select, [contenteditable="true"] {
             caret-color: auto !important;
         }
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            appearance: none;
+            display: none;
+            margin: 0;
+        }
 
         :root {
             --red:        {{ $profil->warnaTema() }};
@@ -70,6 +81,16 @@
             --pad-y:      clamp(1.5rem, 1.1rem + 1.8vw, 4rem);
             --gap:        clamp(0.6rem, 0.5rem + 0.4vw, 1.25rem);
             --tap-min:    44px;
+        }
+
+        html,
+        body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
         }
 
         body {
@@ -273,6 +294,8 @@
             left: 0; right: 0; bottom: 0;
             overflow-y: auto;
             overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -281,6 +304,9 @@
                         opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
                         visibility 0.48s;
             will-change: transform, opacity;
+        }
+        .page::-webkit-scrollbar {
+            display: none;
         }
         .page.active {
             opacity: 1;
@@ -919,7 +945,12 @@
         .modal-body {
             padding: clamp(0.9rem, 3vw, 1.25rem);
             overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
             flex: 1;
+        }
+        .modal-body::-webkit-scrollbar {
+            display: none;
         }
         .order-items-list {
             display: flex;
@@ -3435,7 +3466,7 @@
         <div class="hero-slideshow" id="heroSlideshow">
             <img
                 class="hero-slide active"
-                src="{{ asset('images/hero/slide1.jpg') }}"
+                src="{{ asset('images/hero/slide1.jpeg') }}"
                 alt="Suasana malam {{ $namaUsaha }}"
                 width="1920"
                 height="1080"
@@ -3443,16 +3474,8 @@
                 decoding="async">
             <img
                 class="hero-slide"
-                src="{{ asset('images/hero/slide2.jpg') }}"
-                alt="Hidangan angkringan di meja lesehan"
-                width="1920"
-                height="1080"
-                loading="lazy"
-                decoding="async">
-            <img
-                class="hero-slide"
-                src="{{ asset('images/hero/slide3.jpg') }}"
-                alt="Wedangan dan camilan khas angkringan"
+                src="{{ asset('images/hero/slide3.jpeg') }}"
+                alt="Gerobak dan sajian khas {{ $namaUsaha }}"
                 width="1920"
                 height="1080"
                 loading="lazy"
@@ -3530,7 +3553,6 @@
         <div class="hero-dots" id="heroDots" role="group" aria-label="Pilih foto hero">
             <button type="button" class="hero-dot active" onclick="heroGoTo(0)" aria-label="Foto 1" aria-current="true"></button>
             <button type="button" class="hero-dot" onclick="heroGoTo(1)" aria-label="Foto 2"></button>
-            <button type="button" class="hero-dot" onclick="heroGoTo(2)" aria-label="Foto 3"></button>
         </div>
     </section>
 
@@ -3896,10 +3918,9 @@
 
                 <div class="story-visual">
                     <div class="story-card-media">
-                        <img src="{{ asset('images/about.jpg') }}"
-                             alt="Suasana angkringan sederhana di pinggir jalan kawasan Alun-Alun Tulungagung"
-                             loading="lazy"
-                             onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80'">
+                        <img src="{{ asset('images/hero/slide3.jpeg') }}"
+                             alt="Gerobak sederhana Angkringan Sekota di pinggir jalan"
+                             loading="lazy">
                         <div class="story-media-overlay" aria-hidden="true"></div>
                         <div class="story-media-tag">
                             <span class="tag-icon">📍</span>
@@ -3978,10 +3999,9 @@
 
                 <div class="story-visual">
                     <div class="story-card-media">
-                        <img src="{{ asset('images/hero/slide3.jpg') }}"
+                        <img src="{{ asset('images/hero/slide1.jpeg') }}"
                              alt="Warung Kopi Angkringan Sekota di Kepatihan Tulungagung"
-                             loading="lazy"
-                             onerror="this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80'">
+                             loading="lazy">
                         <div class="story-media-overlay" aria-hidden="true"></div>
                         <div class="story-media-tag">
                             <span class="tag-icon">☕</span>

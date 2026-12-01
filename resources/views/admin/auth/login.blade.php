@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        input[type="number"]{appearance:textfield;-moz-appearance:textfield}
+        input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;display:none;margin:0}
         body{font-family:'Poppins',sans-serif;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:1.25rem;overflow-x:hidden;background:#7A0C20}
         .login-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#7A0C20}
         .login-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease}
@@ -91,9 +93,8 @@
 </head>
 <body>
 <div class="login-bg" aria-hidden="true">
-    <div class="login-slide active" style="background-image:url('{{ asset('images/hero/slide1.jpg') }}')"></div>
-    <div class="login-slide" style="background-image:url('{{ asset('images/hero/slide2.jpg') }}')"></div>
-    <div class="login-slide" style="background-image:url('{{ asset('images/hero/slide3.jpg') }}')"></div>
+    <div class="login-slide active" style="background-image:url('{{ asset('images/hero/slide1.jpeg') }}')"></div>
+    <div class="login-slide" style="background-image:url('{{ asset('images/hero/slide3.jpeg') }}')"></div>
     <div class="login-photo-brand" aria-hidden="true">
         <img src="{{ asset('images/logo.png') }}" alt="">
         <span>ANGKRINGAN SEKOTA</span>
