@@ -3729,25 +3729,20 @@
         @php
             $pMakanan = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'makanan');
             $pMinuman = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'minuman');
-            $pLainnya = $produk->filter(fn($p) => !in_array(strtolower($p->kategori ?? ''), ['makanan','minuman']));
+            $pCamilan = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'camilan');
         @endphp
 
         {{-- Filter Row --}}
         <div class="filter-row">
-            <button type="button" class="filter-btn active" onclick="pilihKategori(this,'semua')">
-                Semua <span class="filter-count">{{ $produk->count() }}</span>
-            </button>
-            <button type="button" class="filter-btn" onclick="pilihKategori(this,'makanan')">
+            <button type="button" class="filter-btn active" onclick="pilihKategori(this,'makanan')">
                 Makanan <span class="filter-count">{{ $pMakanan->count() }}</span>
             </button>
             <button type="button" class="filter-btn" onclick="pilihKategori(this,'minuman')">
                 Minuman <span class="filter-count">{{ $pMinuman->count() }}</span>
             </button>
-            @if($pLainnya->count())
-            <button type="button" class="filter-btn" onclick="pilihKategori(this,'lainnya')">
-                Lainnya <span class="filter-count">{{ $pLainnya->count() }}</span>
+            <button type="button" class="filter-btn" onclick="pilihKategori(this,'camilan')">
+                Camilan <span class="filter-count">{{ $pCamilan->count() }}</span>
             </button>
-            @endif
         </div>
 
         {{-- Empty State untuk Search --}}
@@ -3755,7 +3750,7 @@
             <div class="empty-icon">🍽️🔍</div>
             <h4>Menu Tidak Ditemukan</h4>
             <p>Tidak ada hidangan yang cocok dengan pencarian "<strong id="searchQueryEcho"></strong>".</p>
-            <button type="button" class="btn-reset-filter" onclick="resetMenuFilters()">Tampilkan Semua Menu</button>
+            <button type="button" class="btn-reset-filter" onclick="resetMenuFilters()">Reset Filter</button>
         </div>
 
         @if($produk->isEmpty())
@@ -3824,16 +3819,16 @@
         </div>
         @endif
 
-        {{-- Lainnya --}}
-        @if($pLainnya->count())
-        <div class="menu-cat-block" data-kat="lainnya">
+        {{-- Camilan --}}
+        @if($pCamilan->count())
+        <div class="menu-cat-block" data-kat="camilan">
             <div class="menu-cat-label">
                 <div class="sub">Tersedia Juga</div>
-                <h4><span>Lainnya</span></h4>
+                <h4><span>Camilan</span></h4>
             </div>
             <div class="cards-grid">
-                @foreach($pLainnya as $item)
-                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="lainnya">
+                @foreach($pCamilan as $item)
+                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="camilan">
                     <div class="product-card-img">
                         <img src="{{ $item->gambar_url }}"
                              alt="{{ $item->nama }}"
@@ -5079,7 +5074,7 @@ document.addEventListener('click', (event) => {
 // =============================================
 //  FILTER & SEARCH MENU
 // =============================================
-let currentCategoryFilter = 'semua';
+let currentCategoryFilter = 'makanan';
 
 function pilihKategori(btn, kat) {
     document.querySelectorAll('#page-menu .filter-btn').forEach(b => b.classList.remove('active'));
@@ -5114,8 +5109,8 @@ function clearMenuSearch() {
 
 function resetMenuFilters() {
     clearMenuSearch();
-    const allBtn = document.querySelector('#page-menu .filter-btn');
-    pilihKategori(allBtn, 'semua');
+    const firstBtn = document.querySelector('#page-menu .filter-btn');
+    pilihKategori(firstBtn, 'makanan');
 }
 
 function applyMenuFilters() {
@@ -5128,7 +5123,7 @@ function applyMenuFilters() {
 
     catBlocks.forEach(block => {
         const blockKat = block.dataset.kat;
-        const matchesCategory = (kat === 'semua' || blockKat === kat);
+        const matchesCategory = blockKat === kat;
 
         let visibleInBlock = 0;
         const cards = block.querySelectorAll('.product-card');
@@ -5173,6 +5168,12 @@ function applyMenuFilters() {
             emptyState.style.display = 'none';
         }
     }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyMenuFilters);
+} else {
+    applyMenuFilters();
 }
 
 // =============================================

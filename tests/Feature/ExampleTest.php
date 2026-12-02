@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Produk;
 use App\Models\Transaksi;
 use App\Models\TransaksiDetail;
 use App\Support\OrderStatus;
@@ -45,6 +46,31 @@ class ExampleTest extends TestCase
             ->assertSee('<span class="hamburger-label">Menu</span>', false)
             ->assertSee('reviews-swipe-hint', false)
             ->assertDontSee('href="#"', false);
+    }
+
+    public function test_filter_menu_hanya_makanan_minuman_dan_camilan(): void
+    {
+        Produk::create([
+            'nama' => 'Camilan Uji',
+            'kategori' => 'Camilan',
+            'harga' => 5000,
+            'stok' => 10,
+            'status' => 'tayang',
+            'urutan' => 99,
+        ]);
+
+        $this->get('/')->assertOk()
+            ->assertSeeInOrder([
+                "pilihKategori(this,'makanan')",
+                "pilihKategori(this,'minuman')",
+                "pilihKategori(this,'camilan')",
+            ], false)
+            ->assertDontSee("pilihKategori(this,'semua')", false)
+            ->assertDontSee("pilihKategori(this,'lainnya')", false)
+            ->assertSee("let currentCategoryFilter = 'makanan';", false)
+            ->assertSee('data-kat="camilan"', false)
+            ->assertDontSee('data-kat="lainnya"', false)
+            ->assertDontSee('Tampilkan Semua Menu', false);
     }
 
     public function test_cek_pesanan_memiliki_tiga_state_responsive_dan_tabel_reflow(): void
