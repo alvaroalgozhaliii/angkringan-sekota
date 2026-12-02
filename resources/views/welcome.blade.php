@@ -3247,6 +3247,7 @@
             .hero-container { padding: clamp(2rem, 4vw, 3rem) var(--pad-x) clamp(2.75rem, 5vw, 3.75rem); }
             .hero-title { max-width: 16ch; font-size: clamp(2.1rem, 5vw, 3.3rem); }
             .hero-info-strip .strip-item { white-space: normal; min-width: 0; }
+            .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .menu-search-container { max-width: 380px; }
             .promo-banner-wrapper { aspect-ratio: 16 / 8; min-height: 220px; max-height: 320px; }
             .rc-card { width: min(46vw, 300px); }
@@ -3261,7 +3262,7 @@
                 .navbar-nav { display: none; }
                 .hamburger { display: inline-flex; min-width: var(--tap-min); min-height: var(--tap-min); }
                 .hero-title { font-size: clamp(1.95rem, 6vw, 2.8rem); }
-                .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
                 .footer-grid { gap: 1.5rem; }
             }
             @media (min-width: 769px) {
@@ -3272,7 +3273,11 @@
             }
         }
         @media (max-width: 600px) {
-            :root { --nav-h: 60px; }
+            :root {
+                --nav-h: 60px;
+                --pad-x: clamp(0.75rem, 0.6rem + 1.2vw, 1rem);
+                --pad-y: clamp(1.15rem, 1rem + 1.6vw, 1.6rem);
+            }
             body::before {
                 opacity: 0.42;
                 background-size: 70px 100%, 70px 100%, 100% 100%, 100% 100%, 2px 100%, 2px 100%;
@@ -3286,9 +3291,13 @@
             .hamburger-bars span { margin: 3px 0; }
             .mobile-menu ul a { min-height: var(--tap-min); display: flex; align-items: center; font-size: var(--fs-sm); }
             .page { top: var(--nav-h); }
+            .page-banner { padding: clamp(1rem, 3.5vw, 1.3rem) var(--pad-x); gap: 0.75rem; }
+            .page-banner-text h2 { font-size: clamp(1.15rem, 4.8vw, 1.45rem); margin-bottom: 0.25rem; }
+            .page-banner-text p { font-size: var(--fs-xs); line-height: 1.45; }
+            .page-banner-logo { width: 48px; height: 48px; border-width: 2px; }
             .hero { min-height: calc(100dvh - var(--nav-h)); align-items: flex-end; }
-            .hero-container { padding: clamp(1.5rem, 5vw, 2rem) var(--pad-x) clamp(2.75rem, 8vw, 3.5rem); gap: clamp(0.7rem, 2vw, 0.85rem); }
-            .hero-title { max-width: calc(100% - 4.5rem); font-size: clamp(1.75rem, 8vw, 2.5rem); text-align: left; }
+            .hero-container { padding: clamp(1.25rem, 4.5vw, 1.75rem) var(--pad-x) clamp(2.5rem, 7vw, 3.25rem); gap: clamp(0.55rem, 1.8vw, 0.75rem); }
+            .hero-title { max-width: calc(100% - 4.5rem); font-size: clamp(1.6rem, 7vw, 2.25rem); text-align: left; }
             .hero-subtitle { font-size: var(--fs-sm); line-height: 1.55; }
             .hero-actions { width: 100%; }
             .hero-actions .btn-primary,
@@ -3302,8 +3311,65 @@
             .section-header { flex-wrap: wrap; gap: 0.5rem; }
             .section-line { width: 32px; }
             .section-title { font-size: var(--fs-title); white-space: normal; text-align: center; }
-            .cards-grid { grid-template-columns: 1fr; gap: var(--gap); }
-            .product-card-footer { flex-wrap: wrap; }
+            .home-heading { font-size: clamp(1.25rem, 5.5vw, 1.55rem); }
+            .home-menu-head { padding: 0.75rem 0.85rem; margin-bottom: 1rem; }
+            .home-lead { font-size: var(--fs-sm); }
+            .home-visit h2 { font-size: clamp(1.25rem, 5vw, 1.55rem); }
+            .reviews-carousel-head h2 { font-size: clamp(1.05rem, 4.8vw, 1.3rem); }
+            .footer { padding: var(--pad-y) var(--pad-x) 1.25rem; }
+            .footer-grid { gap: 1.25rem; }
+            .cards-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.4rem;
+                align-items: stretch;
+            }
+            .product-card {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                min-width: 0;
+                border-radius: 12px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            }
+            .product-card-img { padding: 0.3rem; }
+            .product-card-body {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                padding: 0.42rem 0.35rem 0.45rem;
+            }
+            .product-card-name {
+                font-size: 0.7rem;
+                line-height: 1.25;
+                margin-bottom: 0.25rem;
+                min-height: calc(2 * 1.25em);
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .product-card-footer {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.25rem;
+                margin-top: auto;
+                flex-wrap: nowrap;
+            }
+            .product-card-price {
+                justify-content: center;
+                min-height: 0;
+                padding: 0.18rem 0.35rem;
+                border-radius: 999px;
+                font-size: 0.64rem;
+            }
+            .btn-pesan-item {
+                width: 100%;
+                min-height: var(--tap-min);
+                padding: 0.2rem 0.25rem;
+                border-radius: 10px;
+                font-size: 0.64rem;
+                line-height: 1.1;
+            }
             .menu-header-wrap { flex-direction: column; align-items: stretch; text-align: center; gap: 1rem; }
             .menu-header-wrap .menu-intro { text-align: center; }
             .menu-header-wrap .menu-intro p { margin: 0 auto; }
@@ -3380,8 +3446,13 @@
             .hero-brand-mark { width: 48px; height: 48px; }
             .hero-stamp { width: 84px; height: 84px; }
             .section-title { font-size: 1.1rem; }
-            .product-card-body { padding: 0.75rem 0.85rem; }
-            .product-card-name { font-size: 0.82rem; }
+            .cards-grid { gap: 0.3rem; }
+            .product-card { border-radius: 10px; }
+            .product-card-img { padding: 0.22rem; }
+            .product-card-body { padding: 0.34rem 0.28rem 0.38rem; }
+            .product-card-name { font-size: 0.64rem; }
+            .product-card-price { font-size: 0.6rem; padding: 0.14rem 0.25rem; }
+            .btn-pesan-item { font-size: 0.6rem; padding: 0.18rem 0.15rem; }
             .rc-card { width: calc(100vw - 2 * var(--pad-x)); padding: 1rem; }
             .story-heading { font-size: 1.15rem; }
             .footer-grid { gap: 1.25rem; }

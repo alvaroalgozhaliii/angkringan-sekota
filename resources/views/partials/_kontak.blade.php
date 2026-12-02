@@ -6,7 +6,7 @@
 <div id="page-kontak" class="page">
 
     {{-- Banner Header Minimalis --}}
-    <div class="relative bg-gradient-to-b from-[#C8102E] to-[#9E0C23] text-white py-12 px-4 sm:px-6 lg:px-8 text-center shadow-inner">
+    <div class="relative bg-gradient-to-b from-[#C8102E] to-[#9E0C23] text-white py-8 px-4 sm:py-12 sm:px-6 lg:px-8 text-center shadow-inner">
         <div class="max-w-3xl mx-auto">
             <span class="inline-block text-xs uppercase tracking-widest font-semibold text-rose-200 mb-2">
                 Pusat Kota Tulungagung
@@ -36,16 +36,16 @@
     </div>
 
     {{-- Konten Utama Halaman --}}
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-8 sm:space-y-12">
 
         {{-- Grid Baris 1: Informasi Kontak, Alamat, dan Peta --}}
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-stretch">
             
             {{-- Kolom Kiri: WhatsApp & Detail Info --}}
-            <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-6">
 
                 {{-- Kartu WhatsApp & Pemesanan Cepat --}}
-                <div class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between">
+                <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2.5 text-[#C8102E] font-semibold text-xs uppercase tracking-wider mb-2">
                             <span class="w-2 h-2 rounded-full bg-[#C8102E]"></span>
@@ -91,7 +91,7 @@
                 </div>
 
                 {{-- Kartu Alamat & Fasilitas --}}
-                <div class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm hover:shadow-md transition-shadow duration-200 space-y-5">
+                <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow duration-200 space-y-5">
                     <div>
                         <h2 class="text-base font-bold text-stone-900 tracking-tight mb-4 flex items-center gap-2">
                             <svg class="w-5 h-5 text-[#C8102E]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -200,7 +200,7 @@
 
             {{-- Kolom Kanan: Peta Interaktif & Petunjuk Arah --}}
             <div class="lg:col-span-7 flex flex-col">
-                <div class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col h-full">
+                <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col h-full">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <div>
                             <h2 class="text-xl font-bold text-stone-900 tracking-tight">
@@ -223,7 +223,7 @@
                     </div>
 
                     {{-- Kontainer Iframe Peta --}}
-                    <div class="relative w-full flex-1 aspect-[4/3] sm:aspect-auto min-h-[280px] sm:min-h-[400px] rounded-xl overflow-hidden border border-stone-200 bg-stone-100 shadow-inner">
+                    <div class="relative w-full flex-1 aspect-[4/3] sm:aspect-auto min-h-[240px] sm:min-h-[400px] rounded-xl overflow-hidden border border-stone-200 bg-stone-100 shadow-inner">
                         <iframe 
                             src="https://maps.google.com/maps?q=-8.0593353,111.9106113&hl=id&z=17&output=embed"
                             width="100%" 
@@ -268,7 +268,7 @@
             $avgScore = $totalCount > 0 ? number_format($daftarUlasan->avg('rating'), 1) : '5.0';
         @endphp
 
-        <div class="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-8">
+        <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-8 shadow-sm space-y-6 sm:space-y-8">
             
             {{-- Header Bagian Ulasan --}}
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-100">
@@ -303,10 +303,10 @@
             </div>
 
             {{-- Grid Sub-bagian: Form di Kiri, Feed di Kanan --}}
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
 
                 {{-- Kolom Kiri: Form Kirim Ulasan --}}
-                <div class="lg:col-span-5 bg-stone-50 border border-stone-200 rounded-xl p-5 sm:p-6 space-y-4">
+                <div class="lg:col-span-5 bg-stone-50 border border-stone-200 rounded-xl p-4 sm:p-6 space-y-4">
                     <div>
                         <h3 class="text-base font-bold text-stone-900">
                             Tulis Ulasan Anda
