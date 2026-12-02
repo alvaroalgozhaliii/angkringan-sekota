@@ -212,6 +212,10 @@ class PegawaiAksesTest extends TestCase
             ->assertSee('id="daftarProduk"', false)
             ->assertSee('id="panelTambahProduk"', false)
             ->assertSee('id="produkEditModal"', false)
+            ->assertSee('id="produkHapusModal"', false)
+            ->assertSee('data-produk-hapus-form', false)
+            ->assertSee('data-produk-hapus=', false)
+            ->assertDontSee("confirm('Hapus produk", false)
             ->assertSee('id="tambah_nama"', false)
             ->assertSee('id="edit_nama"', false)
             ->assertSee('id="edit_is_best_seller"', false)
@@ -267,6 +271,9 @@ class PegawaiAksesTest extends TestCase
         $baru = Produk::where('nama', 'Produk Baru Uji')->firstOrFail();
         $this->assertSame(0, (int) $baru->urutan);
         $this->assertFalse((bool) $baru->is_best_seller);
+
+        $this->actingAs($pegawai)->delete('/pegawai/produk/'.$baru->id)->assertRedirect();
+        $this->assertDatabaseMissing('produk', ['id' => $baru->id]);
     }
 
     public function test_super_admin_bisa_membuka_dashboard_dan_log(): void

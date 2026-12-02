@@ -433,3 +433,118 @@ if (!kurangiGerak.matches) {
     if (target) buka(target, false);
   }
 })();
+
+(function () {
+  const modal = document.getElementById('produkHapusModal');
+  if (!modal) return;
+
+  const namaEl = document.getElementById('produkHapusNama');
+  const metaEl = document.getElementById('produkHapusMeta');
+  const gambarEl = document.getElementById('produkHapusGambar');
+  const confirmBtn = document.getElementById('produkHapusConfirm');
+  const closeButtons = modal.querySelectorAll('[data-produk-hapus-close]');
+  const cancelBtn = modal.querySelector('.produk-hapus-actions [data-produk-hapus-close]') || closeButtons[0];
+  let activeForm = null;
+  let activeTrigger = null;
+
+  const bacaData = (button) => {
+    try {
+      return JSON.parse(button?.dataset.produkHapus || '{}');
+    } catch (error) {
+      return {};
+    }
+  };
+
+  const tutup = () => {
+    modal.hidden = true;
+    document.body.classList.remove('filter-modal-open');
+    if (confirmBtn) {
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Hapus produk';
+    }
+    const triggerToFocus = activeTrigger;
+    activeForm = null;
+    activeTrigger = null;
+    if (triggerToFocus) {
+      triggerToFocus.setAttribute('aria-expanded', 'false');
+      triggerToFocus.focus();
+    }
+  };
+
+  const buka = (form, button) => {
+    const data = bacaData(button);
+    activeForm = form;
+    activeTrigger = button;
+
+    if (namaEl) namaEl.textContent = data.nama || 'Produk terpilih';
+    if (metaEl) metaEl.textContent = [data.kategori, data.harga].filter(Boolean).join(' • ');
+
+    if (gambarEl) {
+      if (data.gambar) {
+        gambarEl.src = data.gambar;
+        gambarEl.alt = data.nama ? 'Foto ' + data.nama : '';
+        gambarEl.hidden = false;
+      } else {
+        gambarEl.removeAttribute('src');
+        gambarEl.alt = '';
+        gambarEl.hidden = true;
+      }
+    }
+
+    if (confirmBtn) {
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Hapus produk';
+    }
+
+    modal.hidden = false;
+    document.body.classList.add('filter-modal-open');
+    button?.setAttribute('aria-expanded', 'true');
+    cancelBtn?.focus();
+  };
+
+  document.querySelectorAll('[data-produk-hapus-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const button = form.querySelector('[data-produk-hapus]');
+      buka(form, button);
+    });
+  });
+
+  confirmBtn?.addEventListener('click', () => {
+    if (!activeForm || confirmBtn.disabled) return;
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'Menghapus...';
+    HTMLFormElement.prototype.submit.call(activeForm);
+  });
+
+  closeButtons.forEach((button) => button.addEventListener('click', tutup));
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) tutup();
+  });
+
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      tutup();
+      return;
+    }
+
+    if (e.key !== 'Tab') return;
+    const focusable = Array.from(
+      modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => !el.hidden);
+
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+})();
