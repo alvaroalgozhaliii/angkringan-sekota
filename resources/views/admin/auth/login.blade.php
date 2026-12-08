@@ -156,11 +156,14 @@
 </main>
 
 <script>
+    // Menangani fungsi pembantu pada bagian ini.
     (function () {
         const slides = document.querySelectorAll('.login-slide');
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
         let current = 0;
         let timer = null;
+
+        // Menampilkan.
 
         function show(next) {
             if (next === current) return;
@@ -169,10 +172,14 @@
             current = next;
         }
 
+        // Menangani start.
+
         function start() {
             if (reduced.matches || timer !== null) return;
             timer = setInterval(() => show((current + 1) % slides.length), 4500);
         }
+
+        // Menangani stop.
 
         function stop() {
             if (timer !== null) clearInterval(timer);

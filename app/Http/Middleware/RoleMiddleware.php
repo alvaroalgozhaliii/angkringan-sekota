@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
+    // Menangani.
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = Auth::user();

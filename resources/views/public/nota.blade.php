@@ -11,28 +11,34 @@
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; display: none; margin: 0; }
         html, body { margin: 0; padding: 0; background: #fff; }
-        body { color: #111; font-family: 'Courier New', Courier, monospace; font-size: 10px; line-height: 1.35; }
+        body { color: #111; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; }
         .print-bar { display: flex; justify-content: center; padding: 12px; font-family: Arial, sans-serif; }
         .print-btn {
             min-height: 44px; padding: 10px 18px; border: 0; border-radius: 8px;
             background: #111; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
         }
-        .nota { width: 58mm; max-width: 100%; margin: 0 auto; padding: 4mm 3mm 6mm; }
+        .nota { width: min(100% - 2rem, 420px); margin: 0 auto; padding: 1.25rem 0 2rem; }
         .center { text-align: center; }
         .shop { font-size: 12px; font-weight: 800; text-transform: uppercase; overflow-wrap: anywhere; }
         .muted { color: #555; }
         .rule { border-top: 1px dashed #777; margin: 3mm 0; }
-        .row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
+        .row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
         .row span { color: #555; flex: 0 0 auto; }
-        .row strong { text-align: right; max-width: 68%; overflow-wrap: anywhere; }
+        .row strong { text-align: right; max-width: 72%; min-width: 0; overflow-wrap: anywhere; }
         .item { margin-bottom: 3mm; }
         .item-name { font-weight: 800; overflow-wrap: anywhere; }
-        .item-line { display: flex; justify-content: space-between; gap: 6px; }
-        .item-line strong { white-space: nowrap; }
+        .item-line { display: flex; justify-content: space-between; gap: 8px; }
+        .item-line span, .item-line strong { min-width: 0; overflow-wrap: anywhere; }
+        .item-line strong { text-align: right; }
         .total { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 800; }
+        @media screen and (max-width: 480px) {
+            .nota { width: calc(100% - 2rem); }
+            .row { gap: 8px; }
+        }
         @media print {
             .print-bar { display: none; }
-            .nota { margin: 0; padding: 3mm 2mm 5mm; }
+            body { font-size: 10px; line-height: 1.35; }
+            .nota { width: 58mm; max-width: 100%; margin: 0; padding: 3mm 2mm 5mm; }
         }
     </style>
 </head>

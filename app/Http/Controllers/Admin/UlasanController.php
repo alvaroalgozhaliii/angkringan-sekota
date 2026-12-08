@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class UlasanController extends Controller
 {
+    // Menampilkan.
     public function index(Request $request)
     {
         $filter = $request->get('filter', 'semua');
@@ -33,6 +34,8 @@ class UlasanController extends Controller
         ));
     }
 
+    // Mengubah status Aktif.
+
     public function toggleAktif(Testimonial $ulasan)
     {
         $ulasan->update(['is_active' => !$ulasan->is_active]);
@@ -41,6 +44,8 @@ class UlasanController extends Controller
 
         return back()->with('success', "Ulasan dari \"{$ulasan->customer_name}\" berhasil {$status}.");
     }
+
+    // Menghapus.
 
     public function destroy(Testimonial $ulasan)
     {

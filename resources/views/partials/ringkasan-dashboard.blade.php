@@ -12,6 +12,7 @@
         $labelTanggal = collect($ringkasan['tren'])->pluck('label')->all();
         $rupiahGrafik = fn($angka) => 'Rp'.number_format($angka, 0, ',', '.');
         $pengunjungGrafik = fn($angka) => $angka.' pengunjung';
+        // Menangani fungsi pembantu pada bagian ini.
         $bangunGrafik = function (string $kunci, int $lebarGrafik, int $tinggiGrafik) use ($ringkasan, $paddingGrafik): array {
             $nilai = array_column($ringkasan['tren'], $kunci);
             $maks = max(1, max($nilai));

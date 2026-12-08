@@ -16,6 +16,8 @@ class NotifikasiPesanan extends Model
         'dibaca' => 'boolean',
     ];
 
+    // Menangani transaksi.
+
     public function transaksi()
     {
         return $this->belongsTo(Transaksi::class, 'transaksi_id');

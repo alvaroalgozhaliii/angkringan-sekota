@@ -11,10 +11,14 @@ class Pesan extends Model
         'nama_pengirim', 'nomor_wa', 'email', 'isi_pesan', 'status',
     ];
 
+    // Menyaring Belum Dibaca.
+
     public function scopeBelumDibaca($query)
     {
         return $query->where('status', 'belum_dibaca');
     }
+
+    // Menangani mark As Read.
 
     public function markAsRead(): void
     {

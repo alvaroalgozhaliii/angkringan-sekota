@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class PesananController extends Controller
 {
+    // Menampilkan.
     public function index(Request $request)
     {
         $query = Transaksi::with(['details', 'user']);
@@ -48,6 +49,8 @@ class PesananController extends Controller
         return view('admin.pesanan.index', compact('pesanan'));
     }
 
+    // Menyiapkan.
+
     public function edit(Transaksi $transaksi)
     {
         $transaksi->load('details');
@@ -59,6 +62,8 @@ class PesananController extends Controller
 
         return view('admin.pesanan.edit', compact('transaksi', 'metode'));
     }
+
+    // Memperbarui.
 
     public function update(Request $request, Transaksi $transaksi)
     {
@@ -127,6 +132,8 @@ class PesananController extends Controller
             ->route('admin.pesanan.index')
             ->with('success', 'Pesanan ' . $transaksi->nomor_transaksi . ' diperbarui.');
     }
+
+    // Menangani batal.
 
     public function batal(Transaksi $transaksi)
     {

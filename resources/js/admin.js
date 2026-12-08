@@ -1,8 +1,13 @@
+// Menangani hamburger.
 const hamburger = document.getElementById('hamburger');
+// Menangani sidebar.
 const sidebar = document.getElementById('sidebar');
+// Menangani backdrop.
 const backdrop = document.getElementById('sidebarBackdrop');
+// Menangani kurangiGerak.
 const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Mengatur setSidebar.
 const setSidebar = (open) => {
   if (!sidebar) return;
   sidebar.classList.toggle('open', open);
@@ -32,10 +37,13 @@ document.addEventListener('click', (e) => {
 });
 
 function updateClock() {
+  // Menangani timeEl.
   const timeEl = document.getElementById('clockTime');
+  // Menangani dateEl.
   const dateEl = document.getElementById('clockDate');
   if (!timeEl || !dateEl) return;
 
+  // Menangani sekarang.
   const sekarang = new Date();
   timeEl.textContent = new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Jakarta',
@@ -56,11 +64,15 @@ updateClock();
 setInterval(updateClock, 1000);
 
 (function () {
+  // Menangani nav.
   const nav = document.getElementById('sidebarNav');
+  // Menangani indicator.
   const indicator = document.getElementById('sidebarIndicator');
   if (!nav || !indicator) return;
 
+  // Menangani links.
   const links = Array.from(nav.querySelectorAll('a'));
+  // Menangani activeLink.
   let activeLink = nav.querySelector('a.active');
 
   function positionIndicator(target, animate = true) {
@@ -68,8 +80,11 @@ setInterval(updateClock, 1000);
       indicator.style.opacity = '0';
       return;
     }
+    // Menangani top.
     const top = target.offsetTop;
+    // Menangani height.
     const height = target.offsetHeight;
+    // Menangani gerak.
     const gerak = animate && !kurangiGerak.matches;
 
     indicator.style.transition = gerak
@@ -80,7 +95,9 @@ setInterval(updateClock, 1000);
     indicator.style.opacity = '1';
   }
 
+  // Menangani prevTop.
   const prevTop = sessionStorage.getItem('sekota_nav_prev_top');
+  // Menangani prevHeight.
   const prevHeight = sessionStorage.getItem('sekota_nav_prev_height');
   sessionStorage.removeItem('sekota_nav_prev_top');
   sessionStorage.removeItem('sekota_nav_prev_height');
@@ -104,11 +121,14 @@ setInterval(updateClock, 1000);
       if (e.metaKey || e.ctrlKey || e.button !== 0 || link.target === '_blank' || link.classList.contains('active')) {
         return;
       }
+      // Menangani targetUrl.
       const targetUrl = link.href;
       if (!targetUrl || targetUrl.startsWith('#')) return;
 
       e.preventDefault();
+      // Menangani currentOriginTop.
       const currentOriginTop = activeLink ? activeLink.offsetTop : link.offsetTop;
+      // Menangani currentOriginHeight.
       const currentOriginHeight = activeLink ? activeLink.offsetHeight : link.offsetHeight;
       sessionStorage.setItem('sekota_nav_prev_top', String(currentOriginTop));
       sessionStorage.setItem('sekota_nav_prev_height', String(currentOriginHeight));
@@ -123,6 +143,7 @@ setInterval(updateClock, 1000);
         return;
       }
 
+      // Menangani content.
       const content = document.querySelector('.content');
       if (content) {
         content.style.transition = 'opacity .2s ease, transform .2s ease';
@@ -143,10 +164,12 @@ setInterval(updateClock, 1000);
 if (!kurangiGerak.matches) {
   document.querySelectorAll('.btn-row a, .page-header a').forEach((link) => {
     link.addEventListener('click', (e) => {
+      // Menangani href.
       const href = link.getAttribute('href');
       if (!href || href.startsWith('#') || link.target === '_blank' || e.ctrlKey || e.metaKey || link.classList.contains('active')) {
         return;
       }
+      // Menangani content.
       const content = document.querySelector('.content');
       if (content) {
         content.style.transition = 'opacity .18s ease, transform .18s ease';
@@ -159,12 +182,16 @@ if (!kurangiGerak.matches) {
 
 (function () {
   document.querySelectorAll('.ringkasan-grafik-trigger').forEach((button) => {
+    // Menangani kecil.
     const kecil = button.querySelector('.ringkasan-grafik-kecil');
+    // Menangani besar.
     const besar = button.querySelector('.ringkasan-grafik-besar');
+    // Menangani item.
     const item = button.closest('.ringkasan-item');
     if (!kecil || !besar) return;
 
     button.addEventListener('click', () => {
+      // Menangani melebar.
       const melebar = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!melebar));
       kecil.hidden = !melebar;
@@ -177,11 +204,14 @@ if (!kurangiGerak.matches) {
 
 (function () {
   document.querySelectorAll('[data-filter-modal-open]').forEach((button) => {
+    // Menangani modal.
     const modal = document.getElementById(button.dataset.filterModalOpen);
     if (!modal) return;
 
+    // Menutup closeButton.
     const closeButton = modal.querySelector('[data-filter-modal-close]');
 
+    // Menutup tutup.
     const tutup = () => {
       modal.hidden = true;
       document.body.classList.remove('filter-modal-open');
@@ -210,13 +240,18 @@ if (!kurangiGerak.matches) {
 })();
 
 (function () {
+  // Menangani modal.
   const modal = document.getElementById('logDetailModal');
   if (!modal) return;
 
+  // Menangani body.
   const body = modal.querySelector('#logDetailBody');
+  // Menutup closeButtons.
   const closeButtons = modal.querySelectorAll('[data-log-detail-close]');
+  // Menangani trigger.
   let trigger = null;
 
+  // Menutup tutup.
   const tutup = () => {
     modal.hidden = true;
     document.body.classList.remove('filter-modal-open');
@@ -226,13 +261,17 @@ if (!kurangiGerak.matches) {
     }
   };
 
+  // Menyiapkan pasangField.
   const pasangField = (label, value) => {
+    // Menangani baris.
     const baris = document.createElement('div');
     baris.className = 'log-detail-field';
 
+    // Menangani kunci.
     const kunci = document.createElement('dt');
     kunci.textContent = label;
 
+    // Mengisi isi.
     const isi = document.createElement('dd');
     isi.textContent = value || '-';
 
@@ -241,16 +280,20 @@ if (!kurangiGerak.matches) {
     return baris;
   };
 
+  // Menyiapkan pasangBlok.
   const pasangBlok = (label, items) => {
+    // Menangani box.
     const box = document.createElement('div');
     box.className = 'log-box';
 
+    // Menangani judul.
     const judul = document.createElement('span');
     judul.className = 'log-box-label';
     judul.textContent = label;
     box.appendChild(judul);
 
     if (!Array.isArray(items) || items.length === 0) {
+      // Menangani kosong.
       const kosong = document.createElement('div');
       kosong.className = 'log-box-value';
       kosong.textContent = 'Tidak ada data';
@@ -260,12 +303,15 @@ if (!kurangiGerak.matches) {
     }
 
     items.forEach((item) => {
+      // Menangani baris.
       const baris = document.createElement('div');
       baris.className = 'log-box-row';
 
+      // Mengisi isi.
       const isi = document.createElement('span');
       isi.className = 'log-box-value';
 
+      // Menangani kunci.
       const kunci = document.createElement('strong');
       kunci.textContent = (item && item.label ? item.label : '') + ':';
 
@@ -279,6 +325,7 @@ if (!kurangiGerak.matches) {
 
   document.querySelectorAll('[data-log-detail-trigger]').forEach((button) => {
     button.addEventListener('click', () => {
+      // Menangani data.
       let data = {};
       try {
         data = JSON.parse(button.dataset.logDetail || '{}');
@@ -289,6 +336,7 @@ if (!kurangiGerak.matches) {
       trigger = button;
       body.replaceChildren();
 
+      // Menangani fields.
       const fields = document.createElement('dl');
       fields.className = 'log-detail-fields';
       [
@@ -322,15 +370,22 @@ if (!kurangiGerak.matches) {
 })();
 
 (function () {
+  // Menangani modal.
   const modal = document.getElementById('produkEditModal');
   if (!modal) return;
 
+  // Menangani form.
   const form = document.getElementById('produkEditForm');
+  // Menangani judul.
   const judul = document.getElementById('produkEditTitle');
+  // Menangani gambar.
   const gambar = document.getElementById('edit_gambarPreview');
+  // Menangani field.
   const field = (name) => form?.querySelector(`[name="${name}"]`);
+  // Menangani trigger.
   let trigger = null;
 
+  // Membaca bacaData.
   const bacaData = (button) => {
     try {
       return JSON.parse(button?.dataset.produkEdit || '{}');
@@ -339,7 +394,9 @@ if (!kurangiGerak.matches) {
     }
   };
 
+  // Mengisi isi.
   const isi = (name, value) => {
+    // Menangani element.
     const element = field(name);
     if (!element) return;
 
@@ -348,9 +405,12 @@ if (!kurangiGerak.matches) {
       return;
     }
 
+    // Menangani teks.
     const teks = String(value ?? '');
     if (element.tagName === 'SELECT') {
+      // Menangani opsi.
       const opsi = Array.from(element.options);
+      // Menangani cocok.
       let cocok = opsi.find((item) => item.value === teks)
         || opsi.find((item) => item.value.toLowerCase() === teks.toLowerCase());
 
@@ -368,6 +428,7 @@ if (!kurangiGerak.matches) {
     element.value = teks;
   };
 
+  // Menutup tutup.
   const tutup = () => {
     modal.hidden = true;
     document.body.classList.remove('filter-modal-open');
@@ -375,10 +436,13 @@ if (!kurangiGerak.matches) {
     trigger?.focus();
   };
 
+  // Membuka buka.
   const buka = (button, isiDariBaris = true) => {
+    // Menangani data.
     const data = bacaData(button);
     trigger = button;
 
+    // Menangani idForm.
     const idForm = form?.querySelector('[name="edit_produk_id"]');
     if (form && data.action) form.action = data.action;
     if (idForm) idForm.value = String(data.id ?? '');
@@ -403,6 +467,7 @@ if (!kurangiGerak.matches) {
         }
       }
 
+      // Menangani berkas.
       const berkas = document.getElementById('edit_gambar');
       if (berkas) berkas.value = '';
     }
@@ -413,6 +478,7 @@ if (!kurangiGerak.matches) {
     modal.querySelector('[name="nama"]')?.focus();
   };
 
+  // Menangani triggers.
   const triggers = Array.from(document.querySelectorAll('[data-produk-edit]'));
   triggers.forEach((button) => button.addEventListener('click', () => buka(button)));
 
@@ -428,25 +494,37 @@ if (!kurangiGerak.matches) {
   });
 
   if (modal.dataset.bukaError === '1') {
+    // Menangani id.
     const id = form?.querySelector('[name="edit_produk_id"]')?.value;
+    // Menangani target.
     const target = triggers.find((button) => String(bacaData(button).id || '') === String(id || ''));
     if (target) buka(target, false);
   }
 })();
 
 (function () {
+  // Menangani modal.
   const modal = document.getElementById('produkHapusModal');
   if (!modal) return;
 
+  // Menangani namaEl.
   const namaEl = document.getElementById('produkHapusNama');
+  // Menangani metaEl.
   const metaEl = document.getElementById('produkHapusMeta');
+  // Menangani gambarEl.
   const gambarEl = document.getElementById('produkHapusGambar');
+  // Menangani confirmBtn.
   const confirmBtn = document.getElementById('produkHapusConfirm');
+  // Menutup closeButtons.
   const closeButtons = modal.querySelectorAll('[data-produk-hapus-close]');
+  // Menangani cancelBtn.
   const cancelBtn = modal.querySelector('.produk-hapus-actions [data-produk-hapus-close]') || closeButtons[0];
+  // Menangani activeForm.
   let activeForm = null;
+  // Menangani activeTrigger.
   let activeTrigger = null;
 
+  // Membaca bacaData.
   const bacaData = (button) => {
     try {
       return JSON.parse(button?.dataset.produkHapus || '{}');
@@ -455,6 +533,7 @@ if (!kurangiGerak.matches) {
     }
   };
 
+  // Menutup tutup.
   const tutup = () => {
     modal.hidden = true;
     document.body.classList.remove('filter-modal-open');
@@ -462,6 +541,7 @@ if (!kurangiGerak.matches) {
       confirmBtn.disabled = false;
       confirmBtn.textContent = 'Hapus produk';
     }
+    // Menangani triggerToFocus.
     const triggerToFocus = activeTrigger;
     activeForm = null;
     activeTrigger = null;
@@ -471,7 +551,9 @@ if (!kurangiGerak.matches) {
     }
   };
 
+  // Membuka buka.
   const buka = (form, button) => {
+    // Menangani data.
     const data = bacaData(button);
     activeForm = form;
     activeTrigger = button;
@@ -505,6 +587,7 @@ if (!kurangiGerak.matches) {
   document.querySelectorAll('[data-produk-hapus-form]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      // Menangani button.
       const button = form.querySelector('[data-produk-hapus]');
       buka(form, button);
     });
@@ -531,12 +614,15 @@ if (!kurangiGerak.matches) {
     }
 
     if (e.key !== 'Tab') return;
+    // Menangani focusable.
     const focusable = Array.from(
       modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
     ).filter((el) => !el.hidden);
 
     if (focusable.length === 0) return;
+    // Menangani first.
     const first = focusable[0];
+    // Menangani last.
     const last = focusable[focusable.length - 1];
 
     if (e.shiftKey && document.activeElement === first) {

@@ -10,6 +10,7 @@ use App\Support\OrderStatus;
 
 class DashboardController extends PegawaiController
 {
+    // Menampilkan.
     public function index()
     {
         $statusAktif = [

@@ -22,6 +22,7 @@
         5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
         9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
     ];
+    // Menangani fungsi pembantu pada bagian ini.
     $formatLogValue = function ($value, $key = null) {
         if ($key === 'status' && is_string($value)) {
             return \App\Support\OrderStatus::label($value);

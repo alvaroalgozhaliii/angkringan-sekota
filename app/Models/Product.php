@@ -19,6 +19,8 @@ class Product extends Model
         'status',
     ];
 
+    // Menangani category.
+
     public function category()
     {
         return $this->belongsTo(Category::class);

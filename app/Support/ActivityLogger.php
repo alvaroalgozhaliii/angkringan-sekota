@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 
 final class ActivityLogger
 {
+    // Menangani log.
     public static function log(
         string $modul,
         string $aksi,
@@ -37,6 +38,8 @@ final class ActivityLogger
         ]);
     }
 
+    // Menangani ringkas.
+
     private static function ringkas(mixed $data): ?array
     {
         if ($data === null) {
@@ -61,6 +64,8 @@ final class ActivityLogger
 
         return $hasil;
     }
+
+    // Menangani pendek.
 
     private static function pendek(string $nilai): string
     {

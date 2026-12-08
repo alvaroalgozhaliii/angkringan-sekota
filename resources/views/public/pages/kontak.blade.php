@@ -427,5 +427,5 @@
     </div>
 
     {{-- Footer --}}
-    @include('partials._footer')
+    @include('public.partials.footer')
 </div>

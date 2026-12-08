@@ -38,7 +38,7 @@
 </div>
 
 {{-- Filter Tabs --}}
-<div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
+<div class="review-filter-tabs" style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
     <a href="{{ route('admin.ulasan.index', ['filter' => 'semua']) }}"
        style="padding:.45rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;border:1.5px solid {{ $filter === 'semua' ? 'var(--red)' : 'var(--border)' }};background:{{ $filter === 'semua' ? 'var(--red)' : '#fff' }};color:{{ $filter === 'semua' ? '#fff' : 'var(--text)' }}">
         Semua ({{ $totalAll }})

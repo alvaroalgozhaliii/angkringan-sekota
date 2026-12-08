@@ -32,6 +32,8 @@ class PengaturanTransaksi extends Model
         'batas_bayar_menit' => 'integer',
     ];
 
+    // Menangani qris Url.
+
     public function qrisUrl(): ?string
     {
         return $this->qris_gambar
@@ -41,6 +43,8 @@ class PengaturanTransaksi extends Model
             : null;
     }
 
+    // Menangani current.
+
     public static function current(): self
     {
         return static::query()->firstOrCreate([], [
@@ -49,10 +53,14 @@ class PengaturanTransaksi extends Model
         ]);
     }
 
+    // Menangani qris Tersedia.
+
     public function qrisTersedia(): bool
     {
         return $this->qrisUrl() !== null;
     }
+
+    // Menangani metode Diizinkan.
 
     public function metodeDiizinkan(): array
     {

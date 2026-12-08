@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class ProdukController extends PegawaiController
 {
+    // Menampilkan.
     public function index(Request $request)
     {
         $query = Produk::query();
@@ -36,6 +37,8 @@ class ProdukController extends PegawaiController
         return view('pegawai.produk.index', compact('produk'));
     }
 
+    // Menyimpan.
+
     public function store(Request $request)
     {
         $data = $this->validasi($request);
@@ -53,6 +56,8 @@ class ProdukController extends PegawaiController
 
         return back()->with('success', 'Produk '.$produk->nama.' berhasil ditambahkan.');
     }
+
+    // Memperbarui.
 
     public function update(Request $request, Produk $produk)
     {
@@ -77,6 +82,8 @@ class ProdukController extends PegawaiController
         return redirect()->route('pegawai.produk.index')->with('success', 'Produk '.$produk->nama.' berhasil diperbarui.');
     }
 
+    // Menghapus.
+
     public function destroy(Produk $produk)
     {
         $gambar = $produk->gambar;
@@ -88,6 +95,8 @@ class ProdukController extends PegawaiController
 
         return back()->with('success', 'Produk '.$produk->nama.' berhasil dihapus.');
     }
+
+    // Memperbarui Stok.
 
     public function updateStok(Request $request, Produk $produk)
     {
@@ -107,6 +116,8 @@ class ProdukController extends PegawaiController
 
         return back()->with('success', 'Stok '.$produk->nama.' diperbarui menjadi '.$produk->stok.'.');
     }
+
+    // Menangani validasi.
 
     private function validasi(Request $request): array
     {
@@ -138,6 +149,8 @@ class ProdukController extends PegawaiController
 
         return $data;
     }
+
+    // Menangani ringkas.
 
     private function ringkas(Produk $produk): array
     {

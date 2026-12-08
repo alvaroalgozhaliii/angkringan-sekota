@@ -11,6 +11,8 @@ class ExpirePesanan extends Command
 
     protected $description = 'Menandai pesanan yang melewati batas waktu bayar sebagai kedaluwarsa';
 
+    // Menangani.
+
     public function handle(PesananService $service): int
     {
         $jumlah = $service->jalankanKedaluwarsa();

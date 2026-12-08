@@ -11,6 +11,8 @@ class Category extends Model
 
     protected $fillable = ['name', 'description'];
 
+    // Menangani products.
+
     public function products()
     {
         return $this->hasMany(Product::class);

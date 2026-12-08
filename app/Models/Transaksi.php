@@ -52,50 +52,70 @@ class Transaksi extends Model
         'stok_dikurangi' => 'boolean',
     ];
 
+    // Menangani details.
+
     public function details()
     {
         return $this->hasMany(TransaksiDetail::class, 'transaksi_id');
     }
+
+    // Menangani user.
 
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    // Menangani details Pembayaran.
+
     public function detailsPembayaran()
     {
         return $this->hasMany(NotifikasiPesanan::class, 'transaksi_id');
     }
+
+    // Menangani notifikasi.
 
     public function notifikasi()
     {
         return $this->hasMany(NotifikasiPesanan::class, 'transaksi_id');
     }
 
+    // Menangani diverifikasi Oleh.
+
     public function diverifikasiOleh()
     {
         return $this->belongsTo(User::class, 'verified_by');
     }
+
+    // Menangani disetujui Oleh.
 
     public function disetujuiOleh()
     {
         return $this->belongsTo(User::class, 'disetujui_oleh');
     }
 
+    // Mengambil Sumber Label Attribute.
+
     public function getSumberLabelAttribute(): string
     {
         return $this->sumber === 'website' ? 'Online' : 'Kasir';
     }
+
+    // Menyaring Hari Ini.
 
     public function scopeHariIni($query)
     {
         return $query->whereDate('created_at', Carbon::today());
     }
 
+    // Mengambil Status Label Attribute.
+
     public function getStatusLabelAttribute(): string
     {
         return OrderStatus::label($this->status);
     }
+
+    // Mengambil Bukti Url Attribute.
 
     public function getBuktiUrlAttribute(): ?string
     {
@@ -105,6 +125,8 @@ class Transaksi extends Model
                 : asset('storage/'.$this->bukti_pembayaran))
             : null;
     }
+
+    // Menangani link Whatsapp.
 
     public function linkWhatsapp(): ?string
     {
@@ -121,25 +143,35 @@ class Transaksi extends Model
         return 'https://wa.me/'.$nomor.'?text='.rawurlencode($pesan);
     }
 
+    // Mengambil Formatted Total Attribute.
+
     public function getFormattedTotalAttribute(): string
     {
         return 'Rp '.number_format($this->total_harga, 0, ',', '.');
     }
+
+    // Mengambil Formatted Uang Diterima Attribute.
 
     public function getFormattedUangDiterimaAttribute(): string
     {
         return 'Rp '.number_format($this->uang_diterima, 0, ',', '.');
     }
 
+    // Mengambil Formatted Kembalian Attribute.
+
     public function getFormattedKembalianAttribute(): string
     {
         return 'Rp '.number_format($this->kembalian, 0, ',', '.');
     }
 
+    // Mengambil Formatted Waktu Attribute.
+
     public function getFormattedWaktuAttribute(): string
     {
         return $this->created_at ? $this->created_at->format('H:i') : '-';
     }
+
+    // Mengambil Formatted Tanggal Waktu Attribute.
 
     public function getFormattedTanggalWaktuAttribute(): string
     {

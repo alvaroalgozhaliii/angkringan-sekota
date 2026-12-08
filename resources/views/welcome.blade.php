@@ -14,6 +14,7 @@
     <!-- Tailwind CSS (dengan preflight false untuk menjaga kompatibilitas tema yang ada) -->
     <script defer src="https://cdn.tailwindcss.com"></script>
     <script>
+        // Menangani fungsi pembantu pada bagian ini.
         document.addEventListener('DOMContentLoaded', function () {
             if (window.tailwind) {
                 tailwind.config = {
@@ -2723,9 +2724,8 @@
         .footer-social-text span {
             font-size: 0.72rem;
             color: rgba(255,255,255,0.78);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
         .footer-contact-item {
             display: grid;
@@ -2768,21 +2768,23 @@
             position: relative;
         }
         .promo-banner-container {
+            width: 100%;
             max-width: 1100px;
             margin: 0 auto;
             padding: 0 var(--pad-x);
         }
         .promo-banner-wrapper {
             position: relative;
+            width: 100%;
+            margin-inline: auto;
             border-radius: 22px;
             overflow: hidden;
             touch-action: pan-y;
             background: #141416;
             box-shadow: 0 14px 34px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.06);
             border: 1px solid rgba(200,16,46,0.18);
-            aspect-ratio: 21 / 8;
-            min-height: clamp(180px, 28vw, 240px);
-            max-height: 380px;
+            aspect-ratio: 2 / 1;
+            min-height: clamp(180px, 24vw, 260px);
         }
         .promo-banner-track {
             position: relative;
@@ -2813,10 +2815,12 @@
             will-change: transform;
         }
         .promo-banner-card {
-            display: block;
+            display: flex;
             width: 100%;
             height: 100%;
             position: relative;
+            align-items: center;
+            justify-content: center;
             text-decoration: none;
             color: inherit;
             overflow: hidden;
@@ -2824,7 +2828,7 @@
         .promo-banner-img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             display: block;
         }
@@ -2840,11 +2844,7 @@
             .promo-banner-section {
                 padding: 1.25rem 0 0.75rem;
             }
-            .promo-banner-wrapper {
-                border-radius: 16px;
-                aspect-ratio: 16 / 9;
-                min-height: 200px;
-            }
+            .promo-banner-wrapper { border-radius: 16px; }
         }
 
         /* ===================================================
@@ -3249,7 +3249,6 @@
             .hero-info-strip .strip-item { white-space: normal; min-width: 0; }
             .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .menu-search-container { max-width: 380px; }
-            .promo-banner-wrapper { aspect-ratio: 16 / 8; min-height: 220px; max-height: 320px; }
             .rc-card { width: min(46vw, 300px); }
             .contact-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
             .about-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3295,17 +3294,18 @@
             .page-banner-text h2 { font-size: clamp(1.15rem, 4.8vw, 1.45rem); margin-bottom: 0.25rem; }
             .page-banner-text p { font-size: var(--fs-xs); line-height: 1.45; }
             .page-banner-logo { width: 48px; height: 48px; border-width: 2px; }
-            .hero { min-height: calc(100dvh - var(--nav-h)); align-items: flex-end; }
-            .hero-container { padding: clamp(1.25rem, 4.5vw, 1.75rem) var(--pad-x) clamp(2.5rem, 7vw, 3.25rem); gap: clamp(0.55rem, 1.8vw, 0.75rem); }
-            .hero-title { max-width: calc(100% - 4.5rem); font-size: clamp(1.6rem, 7vw, 2.25rem); text-align: left; }
-            .hero-subtitle { font-size: var(--fs-sm); line-height: 1.55; }
-            .hero-actions { width: 100%; }
+            .hero { min-height: calc(100dvh - var(--nav-h)); align-items: center; }
+            .hero-container { padding: clamp(1.25rem, 4.5vw, 1.75rem) var(--pad-x) clamp(2.5rem, 7vw, 3.25rem); gap: clamp(0.55rem, 1.8vw, 0.75rem); align-items: center; text-align: center; }
+            .hero-brand-mark { margin-inline: auto; }
+            .hero-title { max-width: min(100%, 18ch); font-size: clamp(1.6rem, 7vw, 2.25rem); text-align: center; }
+            .hero-subtitle { max-width: 34rem; font-size: var(--fs-sm); line-height: 1.55; text-align: center; }
+            .hero-actions { width: 100%; justify-content: center; }
             .hero-actions .btn-primary,
             .hero-actions .btn-outline { flex: 1 1 100%; width: 100%; }
             .hero-stamp { width: clamp(88px, 28vw, 120px); height: clamp(88px, 28vw, 120px); top: clamp(0.5rem, 2vw, 1rem); right: 0.5rem; opacity: 0.85; }
             .hero-scratch { display: none; }
-            .hero-info-strip { flex-direction: column; align-items: flex-start; gap: 0.45rem; padding: 0.7rem var(--pad-x); font-size: var(--fs-xs); text-align: left; }
-            .hero-info-strip .strip-item { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+            .hero-info-strip { flex-direction: column; align-items: center; gap: 0.45rem; padding: 0.7rem var(--pad-x); font-size: var(--fs-xs); text-align: center; }
+            .hero-info-strip .strip-item { white-space: normal; min-width: 0; overflow-wrap: anywhere; justify-content: center; }
             .hero-info-strip .strip-sep { display: none; }
             .bestsellers, .home-intro, .home-visit { padding: var(--pad-y) var(--pad-x); }
             .section-header { flex-wrap: wrap; gap: 0.5rem; }
@@ -3319,8 +3319,8 @@
             .footer { padding: var(--pad-y) var(--pad-x) 1.25rem; }
             .footer-grid { gap: 1.25rem; }
             .cards-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 0.4rem;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: clamp(0.6rem, 2.5vw, 0.9rem);
                 align-items: stretch;
             }
             .product-card {
@@ -3336,17 +3336,14 @@
                 flex: 1;
                 display: flex;
                 flex-direction: column;
-                padding: 0.42rem 0.35rem 0.45rem;
+                padding: 0.65rem clamp(0.55rem, 2.5vw, 0.8rem) 0.75rem;
             }
             .product-card-name {
-                font-size: 0.7rem;
-                line-height: 1.25;
-                margin-bottom: 0.25rem;
-                min-height: calc(2 * 1.25em);
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
+                font-size: clamp(0.8rem, 2.6vw, 0.9rem);
+                line-height: 1.35;
+                margin-bottom: 0.35rem;
+                min-height: calc(2 * 1.35em);
+                overflow-wrap: anywhere;
             }
             .product-card-footer {
                 flex-direction: column;
@@ -3358,17 +3355,17 @@
             .product-card-price {
                 justify-content: center;
                 min-height: 0;
-                padding: 0.18rem 0.35rem;
+                padding: 0.25rem 0.45rem;
                 border-radius: 999px;
-                font-size: 0.64rem;
+                font-size: clamp(0.72rem, 2.3vw, 0.8rem);
             }
             .btn-pesan-item {
                 width: 100%;
                 min-height: var(--tap-min);
-                padding: 0.2rem 0.25rem;
+                padding: 0.35rem 0.4rem;
                 border-radius: 10px;
-                font-size: 0.64rem;
-                line-height: 1.1;
+                font-size: 0.75rem;
+                line-height: 1.25;
             }
             .menu-header-wrap { flex-direction: column; align-items: stretch; text-align: center; gap: 1rem; }
             .menu-header-wrap .menu-intro { text-align: center; }
@@ -3377,7 +3374,7 @@
             .btn-search-clear { width: var(--tap-min); height: var(--tap-min); right: 4px; }
             .filter-row { justify-content: flex-start; margin-bottom: 1.25rem; }
             .filter-btn { flex: 1 1 auto; justify-content: center; }
-            .promo-banner-wrapper { aspect-ratio: 16 / 9; min-height: clamp(180px, 52vw, 220px); max-height: none; border-radius: 14px; }
+            .promo-banner-wrapper { border-radius: 14px; }
             .reviews-section { padding: var(--pad-y) var(--pad-x); }
             .reviews-grid { grid-template-columns: 1fr; }
             .reviews-header-wrap { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
@@ -3427,7 +3424,6 @@
             .hero-info-strip .strip-item { white-space: normal; min-width: 0; }
             .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .product-card-footer { flex-wrap: nowrap; }
-            .promo-banner-wrapper { aspect-ratio: 21 / 8; min-height: 240px; max-height: 380px; }
             .rc-card { width: min(300px, calc(100vw - 2 * var(--pad-x))); }
             .home-visit-inner { grid-template-columns: 1.1fr 0.9fr; }
             .quote-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3446,13 +3442,13 @@
             .hero-brand-mark { width: 48px; height: 48px; }
             .hero-stamp { width: 84px; height: 84px; }
             .section-title { font-size: 1.1rem; }
-            .cards-grid { gap: 0.3rem; }
+            .cards-grid { gap: 0.5rem; }
             .product-card { border-radius: 10px; }
-            .product-card-img { padding: 0.22rem; }
-            .product-card-body { padding: 0.34rem 0.28rem 0.38rem; }
-            .product-card-name { font-size: 0.64rem; }
-            .product-card-price { font-size: 0.6rem; padding: 0.14rem 0.25rem; }
-            .btn-pesan-item { font-size: 0.6rem; padding: 0.18rem 0.15rem; }
+            .product-card-img { padding: 0.35rem; }
+            .product-card-body { padding: 0.55rem 0.5rem 0.65rem; }
+            .product-card-name { font-size: 0.78rem; }
+            .product-card-price { font-size: 0.7rem; padding: 0.22rem 0.3rem; }
+            .btn-pesan-item { font-size: 0.72rem; padding: 0.3rem; }
             .rc-card { width: calc(100vw - 2 * var(--pad-x)); padding: 1rem; }
             .story-heading { font-size: 1.15rem; }
             .footer-grid { gap: 1.25rem; }
@@ -3521,615 +3517,21 @@
     </ul>
 </div>
 
-{{-- ==============================================================
-     PAGE: BERANDA
-     ============================================================== --}}
-<div id="page-beranda" class="page active">
-    @php
-        // Ulasan asli saja. Kosong = bagian tidak ditampilkan.
-        $testimoni = [];
-        $namaUsaha = $profil->nama_usaha ?? 'Angkringan Sekota';
-        $alamatUsaha = $profil->alamat ?? 'Tulungagung, Jawa Timur';
-        $jamBuka = $profil->jam_buka ?? '17.00 - 23.00 WIB';
-    @endphp
+@php
+    $testimoni = [];
+    $namaUsaha = $profil->nama_usaha ?? 'Angkringan Sekota';
+    $alamatUsaha = $profil->alamat ?? 'Tulungagung, Jawa Timur';
+    $jamBuka = $profil->jam_buka ?? '17.00 - 23.00 WIB';
+@endphp
 
-    <section class="hero" aria-label="Beranda {{ $namaUsaha }}">
-        <div class="hero-slideshow" id="heroSlideshow">
-            <img
-                class="hero-slide active"
-                src="{{ asset('images/hero/slide1.jpeg') }}"
-                alt="Suasana malam {{ $namaUsaha }}"
-                width="1920"
-                height="1080"
-                fetchpriority="high"
-                decoding="async">
-            <img
-                class="hero-slide"
-                src="{{ asset('images/hero/slide3.jpeg') }}"
-                alt="Gerobak dan sajian khas {{ $namaUsaha }}"
-                width="1920"
-                height="1080"
-                loading="lazy"
-                decoding="async">
-        </div>
-        <div class="hero-overlay" aria-hidden="true"></div>
+@include('public.pages.beranda')
 
-        {{-- Cap stempel melingkar di hero: identitas warung dicap di atas foto (R-19: animasi 1x) --}}
-        <svg class="hero-stamp" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
-            <!-- Filter tinta tidak merata untuk efek cap nyata -->
-            <defs>
-                <filter id="inkRough" x="-5%" y="-5%" width="110%" height="110%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="2" result="noise"/>
-                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
-                </filter>
-            </defs>
-            <g filter="url(#inkRough)">
-                <!-- Lingkaran luar tebal -->
-                <circle cx="110" cy="110" r="100" stroke="#C8102E" stroke-width="5.5" fill="none" opacity="0.88"/>
-                <!-- Lingkaran dalam tipis -->
-                <circle cx="110" cy="110" r="86" stroke="#C8102E" stroke-width="1.8" fill="none" opacity="0.6"/>
-                <!-- Siluet gerobak angkringan di tengah -->
-                <g transform="translate(110,110)" fill="#C8102E" opacity="0.9">
-                    <!-- Atap/tenda gerobak -->
-                    <path d="M-38,-12 L-28,-28 Q0,-36 28,-28 L38,-12 Z"/>
-                    <!-- Badan gerobak -->
-                    <rect x="-32" y="-12" width="64" height="22" rx="2"/>
-                    <!-- Kaki penyangga kiri -->
-                    <rect x="-26" y="10" width="4" height="14" rx="1"/>
-                    <!-- Kaki penyangga kanan -->
-                    <rect x="22" y="10" width="4" height="14" rx="1"/>
-                    <!-- Roda kiri -->
-                    <circle cx="-20" cy="28" r="9" stroke="#C8102E" stroke-width="2.5" fill="none"/>
-                    <circle cx="-20" cy="28" r="3" fill="#C8102E"/>
-                    <!-- Roda kanan -->
-                    <circle cx="20" cy="28" r="9" stroke="#C8102E" stroke-width="2.5" fill="none"/>
-                    <circle cx="20" cy="28" r="3" fill="#C8102E"/>
-                    <!-- Tiang penyambung antar roda -->
-                    <rect x="-29" y="26" width="58" height="3" rx="1"/>
-                    <!-- Asap/wap hangat di atas -->
-                    <path d="M-10,-38 Q-7,-44 -10,-50" stroke="#C8102E" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-                    <path d="M0,-36 Q3,-43 0,-50" stroke="#C8102E" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
-                    <path d="M10,-38 Q13,-44 10,-50" stroke="#C8102E" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-                </g>
-                <!-- Teks melingkar atas: ANGKRINGAN SEKOTA -->
-                <text font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#C8102E" opacity="0.92" letter-spacing="3.2">
-                    <textPath href="#stampCircleTop" startOffset="50%" text-anchor="middle">ANGKRINGAN SEKOTA</textPath>
-                </text>
-                <!-- Teks melingkar bawah: titik-titik pemisah -->
-                <text font-family="Georgia, serif" font-size="11" fill="#C8102E" opacity="0.65" letter-spacing="5">
-                    <textPath href="#stampCircleBot" startOffset="50%" text-anchor="middle">· · · · · · · · · · · ·</textPath>
-                </text>
-                <!-- Path lingkaran untuk textPath -->
-                <defs>
-                    <path id="stampCircleTop" d="M 110,110 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0"/>
-                    <path id="stampCircleBot" d="M 110,110 m -74,0 a 74,74 0 0,0 148,0"/>
-                </defs>
-            </g>
-        </svg>
+@include('public.pages.menu')
 
-        {{-- Coretan garis merah: motif gestural merah di sudut bawah kanan (R-31: identitas berulang) --}}
-        <svg class="hero-scratch" viewBox="0 0 90 65" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <line x1="8" y1="58" x2="82" y2="6" stroke="#8B0000" stroke-width="3.5" stroke-linecap="round" opacity="0.80"/>
-            <line x1="14" y1="62" x2="78" y2="12" stroke="#9E0C23" stroke-width="2.2" stroke-linecap="round" opacity="0.60"/>
-            <line x1="22" y1="60" x2="88" y2="18" stroke="#C8102E" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
-            <line x1="4" y1="48" x2="55" y2="4" stroke="#8B0000" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
-        </svg>
+@include('public.pages.tentang-kami')
 
-        <div class="hero-container">
-            <h1 class="hero-title">{{ $profil->judul_beranda ?: $namaUsaha }}</h1>
-            <p class="hero-subtitle">{{ $profil->deskripsi_beranda ?: 'Angkringan khas Solo dengan cita rasa autentik: wedang jahe, nasi kucing, dan gorengan hangat setiap malam.' }}</p>
+@include('public.pages.kontak')
 
-        </div>
-
-        <div class="hero-dots" id="heroDots" role="group" aria-label="Pilih foto hero">
-            <button type="button" class="hero-dot active" onclick="heroGoTo(0)" aria-label="Foto 1" aria-current="true"></button>
-            <button type="button" class="hero-dot" onclick="heroGoTo(1)" aria-label="Foto 2"></button>
-        </div>
-    </section>
-
-    {{-- Strip info langsung di bawah hero: data konkret, bukan klaim --}}
-    <div class="hero-info-strip" aria-label="Info singkat">
-        <span class="strip-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            Buka tiap hari, {{ $jamBuka }}
-        </span>
-        <span class="strip-sep" aria-hidden="true"></span>
-        <span class="strip-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            {{ $alamatUsaha }}
-        </span>
-        <span class="strip-sep" aria-hidden="true"></span>
-        <span class="strip-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-            Mulai Rp 2.000,-
-        </span>
-    </div>
-
-    {{-- ============================================================
-         BANNER PROMO CAROUSEL (MENGGANTIKAN BEKAS BAGIAN ULASAN)
-         Dapat diganti oleh pegawai melalui web admin
-         ============================================================ --}}
-    @php
-        $activeBanners = isset($banners) ? $banners : collect();
-    @endphp
-    @if($profil->tampilkan_banner && $activeBanners->isNotEmpty())
-        <section class="promo-banner-section" aria-label="Banner Promo Angkringan Sekota">
-            <div class="promo-banner-container">
-                <div class="promo-banner-wrapper" id="promoBannerWrap" data-autoplay-delay="5000">
-                    <div class="promo-banner-track" id="promoBannerTrack">
-                        @foreach($activeBanners as $index => $banner)
-                            <div class="promo-banner-slide {{ $index === 0 ? 'active' : '' }}" data-index="{{ $index }}" @if($index !== 0) aria-hidden="true" @endif>
-                                <div class="promo-banner-card">
-                                    <img src="{{ $banner->gambar_url }}" alt="Banner promo Angkringan Sekota {{ $index + 1 }}" class="promo-banner-img" width="1200" height="600" loading="{{ $index === 0 ? 'eager' : 'lazy' }}" decoding="async">
-                                    <span class="promo-banner-veil" aria-hidden="true"></span>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        </section>
-    @endif
-
-    <section class="bestsellers" aria-labelledby="home-menu-heading">
-        {{-- Watermark logo samar: motif identitas yang sama dengan cap hero, opacity 5.5% (R-20) --}}
-        <img
-            class="section-watermark"
-            src="{{ $profil->logo_url ?? asset('images/logo.png') }}"
-            alt=""
-            aria-hidden="true"
-            width="320"
-            height="320"
-            loading="lazy"
-            decoding="async">
-        <div class="bestsellers-container">
-            <div class="home-menu-head">
-                <span class="home-kicker">Dari dapur</span>
-                <h2 id="home-menu-heading" class="home-heading">Menu favorit untuk mulai</h2>
-                <p class="home-lead">Pilih beberapa item, lalu lanjut ke halaman menu kalau mau lihat semuanya.</p>
-            </div>
-
-            <div class="cards-grid">
-                @forelse($produk->take(6) as $item)
-                <div class="product-card">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             width="400"
-                             height="400"
-                             loading="lazy"
-                             decoding="async">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                @empty
-                <div class="home-empty-menu">
-                    Menu sedang dipersiapkan. Silakan cek lagi nanti, atau langsung mampir ke warung.
-                </div>
-                @endforelse
-            </div>
-
-            @if($produk->isNotEmpty())
-            <button type="button" class="btn-cta-full" onclick="goTo('menu')">Lihat Semua Menu</button>
-            @endif
-        </div>
-    </section>
-
-    @if(count($testimoni))
-    <section class="home-intro" aria-labelledby="home-quotes-heading">
-        <div class="bestsellers-container">
-            <h2 id="home-quotes-heading" class="home-heading">Kata pelanggan</h2>
-            <div class="quote-grid" style="margin-top:1.5rem">
-                @foreach($testimoni as $t)
-                <blockquote class="quote-item"><p>{{ $t['isi'] }}</p><cite>{{ $t['nama'] }}</cite></blockquote>
-                @endforeach
-            </div>
-        </div>
-    </section>
-    @endif
-
-    {{-- ============================================================
-         CAROUSEL ULASAN PENGUNJUNG (DIPINDAH PAS DI ATAS FOOTER)
-         Data dari: $ulasan (Testimonial::aktif()->terbaru()->get())
-         ============================================================ --}}
-    <section class="reviews-carousel-section" aria-labelledby="rc-heading" id="home-reviews-carousel">
-        @php $totalUlasan = $ulasan->count(); @endphp
-
-        <div class="reviews-carousel-head">
-            <h2 id="rc-heading">Kata pengunjung <span>Angkringan Sekota</span></h2>
-            @if($totalUlasan > 1)<p class="reviews-swipe-hint">Geser untuk melihat ulasan lain</p>@endif
-        </div>
-
-        @if($totalUlasan > 0)
-        <div class="reviews-carousel-track-wrap" id="rcTrack" role="region" aria-label="Daftar ulasan pengunjung">
-            <div class="reviews-carousel-track">
-                @foreach($ulasan as $u)
-                @php
-                    $bintang = str_repeat('★', $u->rating) . str_repeat('☆', 5 - $u->rating);
-                @endphp
-                <article class="rc-card">
-                    <div class="rc-card-top">
-                        <div class="rc-avatar" aria-hidden="true">{{ $u->inisial }}</div>
-                        <div class="rc-meta">
-                            <div class="rc-name">{{ $u->customer_name }}</div>
-                            <div class="rc-time">{{ $u->waktu_format }}</div>
-                        </div>
-                        <div class="rc-stars" aria-label="Bintang {{ $u->rating }} dari 5">{{ $bintang }}</div>
-                    </div>
-                    <p class="rc-text">&ldquo;{{ $u->review }}&rdquo;</p>
-                </article>
-                @endforeach
-            </div>
-        </div>
-        @else
-        <p class="rc-empty">Belum ada ulasan. <button type="button" onclick="goTo('kontak')" style="background:none;border:none;color:var(--red);font-weight:700;cursor:pointer;font-family:inherit;font-size:inherit;">Jadilah yang pertama memberi ulasan.</button></p>
-        @endif
-    </section>
-
-    @include('partials._footer')
-</div>
-
-{{-- ==============================================================
-     PAGE: MENU
-     ============================================================== --}}
-<div id="page-menu" class="page">
-
-    {{-- Banner merah --}}
-    <div class="page-banner">
-        <div class="page-banner-text">
-            <h2>Menu Kami</h2>
-            <p>Pilihan lauk, sate, dan minuman khas angkringan.</p>
-        </div>
-    </div>
-
-    <div class="menu-content">
-        {{-- Intro & Search Bar --}}
-        <div class="menu-header-wrap">
-            <div class="menu-intro">
-                <h3>Angkringan Sekota</h3>
-                <div class="city">Tulungagung</div>
-                <p>Dari obrolan santai sampai cerita panjang, semua hidangan favorit siap menemani.</p>
-            </div>
-            <div class="menu-search-container">
-                <div class="menu-search-wrap">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" 
-                           id="menuSearchInput" 
-                           class="menu-search-input" 
-                           placeholder="Cari menu (pecel, es teh, dll)..." 
-                           autocomplete="off" 
-                           oninput="handleMenuSearch(this.value)">
-                    <button type="button" 
-                            id="btnSearchClear" 
-                            class="btn-search-clear" 
-                            onclick="clearMenuSearch()" 
-                            style="display:none;" 
-                            title="Hapus pencarian">✕</button>
-                </div>
-                <div id="searchResultNote" class="search-result-note" style="display:none;"></div>
-            </div>
-        </div>
-
-        @php
-            $pMakanan = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'makanan');
-            $pMinuman = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'minuman');
-            $pCamilan = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'camilan');
-        @endphp
-
-        {{-- Filter Row --}}
-        <div class="filter-row">
-            <button type="button" class="filter-btn active" onclick="pilihKategori(this,'makanan')">
-                Makanan <span class="filter-count">{{ $pMakanan->count() }}</span>
-            </button>
-            <button type="button" class="filter-btn" onclick="pilihKategori(this,'minuman')">
-                Minuman <span class="filter-count">{{ $pMinuman->count() }}</span>
-            </button>
-            <button type="button" class="filter-btn" onclick="pilihKategori(this,'camilan')">
-                Camilan <span class="filter-count">{{ $pCamilan->count() }}</span>
-            </button>
-        </div>
-
-        {{-- Empty State untuk Search --}}
-        <div id="menuNoResults" class="menu-empty-state" style="display:none;">
-            <div class="empty-icon">🍽️🔍</div>
-            <h4>Menu Tidak Ditemukan</h4>
-            <p>Tidak ada hidangan yang cocok dengan pencarian "<strong id="searchQueryEcho"></strong>".</p>
-            <button type="button" class="btn-reset-filter" onclick="resetMenuFilters()">Reset Filter</button>
-        </div>
-
-        @if($produk->isEmpty())
-        <div class="menu-empty">🍽️ Menu sedang dipersiapkan. Silakan kunjungi kembali.</div>
-        @endif
-
-        {{-- Makanan --}}
-        @if($pMakanan->count())
-        <div class="menu-cat-block" data-kat="makanan">
-            <div class="menu-cat-label">
-                <div class="sub">Menu Paling Diburu</div>
-                <h4><span>Makanan</span></h4>
-            </div>
-            <div class="cards-grid">
-                @foreach($pMakanan as $item)
-                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="makanan">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             loading="lazy">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-        @endif
-
-        {{-- Minuman --}}
-        @if($pMinuman->count())
-        <div class="menu-cat-block" data-kat="minuman">
-            <div class="menu-cat-label">
-                <div class="sub">Segar &amp; Menyegarkan</div>
-                <h4><span>Minuman</span></h4>
-            </div>
-            <div class="cards-grid">
-                @foreach($pMinuman as $item)
-                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="minuman">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             loading="lazy">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-        @endif
-
-        {{-- Camilan --}}
-        @if($pCamilan->count())
-        <div class="menu-cat-block" data-kat="camilan">
-            <div class="menu-cat-label">
-                <div class="sub">Tersedia Juga</div>
-                <h4><span>Camilan</span></h4>
-            </div>
-            <div class="cards-grid">
-                @foreach($pCamilan as $item)
-                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="camilan">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             loading="lazy">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-        @endif
-    </div>
-
-    @include('partials._footer')
-</div>
-
-{{-- ==============================================================
-     PAGE: TENTANG KAMI — STORYTELLING TIMELINE
-     ============================================================== --}}
-<div id="page-tentang" class="page">
-
-    <!-- Header Banner Tentang Kami -->
-    <div class="page-banner page-banner-tentang">
-        <div class="page-banner-text">
-            <div class="story-kicker-pill">
-                <span class="kicker-dot"></span>
-                <span>Kisah Perjalanan SEKOTA</span>
-            </div>
-            <h2>Setiap Perjalanan Punya Cerita</h2>
-            <p>Berawal dari langkah sederhana di pinggir jalan, hingga tumbuh menjadi tempat untuk menikmati kopi dan kebersamaan.</p>
-        </div>
-        <div class="page-banner-logo" aria-hidden="true">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo Sekota" style="width:100%;height:100%;object-fit:contain;padding:4px">
-        </div>
-    </div>
-
-    <!-- Timeline Perjalanan Storytelling -->
-    <div class="story-wrap">
-        <div class="story-timeline-container">
-            
-            <!-- Timeline Spine Indicator -->
-            <div class="story-spine" aria-hidden="true">
-                <div class="story-spine-progress" id="storySpineProgress"></div>
-            </div>
-
-            <!-- STORY 01 — AWAL PERJALANAN -->
-            <article class="story-step story-step--left" data-story="1">
-                <div class="story-milestone-marker" aria-hidden="true">
-                    <span class="marker-core"></span>
-                </div>
-
-                <div class="story-visual">
-                    <div class="story-card-media">
-                        <img src="{{ asset('images/hero/slide3.jpeg') }}"
-                             alt="Gerobak sederhana Angkringan Sekota di pinggir jalan"
-                             loading="lazy">
-                        <div class="story-media-overlay" aria-hidden="true"></div>
-                        <div class="story-media-tag">
-                            <span class="tag-icon">📍</span>
-                            <span>Kawasan Alun-Alun Tulungagung</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="story-body">
-                    <div class="story-meta-row">
-                        <span class="story-number" aria-label="Tahap 01">01</span>
-                        <div class="story-badge-wrap">
-                            <span class="story-phase-badge">AWAL PERJALANAN</span>
-                            <span class="story-phase-sub">Langkah Sederhana</span>
-                        </div>
-                    </div>
-                    <h3 class="story-heading">Berawal dari Pinggir Jalan</h3>
-                    <p class="story-narrative">
-                        Perjalanan SEKOTA dimulai dari sebuah angkringan sederhana di pinggir jalan kawasan Alun-Alun. Dengan langkah kecil, semangat, dan keinginan untuk terus berkembang, semuanya dimulai dari sini.
-                    </p>
-                    <div class="story-detail-note">
-                        <div class="note-icon">🏮</div>
-                        <div class="note-text">
-                            <strong>Suasana Malam yang Guyub:</strong> Gerobak angkringan, teko wedangan yang mengepul, dan kehangatan obrolan santai di bawah temaram lampu kota.
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- STORY 02 — PROSES BERTUMBUH -->
-            <article class="story-step story-step--right" data-story="2">
-                <div class="story-milestone-marker" aria-hidden="true">
-                    <span class="marker-core"></span>
-                </div>
-
-                <div class="story-visual">
-                    <div class="story-card-media">
-                        <img src="{{ asset('images/hero/slide2.jpg') }}"
-                             alt="Hidangan angkringan dan kebersamaan pelanggan Angkringan Sekota"
-                             loading="lazy"
-                             onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80'">
-                        <div class="story-media-overlay" aria-hidden="true"></div>
-                        <div class="story-media-tag">
-                            <span class="tag-icon">🍢</span>
-                            <span>Cita Rasa &amp; Kepercayaan</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="story-body">
-                    <div class="story-meta-row">
-                        <span class="story-number" aria-label="Tahap 02">02</span>
-                        <div class="story-badge-wrap">
-                            <span class="story-phase-badge">PROSES BERTUMBUH</span>
-                            <span class="story-phase-sub">Kepercayaan Pelanggan</span>
-                        </div>
-                    </div>
-                    <h3 class="story-heading">Pelan-Pelan, Kami Bertumbuh</h3>
-                    <p class="story-narrative">
-                        Perjalanan tidak selalu mudah. Dari hari ke hari, pengalaman, kepercayaan pelanggan, dan semangat untuk terus melangkah menjadi bagian penting dari perkembangan SEKOTA.
-                    </p>
-                    <div class="story-detail-note">
-                        <div class="note-icon">🔥</div>
-                        <div class="note-text">
-                            <strong>Menjaga Keaslian Resep:</strong> Dari nasi kucing gurih hingga ragam sate bakar hangat, disajikan tulus untuk setiap pelanggan setia.
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- STORY 03 — PENCAPAIAN -->
-            <article class="story-step story-step--left" data-story="3">
-                <div class="story-milestone-marker" aria-hidden="true">
-                    <span class="marker-core"></span>
-                </div>
-
-                <div class="story-visual">
-                    <div class="story-card-media">
-                        <img src="{{ asset('images/hero/slide1.jpeg') }}"
-                             alt="Warung Kopi Angkringan Sekota di Kepatihan Tulungagung"
-                             loading="lazy">
-                        <div class="story-media-overlay" aria-hidden="true"></div>
-                        <div class="story-media-tag">
-                            <span class="tag-icon">☕</span>
-                            <span>Warung Kopi di Kepatihan</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="story-body">
-                    <div class="story-meta-row">
-                        <span class="story-number" aria-label="Tahap 03">03</span>
-                        <div class="story-badge-wrap">
-                            <span class="story-phase-badge">PENCAPAIAN</span>
-                            <span class="story-phase-sub">Awal Babak Baru</span>
-                        </div>
-                    </div>
-                    <h3 class="story-heading">Memiliki Warung Kopi Sendiri</h3>
-                    <p class="story-narrative">
-                        Perjalanan dari pinggir jalan membawa SEKOTA melangkah lebih jauh hingga memiliki warung kopi sendiri di Kepatihan. Sebuah pencapaian yang menjadi awal cerita baru, tempat untuk menikmati hidangan, kopi, dan kebersamaan.
-                    </p>
-                    <div class="story-detail-note">
-                        <div class="note-icon">✨</div>
-                        <div class="note-text">
-                            <strong>Tempat Bersua yang Nyaman:</strong> Menyatukan kenyamanan warung kopi modern dengan jiwa sederhana nan ramah khas angkringan lokal.
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-
-        <!-- Closing Statement Section -->
-        <div class="story-closing-box">
-            <div class="closing-content">
-                <div class="closing-subbadge">
-                    <span class="closing-dot"></span>
-                    <span>Melangkah Ke Depan</span>
-                </div>
-                <h3 class="closing-headline">Perjalanan kami belum berhenti di sini.</h3>
-                <p class="closing-paragraph">
-                    Dari langkah sederhana hingga tempat yang kami bangun hari ini, SEKOTA akan terus tumbuh bersama setiap cerita dan kebersamaan.
-                </p>
-                <div class="closing-cta-wrap">
-                    <button type="button" class="btn-story-explore" onclick="goTo('menu')">
-                        <span>Jelajahi Menu Kami</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"></path>
-                            <path d="M12 5l7 7-7 7"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    @include('partials._footer')
-</div>
-
-{{-- ==============================================================
-     PAGE: LOKASI & KONTAK
-     ============================================================== --}}
-@include('partials._kontak')
 {{-- ==============================================================
      FLOATING CART BAR & MODAL PESANAN
      ============================================================== --}}
@@ -4311,9 +3713,13 @@
 // =============================================
 let keranjang = {};
 
+// Memformat Rupiah.
+
 function formatRupiah(angka) {
     return 'Rp' + Number(angka).toLocaleString('id-ID');
 }
+
+// Menangani tambah Pesanan.
 
 function tambahPesanan(id, nama, harga, kategori, btnEl) {
     if (!keranjang[id]) {
@@ -4337,6 +3743,8 @@ function tambahPesanan(id, nama, harga, kategori, btnEl) {
     showToast('✓ ' + nama + ' dimasukkan ke daftar pesanan!');
 }
 
+// Menangani ubah Qty.
+
 function ubahQty(id, delta) {
     if (!keranjang[id]) return;
     keranjang[id].qty += delta;
@@ -4346,6 +3754,8 @@ function ubahQty(id, delta) {
     renderKeranjang();
 }
 
+// Menangani hapus Item.
+
 function hapusItem(id) {
     if (keranjang[id]) {
         delete keranjang[id];
@@ -4353,14 +3763,20 @@ function hapusItem(id) {
     }
 }
 
+// Menangani kosongkan Pesanan.
+
 function kosongkanPesanan() {
     if (Object.keys(keranjang).length === 0) return;
     document.getElementById('confirmDialog').classList.add('open');
 }
 
+// Menangani tutup Confirm Dialog.
+
 function tutupConfirmDialog() {
     document.getElementById('confirmDialog').classList.remove('open');
 }
+
+// Menangani eksekusi Kosongkan Pesanan.
 
 function eksekusiKosongkanPesanan() {
     tutupConfirmDialog();
@@ -4369,6 +3785,8 @@ function eksekusiKosongkanPesanan() {
     tutupModalPesanan();
     showToast('🗑️ Keranjang pesanan telah dikosongkan.');
 }
+
+// Menangani hitung Total.
 
 function hitungTotal() {
     let totalQty = 0;
@@ -4379,6 +3797,8 @@ function hitungTotal() {
     }
     return { totalQty, totalPrice };
 }
+
+// Menampilkan Keranjang.
 
 function renderKeranjang() {
     const { totalQty, totalPrice } = hitungTotal();
@@ -4438,6 +3858,8 @@ function renderKeranjang() {
     container.innerHTML = html;
 }
 
+// Mengatur ulang Modal Pesanan.
+
 function resetModalPesanan() {
     const body = document.querySelector('#orderModal .modal-body');
     const footer = document.getElementById('orderFormFooter');
@@ -4465,6 +3887,8 @@ function resetModalPesanan() {
     if (cekStatus) cekStatus.href = '#';
 }
 
+// Menangani buka Modal Pesanan.
+
 function bukaModalPesanan() {
     resetModalPesanan();
     renderKeranjang();
@@ -4477,6 +3901,8 @@ function bukaModalPesanan() {
     if (namaInput) namaInput.classList.remove('is-invalid');
 }
 
+// Menangani tutup Modal Pesanan.
+
 function tutupModalPesanan() {
     const modal = document.getElementById('orderModal');
     modal.classList.remove('open');
@@ -4484,6 +3910,8 @@ function tutupModalPesanan() {
         if (!modal.classList.contains('open')) resetModalPesanan();
     }, 260);
 }
+
+// Menangani pilih Tipe Pemesanan.
 
 function pilihTipePemesanan(type) {
     document.getElementById('orderTypeValue').value = type;
@@ -4495,6 +3923,8 @@ function pilihTipePemesanan(type) {
     if (alamatGroup) alamatGroup.style.display = type === 'pengiriman' ? 'block' : 'none';
     document.getElementById('orderAlamat')?.toggleAttribute('required', type === 'pengiriman');
 }
+
+// Menangani buat Teks Pesanan.
 
 function buatTeksPesanan() {
     const namaInput = document.getElementById('orderNama');
@@ -4557,6 +3987,7 @@ function buatTeksPesanan() {
     };
 }
 
+// Menangani proses initQrisCheckout.
 (function initQrisCheckout() {
     const select = document.getElementById('orderMetodeBayar');
     const panel = document.getElementById('qrisPanel');
@@ -4588,6 +4019,8 @@ function buatTeksPesanan() {
         });
     }
 
+    // Mengubah status Panel.
+
     function togglePanel() {
         const aktif = select.value === 'qris';
         panel.style.display = aktif ? 'block' : 'none';
@@ -4601,6 +4034,8 @@ function buatTeksPesanan() {
     });
     togglePanel();
 })();
+
+// Menangani kirim Pesanan Sistem.
 
 function kirimPesananSistem() {
     const data = buatTeksPesanan();
@@ -4673,6 +4108,8 @@ function kirimPesananSistem() {
     });
 }
 
+// Menampilkan Toast.
+
 function showToast(msg) {
     const existing = document.querySelector('.toast-notif');
     if (existing) existing.remove();
@@ -4701,6 +4138,7 @@ document.addEventListener('keydown', (e) => {
         tutupConfirmDialog();
     }
 });
+// Menangani fungsi pembantu pada bagian ini.
 document.getElementById('orderNama')?.addEventListener('input', function() {
     this.classList.remove('is-invalid');
     const err = document.getElementById('orderNamaError');
@@ -4740,9 +4178,13 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
     let dragAxis = null;
     let dragDeltaX = 0;
 
+    // Menangani visible Indexes.
+
     function visibleIndexes() {
         return slides.map((slide, index) => slide.hidden ? -1 : index).filter((index) => index !== -1);
     }
+
+    // Menampilkan.
 
     function render() {
         slides.forEach((slide, index) => {
@@ -4758,6 +4200,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         });
     }
 
+    // Menangani stop.
+
     function stop() {
         if (timer !== null) {
             clearInterval(timer);
@@ -4765,11 +4209,15 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         }
     }
 
+    // Menangani start.
+
     function start() {
         stop();
         if (paused || hovering || slides.length < 2) return;
         timer = setInterval(() => move(1), delay);
     }
+
+    // Menangani finish Transition.
 
     function finishTransition() {
         if (!animating) return;
@@ -4784,6 +4232,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         slides.forEach((slide) => slide.classList.remove('leaving'));
         animating = false;
     }
+
+    // Menampilkan.
 
     function show(index, direction) {
         const visible = visibleIndexes();
@@ -4843,6 +4293,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         });
     }
 
+    // Menangani move.
+
     function move(direction, restart) {
         const visible = visibleIndexes();
         if (!visible.length) return;
@@ -4853,6 +4305,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         show(target, direction);
         if (restart) start();
     }
+
+    // Menangani snap Back.
 
     function snapBack(slide, delta) {
         if (snapAnimation) {
@@ -4875,6 +4329,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         });
     }
 
+    // Mengatur ulang Drag.
+
     function resetDrag() {
         if (dragSlide) {
             dragSlide.style.transform = '';
@@ -4884,6 +4340,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         dragAxis = null;
         dragDeltaX = 0;
     }
+
+    // Menangani on Touch Start.
 
     function onTouchStart(event) {
         if (event.touches.length !== 1) return;
@@ -4905,6 +4363,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
             dragSlide.style.transform = 'translateX(0)';
         }
     }
+
+    // Menangani on Touch Move.
 
     function onTouchMove(event) {
         if (!dragSlide || event.touches.length !== 1) return;
@@ -4931,6 +4391,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         dragSlide.style.transform = 'translateX(' + deltaX + 'px)';
     }
 
+    // Menangani on Touch End.
+
     function onTouchEnd(event) {
         if (!dragSlide) {
             start();
@@ -4954,6 +4416,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
             start();
         }
     }
+
+    // Menangani on Touch Cancel.
 
     function onTouchCancel() {
         if (!dragSlide) {
@@ -4982,6 +4446,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
     wrap.addEventListener('touchmove', onTouchMove, { passive: false });
     wrap.addEventListener('touchend', onTouchEnd, { passive: true });
     wrap.addEventListener('touchcancel', onTouchCancel, { passive: true });
+
+    // Menangani Image Error.
 
     function handleImageError() {
         const index = slides.indexOf(this);
@@ -5021,6 +4487,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
     let timer = null;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Menangani hero Go To Slide.
+
     function heroGoToSlide(idx) {
         slides[current].classList.remove('active');
         if (dots[current]) {
@@ -5035,12 +4503,15 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
         }
     }
 
+    // Menangani start Auto.
+
     function startAuto() {
         if (reduceMotion || slides.length < 2) return;
         clearInterval(timer);
         timer = setInterval(() => heroGoToSlide(current + 1), 5500);
     }
 
+    // Menangani fungsi pembantu pada bagian ini.
     window.heroGoTo = function(idx) {
         clearInterval(timer);
         heroGoToSlide(idx);
@@ -5055,6 +4526,8 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
 let currentPage = 'beranda';
 let busy = false;
 const PAGE_ORDER = ['beranda', 'menu', 'tentang', 'kontak'];
+
+// Menangani go To.
 
 function goTo(pageId) {
     if (pageId === currentPage || busy) return;
@@ -5107,6 +4580,8 @@ function goTo(pageId) {
     }, 500);
 }
 
+// Memperbarui Nav.
+
 function updateNav(pageId) {
     const idx = PAGE_ORDER.indexOf(pageId);
 
@@ -5125,6 +4600,8 @@ function updateNav(pageId) {
 // =============================================
 const hamburgerBtn = document.getElementById('hamburgerBtn');
 const mobileMenu   = document.getElementById('mobileMenu');
+
+// Menutup Mob.
 
 function closeMob() {
     mobileMenu?.classList.remove('open');
@@ -5167,6 +4644,8 @@ document.addEventListener('click', (event) => {
 // =============================================
 let currentCategoryFilter = 'makanan';
 
+// Menangani pilih Kategori.
+
 function pilihKategori(btn, kat) {
     document.querySelectorAll('#page-menu .filter-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -5179,6 +4658,8 @@ function filterMenu(btn, kat) {
     pilihKategori(btn, kat);
 }
 
+// Menangani Menu Search.
+
 function handleMenuSearch(val) {
     const clearBtn = document.getElementById('btnSearchClear');
     if (clearBtn) {
@@ -5186,6 +4667,8 @@ function handleMenuSearch(val) {
     }
     applyMenuFilters();
 }
+
+// Menangani clear Menu Search.
 
 function clearMenuSearch() {
     const input = document.getElementById('menuSearchInput');
@@ -5198,11 +4681,15 @@ function clearMenuSearch() {
     applyMenuFilters();
 }
 
+// Mengatur ulang Menu Filters.
+
 function resetMenuFilters() {
     clearMenuSearch();
     const firstBtn = document.querySelector('#page-menu .filter-btn');
     pilihKategori(firstBtn, 'makanan');
 }
+
+// Menangani apply Menu Filters.
 
 function applyMenuFilters() {
     const searchInput = document.getElementById('menuSearchInput');
@@ -5272,6 +4759,8 @@ if (document.readyState === 'loading') {
 // =============================================
 let timelineObserver = null;
 
+// Menyiapkan Tentang Timeline.
+
 function initTentangTimeline() {
     const pageTentang = document.getElementById('page-tentang');
     if (!pageTentang) return;
@@ -5314,6 +4803,7 @@ function initTentangTimeline() {
 function startAboutTypewriter() {
     initTentangTimeline();
 }
+// Menangani finish Typewriter.
 function finishTypewriter() {
     const pageTentang = document.getElementById('page-tentang');
     if (!pageTentang) return;
@@ -5327,6 +4817,8 @@ function salinAlamat(alamat) {
     const btn = document.getElementById('btnCopyAddress');
     const label = document.getElementById('copyBtnLabel');
     const icon = document.getElementById('copyIconSvg');
+
+    // Menangani apply Success State.
 
     function applySuccessState() {
         if (label) label.textContent = 'Tersalin!';
@@ -5362,6 +4854,8 @@ const ratingLabels = {
     5: '5 Bintang: Sangat Puas!'
 };
 
+// Menampilkan Stars UI.
+
 function renderStarsUI(activeVal, isHover = false) {
     const stars = document.querySelectorAll('#starPicker .star-btn');
     stars.forEach(btn => {
@@ -5379,6 +4873,8 @@ function renderStarsUI(activeVal, isHover = false) {
     }
 }
 
+// Mengatur Rating.
+
 function setRating(val) {
     selectedRating = val;
     const input = document.getElementById('reviewRatingInput');
@@ -5386,13 +4882,19 @@ function setRating(val) {
     renderStarsUI(val, false);
 }
 
+// Menangani preview Rating.
+
 function previewRating(val) {
     renderStarsUI(val, true);
 }
 
+// Mengatur ulang Star Preview.
+
 function resetStarPreview() {
     renderStarsUI(selectedRating, false);
 }
+
+// Menangani Kirim Ulasan.
 
 function handleKirimUlasan(e) {
     e.preventDefault();
@@ -5511,6 +5013,8 @@ function handleKirimUlasan(e) {
     });
 }
 
+// Menangani escape Html.
+
 function escapeHtml(str) {
     if (!str) return '';
     const div = document.createElement('div');
@@ -5530,12 +5034,16 @@ function escapeHtml(str) {
     var started = Date.now();
     var closed = false;
 
+    // Menutup.
+
     function close() {
         if (closed) return;
         closed = true;
         splash.classList.add('splash--out');
+        // Menangani fungsi pembantu pada bagian ini.
         setTimeout(function () { splash.remove(); }, 800);
     }
+    // Menutup When Ready.
     function closeWhenReady() {
         setTimeout(close, Math.max(0, minMs - (Date.now() - started)));
     }

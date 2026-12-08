@@ -201,9 +201,9 @@
     .kasir-count{font-size:.78rem;color:var(--muted)}
     #kosongkan-cari[hidden]{display:none}
 
-    .kasir-cat-tabs{display:flex;align-items:center;gap:.5rem;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.5rem;margin-bottom:1.15rem;scrollbar-width:none}
+    .kasir-cat-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:.5rem;padding-bottom:.5rem;margin-bottom:1.15rem}
     .kasir-cat-tabs::-webkit-scrollbar{display:none}
-    .kasir-cat-btn{padding:.45rem 1.15rem;border-radius:999px;border:1.5px solid var(--border);background:var(--white);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    .kasir-cat-btn{padding:.45rem .65rem;border-radius:999px;border:1.5px solid var(--border);background:var(--white);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;white-space:normal;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
     .kasir-cat-btn:hover{border-color:var(--red);color:var(--red);background:#FEF2F2}
     .kasir-cat-btn.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 2px 8px rgba(200,16,46,.25)}
     .kasir-cat-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -309,14 +309,17 @@
     }
     @media(max-width:600px){
         .kasir-panel{padding:.75rem;margin-bottom:6.5rem}
-        .kasir-toolbar{align-items:stretch;flex-direction:column;gap:.6rem}
+        .kasir-toolbar{align-items:stretch;flex-direction:column;gap:.35rem;margin-bottom:.35rem}
         .kasir-search{max-width:none}
-        .kasir-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+        .kasir-toolbar-meta{padding-bottom:0}
+        .kasir-cat-tabs{padding-bottom:0;margin-bottom:.65rem}
+        .kasir-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
         .menu-tile-thumb{aspect-ratio:1/1}
-        .menu-tile-content{padding:.55rem}
-        .menu-tile-nama{font-size:.8rem}
-        .menu-tile-harga{font-size:.78rem}
-        .menu-tile-stok{font-size:.68rem}
+        .menu-tile-content{padding:.5rem;gap:.3rem}
+        .menu-tile-nama{font-size:.74rem;overflow-wrap:anywhere}
+        .menu-tile-bawah{align-items:flex-start;flex-direction:column;gap:.15rem}
+        .menu-tile-harga{font-size:.72rem;overflow-wrap:anywhere}
+        .menu-tile-stok{font-size:.66rem;white-space:normal}
         .cart-bar{padding:0 .75rem calc(.65rem + env(safe-area-inset-bottom))}
         .cart-bar-content{width:100%;max-width:none;border-radius:16px;flex-wrap:wrap;gap:.6rem;padding:.65rem .85rem}
         .cart-bar-info{flex:1 1 100%}
@@ -335,6 +338,7 @@
 
 @push('scripts')
 <script>
+// Menangani fungsi pembantu pada bagian ini.
 (function () {
     const form = document.getElementById('form-kasir');
     const hidden = document.getElementById('items');
@@ -379,6 +383,8 @@
         }
     });
 
+    // Menangani hitung Total.
+
     function hitungTotal() {
         let totalQty = 0;
         let totalPrice = 0;
@@ -389,10 +395,14 @@
         return { totalQty, totalPrice };
     }
 
+    // Menangani tampilkan Error.
+
     function tampilkanError(pesan) {
         statusEl.textContent = pesan || '';
         statusEl.hidden = !pesan;
     }
+
+    // Memperbarui Kembalian.
 
     function updateKembalian() {
         const dibayar = Number(uang.value || 0);
@@ -405,6 +415,8 @@
         }
         return null;
     }
+
+    // Menampilkan Keranjang.
 
     function renderKeranjang() {
         const { totalQty, totalPrice } = hitungTotal();
@@ -517,6 +529,8 @@
         uang.dispatchEvent(new Event('input'));
     }
 
+    // Menangani tambah Item.
+
     function tambahItem(tile) {
         if (tile.getAttribute('aria-disabled') === 'true') return;
         const id = tile.dataset.id;
@@ -536,6 +550,8 @@
         renderKeranjang();
     }
 
+    // Menangani kurang Item.
+
     function kurangItem(id) {
         const item = keranjang.get(id);
         if (!item) return;
@@ -549,6 +565,8 @@
         renderKeranjang();
     }
 
+    // Menangani buka Modal.
+
     function bukaModal() {
         tampilkanError('');
         modal.classList.add('open');
@@ -556,6 +574,8 @@
         renderKeranjang();
         window.setTimeout(() => tutup.focus(), 30);
     }
+
+    // Menangani tutup Modal.
 
     function tutupModal() {
         if (!modal.classList.contains('open')) return;
@@ -566,12 +586,16 @@
         if (target) target.focus();
     }
 
+    // Menangani buka Confirm.
+
     function bukaConfirm() {
         if (keranjang.size === 0) return;
         confirmDialog.classList.add('open');
         confirmDialog.setAttribute('aria-hidden', 'false');
         batalKosongkan.focus();
     }
+
+    // Menangani tutup Confirm.
 
     function tutupConfirm() {
         confirmDialog.classList.remove('open');
@@ -593,6 +617,8 @@
             filterMenu();
         });
     });
+
+    // Menyaring Menu.
 
     function filterMenu() {
         if (!grid) return;

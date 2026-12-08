@@ -9,12 +9,15 @@ use Illuminate\Validation\ValidationException;
 
 class KasirController extends PegawaiController
 {
+    // Menampilkan.
     public function index()
     {
         $produk = Produk::tayang()->orderBy('nama')->get();
 
         return view('pegawai.kasir.index', compact('produk'));
     }
+
+    // Menyimpan.
 
     public function store(Request $request, PesananService $service)
     {

@@ -18,12 +18,15 @@ use Illuminate\Validation\ValidationException;
 
 final class PesananService
 {
+    // Menangani buat Batas Bayar.
     public function buatBatasBayar(): Carbon
     {
         $menit = max(1, (int) (PengaturanTransaksi::current()->batas_bayar_menit ?: 30));
 
         return now()->addMinutes($menit);
     }
+
+    // Menangani unggah Bukti.
 
     public function unggahBukti(Transaksi $transaksi, UploadedFile $file): Transaksi
     {
@@ -69,6 +72,8 @@ final class PesananService
             return $item;
         });
     }
+
+    // Menangani verifikasi Qris.
 
     public function verifikasiQris(Transaksi $transaksi, string $keputusan, ?string $alasan = null): Transaksi
     {
@@ -143,6 +148,8 @@ final class PesananService
         });
     }
 
+    // Menangani konfirmasi Tunai.
+
     public function konfirmasiTunai(Transaksi $transaksi, float $uangDiterima): Transaksi
     {
         return DB::transaction(function () use ($transaksi, $uangDiterima) {
@@ -182,6 +189,8 @@ final class PesananService
             return $item->fresh();
         });
     }
+
+    // Menangani ubah Status.
 
     private function ubahStatus(Transaksi $transaksi, string $statusBaru): Transaksi
     {
@@ -226,6 +235,8 @@ final class PesananService
         });
     }
 
+    // Menangani serahkan Pesanan.
+
     public function serahkanPesanan(Transaksi $transaksi): Transaksi
     {
         return DB::transaction(function () use ($transaksi) {
@@ -256,6 +267,8 @@ final class PesananService
             return $item->fresh();
         });
     }
+
+    // Menangani tolak Pesanan.
 
     public function tolakPesanan(Transaksi $transaksi, string $alasan): Transaksi
     {
@@ -304,6 +317,8 @@ final class PesananService
             return $item->fresh();
         });
     }
+
+    // Menangani catat Pesanan Kasir.
 
     public function catatPesananKasir(array $data, Collection $ringkasan, float $total, float $uangDiterima): Transaksi
     {
@@ -358,6 +373,8 @@ final class PesananService
         });
     }
 
+    // Menangani jalankan Kedaluwarsa.
+
     public function jalankanKedaluwarsa(): int
     {
         $ditandai = 0;
@@ -383,6 +400,8 @@ final class PesananService
         return $ditandai;
     }
 
+    // Menangani kunci.
+
     private function kunci(Transaksi $transaksi): Transaksi
     {
         $item = Transaksi::whereKey($transaksi->id)->lockForUpdate()->first();
@@ -392,6 +411,8 @@ final class PesananService
 
         return $item;
     }
+
+    // Menangani kurangi Stok.
 
     private function kurangiStok(Transaksi $item): void
     {
@@ -433,6 +454,8 @@ final class PesananService
         );
     }
 
+    // Menangani kembalikan Stok.
+
     private function kembalikanStok(Transaksi $item): void
     {
         $sebelum = [];
@@ -462,6 +485,8 @@ final class PesananService
         );
     }
 
+    // Menangani notifikasi.
+
     private function notifikasi(Transaksi $item, string $status, ?string $catatan = null): void
     {
         [$judul, $pesan] = OrderStatus::pesanStatus($status, $item->nomor_transaksi);
@@ -477,6 +502,8 @@ final class PesananService
             'link_wa' => $item->linkWhatsapp(),
         ]);
     }
+
+    // Menangani snapshot.
 
     private function snapshot(Transaksi $item): array
     {

@@ -17,6 +17,7 @@ use Illuminate\Validation\ValidationException;
 
 class PesananPublikController extends Controller
 {
+    // Menyimpan.
     public function store(Request $request, PesananService $service)
     {
         $data = $request->validate([
@@ -172,6 +173,8 @@ class PesananPublikController extends Controller
         return redirect()->route('pesanan.cek', ['nomor' => $transaksi->nomor_transaksi])->with('success', $pesan);
     }
 
+    // Menangani unggah Bukti.
+
     public function unggahBukti(Request $request, Transaksi $transaksi, PesananService $service)
     {
         $data = $request->validate([
@@ -200,6 +203,8 @@ class PesananPublikController extends Controller
 
         return back()->with('success', 'Bukti bayar berhasil dikirim. Menunggu verifikasi pegawai.');
     }
+
+    // Menangani cek.
 
     public function cek(Request $request)
     {
@@ -231,6 +236,8 @@ class PesananPublikController extends Controller
         ]);
     }
 
+    // Menangani nota.
+
     public function nota(Request $request)
     {
         $transaksi = null;
@@ -248,6 +255,8 @@ class PesananPublikController extends Controller
             'pengaturan' => PengaturanTransaksi::current(),
         ]);
     }
+
+    // Menangani normalisasi Telepon.
 
     private function normalisasiTelepon(?string $nomor): string
     {

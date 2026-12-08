@@ -12,10 +12,14 @@ final class UploadGambar
 
     public const UKURAN_MAKSIMAL = 2048;
 
+    // Menangani aturan.
+
     public static function aturan(string $field = 'gambar'): array
     {
         return [$field => 'required|image|mimes:jpg,jpeg,png,webp|max:'.self::UKURAN_MAKSIMAL];
     }
+
+    // Menangani simpan.
 
     public static function simpan(UploadedFile $file, string $folder): string
     {
@@ -36,6 +40,8 @@ final class UploadGambar
 
         return $folder.'/'.$nama;
     }
+
+    // Menangani hapus.
 
     public static function hapus(?string $path): void
     {

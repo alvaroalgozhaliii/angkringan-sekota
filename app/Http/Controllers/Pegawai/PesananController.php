@@ -12,6 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class PesananController extends PegawaiController
 {
+    // Menampilkan.
     public function index(Request $request, PesananService $service)
     {
         $service->jalankanKedaluwarsa();
@@ -87,6 +88,8 @@ class PesananController extends PegawaiController
         ]);
     }
 
+    // Menampilkan.
+
     public function show(Transaksi $transaksi)
     {
         $transaksi->load(['details', 'notifikasi' => fn ($q) => $q->latest(), 'diverifikasiOleh', 'disetujuiOleh']);
@@ -98,6 +101,8 @@ class PesananController extends PegawaiController
         ]);
     }
 
+    // Menangani serahkan.
+
     public function serahkan(Transaksi $transaksi, PesananService $service)
     {
         return $this->jalankanAksi(
@@ -105,6 +110,8 @@ class PesananController extends PegawaiController
             'Pesanan selesai diserahkan ke pengunjung.'
         );
     }
+
+    // Menangani jalankan Aksi.
 
     private function jalankanAksi(callable $aksi, string $pesanSukses)
     {
@@ -116,6 +123,8 @@ class PesananController extends PegawaiController
 
         return back()->with('success', $pesanSukses);
     }
+
+    // Menangani tolak.
 
     public function tolak(Request $request, Transaksi $transaksi, PesananService $service)
     {
@@ -134,6 +143,8 @@ class PesananController extends PegawaiController
 
         return back()->with('success', 'Pesanan online ditolak. Pelanggan mendapat notifikasi alasan.');
     }
+
+    // Menangani verifikasi Qris.
 
     public function verifikasiQris(Request $request, Transaksi $transaksi, PesananService $service)
     {
@@ -154,6 +165,8 @@ class PesananController extends PegawaiController
             ? 'Pembayaran QRIS divalidasi. Pesanan langsung diproses dan stok sudah dikurangi.'
             : 'Pembayaran QRIS ditolak. Pelanggan diminta mengunggah ulang bukti bayar.');
     }
+
+    // Menangani konfirmasi Tunai.
 
     public function konfirmasiTunai(Request $request, Transaksi $transaksi, PesananService $service)
     {

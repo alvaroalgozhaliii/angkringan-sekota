@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class PelangganController extends Controller
 {
+    // Menampilkan.
     public function index(Request $request)
     {
         $query = Transaksi::query()
@@ -33,6 +34,8 @@ class PelangganController extends Controller
 
         return view('admin.pelanggan.index', compact('pelanggan'));
     }
+
+    // Menampilkan.
 
     public function show(Request $request)
     {

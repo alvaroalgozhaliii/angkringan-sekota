@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 
 class PenggunaController extends Controller
 {
+    // Menampilkan.
     public function index()
     {
         if (! Auth::user()->isSuperAdmin()) {
@@ -19,6 +20,8 @@ class PenggunaController extends Controller
 
         return view('admin.pengguna.index', compact('pengguna'));
     }
+
+    // Menyimpan.
 
     public function store(Request $request)
     {
@@ -43,6 +46,8 @@ class PenggunaController extends Controller
         return back()->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
+    // Memperbarui Role.
+
     public function updateRole(Request $request, User $user)
     {
         if (! Auth::user()->isSuperAdmin()) {
@@ -65,6 +70,8 @@ class PenggunaController extends Controller
 
         return back()->with('success', 'Hak akses '.$user->name.' diperbarui.');
     }
+
+    // Menghapus.
 
     public function destroy(User $user)
     {

@@ -23,10 +23,14 @@ class ActivityLog extends Model
         'created_at' => 'datetime',
     ];
 
+    // Menangani user.
+
     public function user()
     {
         return $this->belongsTo(User::class);
     }
+
+    // Menangani role Label.
 
     public function roleLabel(): string
     {
@@ -39,6 +43,8 @@ class ActivityLog extends Model
             default => 'Sistem',
         };
     }
+
+    // Menangani ringkasan Perubahan.
 
     public function ringkasanPerubahan(int $maksItem = 2, int $maksKarakter = 120): string
     {
@@ -84,6 +90,8 @@ class ActivityLog extends Model
 
         return rtrim($teks, ', ');
     }
+
+    // Memformat Ringkas.
 
     private function formatRingkas(mixed $nilai): ?string
     {

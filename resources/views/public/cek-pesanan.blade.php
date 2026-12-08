@@ -323,9 +323,10 @@
             .data-table, .data-table tbody, .data-table tfoot, .data-table tr, .data-table th, .data-table td { display: block; width: 100%; }
             .data-table tr { border: 1px solid var(--border); border-radius: 12px; padding: .5rem .65rem; margin-bottom: .6rem; background: var(--white); }
             .data-table tbody tr:nth-child(even) { background: var(--white); }
-            .data-table th, .data-table td { border: 0; padding: .3rem 0; display: flex; justify-content: space-between; gap: .75rem; text-align: left; }
-            .data-table td { text-align: right; }
-            .data-table td::before { content: attr(data-label); flex: 0 0 auto; color: var(--muted); font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+            .data-table th, .data-table td { border: 0; padding: .3rem 0; min-width: 0; overflow-wrap: anywhere; }
+            .data-table th { display: flex; justify-content: space-between; gap: .75rem; }
+            .data-table td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .75rem; text-align: right; }
+            .data-table td::before { content: attr(data-label); min-width: 0; color: var(--muted); font-size: .68rem; font-weight: 800; text-align: left; text-transform: uppercase; letter-spacing: .03em; }
             .data-table tfoot tr { background: #FFF5F6; border-color: #FEE2E2; }
             .data-table tfoot td { color: var(--red); font-weight: 800; background: transparent; }
             .qris-layout { grid-template-columns: 1fr; }
@@ -587,10 +588,12 @@
 
 @if($bisaUnggah ?? false)
 <script>
+// Menangani fungsi pembantu pada bagian ini.
 (function () {
     const el = document.getElementById('sisaWaktu');
     const deadline = Number('{{ $transaksi->batas_bayar_at?->timestamp * 1000 }}');
     if (!el || !deadline) return;
+    // Menangani tick.
     function tick() {
         const sisa = deadline - Date.now();
         if (sisa <= 0) { el.textContent = 'waktu habis'; return; }
@@ -607,6 +610,7 @@
 @endif
 
 <script>
+// Menangani fungsi pembantu pada bagian ini.
 (function () {
     const form = document.getElementById('formUnggahBukti');
     const input = document.getElementById('bukti_pembayaran');

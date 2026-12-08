@@ -8,11 +8,14 @@ use App\Models\DailyInfo;
 
 class InfoController extends Controller
 {
+    // Menampilkan.
     public function index()
     {
         $info = DailyInfo::first();
         return view('admin.info', compact('info'));
     }
+
+    // Memperbarui.
 
     public function update(Request $request)
     {

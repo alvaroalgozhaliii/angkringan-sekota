@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    // Menampilkan Login.
     public function showLogin()
     {
         if (Auth::check() && Auth::user()->isAdmin()) {
@@ -16,6 +17,8 @@ class AuthController extends Controller
 
         return view('admin.auth.login');
     }
+
+    // Memproses login.
 
     public function login(Request $request)
     {
@@ -50,6 +53,8 @@ class AuthController extends Controller
         return back()->withErrors(['username' => 'Username/email atau password salah.'])->withInput($request->only('username'));
     }
 
+    // Mengakhiri sesi.
+
     public function logout(Request $request)
     {
         Auth::logout();
@@ -58,6 +63,8 @@ class AuthController extends Controller
 
         return redirect()->route('admin.login')->with('success', 'Berhasil logout.');
     }
+
+    // Menangani redirect After Login.
 
     private function redirectAfterLogin()
     {

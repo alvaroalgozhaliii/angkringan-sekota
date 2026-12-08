@@ -20,6 +20,8 @@ class Produk extends Model
         'urutan' => 'integer',
     ];
 
+    // Menyaring Tayang.
+
     public function scopeTayang($query)
     {
         return $query->where('status', 'tayang')
@@ -28,10 +30,14 @@ class Produk extends Model
             ->orderBy('id');
     }
 
+    // Mengambil Harga Format Attribute.
+
     public function getHargaFormatAttribute(): string
     {
         return 'Rp '.number_format($this->harga, 0, ',', '.');
     }
+
+    // Mengambil Gambar Url Attribute.
 
     public function getGambarUrlAttribute(): string
     {

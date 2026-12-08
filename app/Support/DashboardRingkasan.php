@@ -6,6 +6,7 @@ use App\Models\Transaksi;
 
 final class DashboardRingkasan
 {
+    // Menangani hitung.
     public static function hitung(): array
     {
         $tidakAktif = [OrderStatus::DIBATALKAN, OrderStatus::KEDALUWARSA];
@@ -43,6 +44,8 @@ final class DashboardRingkasan
             'tren' => self::trenHarian(),
         ];
     }
+
+    // Menangani tren Harian.
 
     public static function trenHarian(int $hari = 7): array
     {

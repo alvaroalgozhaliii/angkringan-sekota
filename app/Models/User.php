@@ -27,25 +27,35 @@ class User extends Authenticatable
         'role',
     ];
 
+    // Memeriksa Pegawai.
+
     public function isPegawai(): bool
     {
         return $this->role === 'pegawai';
     }
+
+    // Memeriksa Super Admin.
 
     public function isSuperAdmin(): bool
     {
         return $this->role === 'super_admin';
     }
 
+    // Memeriksa Admin.
+
     public function isAdmin(): bool
     {
         return in_array($this->role, ['super_admin', 'pegawai'], true);
     }
 
+    // Memeriksa Pegawai Panel.
+
     public function isPegawaiPanel(): bool
     {
         return in_array($this->role, ['pegawai', 'super_admin'], true);
     }
+
+    // Menangani foto Url.
 
     public function fotoUrl(): string
     {
@@ -59,10 +69,14 @@ class User extends Authenticatable
         return asset('storage/'.$this->foto);
     }
 
+    // Menangani activity Logs.
+
     public function activityLogs()
     {
         return $this->hasMany(ActivityLog::class);
     }
+
+    // Menangani role Label.
 
     public function roleLabel(): string
     {

@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
+    // Menangani.
     public function handle(Request $request, Closure $next): Response
     {
         if (!Auth::check()) {

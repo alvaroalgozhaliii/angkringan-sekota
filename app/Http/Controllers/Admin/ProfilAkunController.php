@@ -8,12 +8,15 @@ use Illuminate\Support\Facades\Auth;
 
 class ProfilAkunController extends Controller
 {
+    // Menyiapkan.
     public function edit()
     {
         $user = Auth::user();
 
         return view('admin.profil-akun.edit', compact('user'));
     }
+
+    // Memperbarui.
 
     public function update(Request $request)
     {

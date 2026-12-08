@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
+    // Menampilkan.
     public function index()
     {
         $statusAktif = [
@@ -48,6 +49,8 @@ class DashboardController extends Controller
             'pengaturanTransaksi'
         ));
     }
+
+    // Memperbarui Qris.
 
     public function updateQris(Request $request)
     {
@@ -89,6 +92,8 @@ class DashboardController extends Controller
 
         return back()->with('success', 'Pengaturan QRIS disimpan.');
     }
+
+    // Menangani ringkas Qris.
 
     private function ringkasQris(PengaturanTransaksi $pengaturan): array
     {

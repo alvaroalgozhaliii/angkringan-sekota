@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class LogController extends Controller
 {
+    // Menampilkan.
     public function index(Request $request)
     {
         $query = ActivityLog::query()->with('user');

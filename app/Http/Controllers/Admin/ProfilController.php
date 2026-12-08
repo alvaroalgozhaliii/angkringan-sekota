@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class ProfilController extends Controller
 {
+    // Menampilkan.
     public function index()
     {
         abort_unless(auth()->user()->isSuperAdmin(), 403, 'Hanya Super Admin yang dapat mengubah identitas usaha.');
@@ -15,6 +16,8 @@ class ProfilController extends Controller
 
         return view('admin.profil.index', compact('profil'));
     }
+
+    // Memperbarui.
 
     public function update(Request $request)
     {

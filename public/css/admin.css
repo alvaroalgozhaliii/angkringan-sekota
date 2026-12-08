@@ -343,15 +343,15 @@ body.filter-modal-open{overflow:hidden}
     .konten-kartu{grid-template-columns:1fr}
     .konten-banner-form-mini,.konten-banner-form-tambah{grid-template-columns:1fr}
     .content{padding:1rem;min-width:0}
-    .topbar{padding:.75rem 1rem;align-items:center;gap:.65rem}
-    .topbar-left{min-width:0;width:100%;align-items:center;gap:.75rem}
+    .topbar{padding:.75rem 1rem;align-items:center;gap:.65rem;flex-wrap:nowrap}
+    .topbar-left{min-width:0;width:auto;flex:1 1 auto;align-items:center;gap:.75rem}
     .topbar-title-wrap{min-width:0;max-width:calc(100% - 3rem)}
     .topbar-title{font-size:1.1rem;overflow-wrap:anywhere}
-    .topbar-actions{width:100%;margin:0;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.5rem}
+    .topbar-actions{width:auto;flex:0 1 auto;margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem}
     .topbar-actions .btn-sm{min-height:44px;padding:.4rem .8rem;font-size:.78rem}
-    .user-pill{max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;min-height:44px;align-items:flex-start}
-    .user-pill span:first-child{overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-    .user-pill-role{white-space:normal}
+    .user-pill{max-width:min(42vw,220px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px;align-items:center}
+    .user-pill span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .user-pill-role{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .pagination-bar{justify-content:center}
     .pagination-info{width:100%;text-align:center}
     .page-header{align-items:flex-start;gap:.75rem;flex-wrap:wrap}
@@ -379,12 +379,12 @@ body.filter-modal-open{overflow:hidden}
     .produk-form-grid{grid-template-columns:1fr}
     .produk-form-grid .produk-span-2,.produk-form-grid .produk-span-4{grid-column:1/-1}
     .content{padding:.75rem}
-    .topbar{padding:.65rem .75rem}
+    .topbar{padding:.65rem .75rem;gap:.4rem}
     .ringkasan-antrian-grid{gap:.5rem}
     .antrian-item{padding:.65rem .5rem}
-    .topbar-actions{gap:.4rem}
-    .topbar-actions .btn-sm{font-size:.74rem;padding:.4rem .65rem;flex:1 1 auto;justify-content:center}
-    .user-pill{font-size:.74rem;padding:.4rem .65rem;flex:1 1 100%;width:100%;justify-content:center}
+    .topbar-actions{gap:.4rem;flex-wrap:nowrap}
+    .topbar-actions .btn-outline-red{display:none}
+    .user-pill{font-size:.74rem;padding:.4rem .65rem;max-width:38vw;justify-content:center}
     .pagination-btn{min-width:44px;min-height:44px}
     .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:.5rem}
     .stat-card{padding:.85rem}
@@ -403,6 +403,8 @@ body.filter-modal-open{overflow:hidden}
     .produk-hapus-actions .btn-sm{width:100%}
     table{min-width:520px}
 }
+.review-filter-tabs{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.review-filter-tabs a{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:.45rem .5rem !important;overflow-wrap:anywhere}
 @media(max-width:820px){
     table.data-stack{min-width:0}
     table.data-stack thead{display:none}

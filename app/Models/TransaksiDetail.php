@@ -24,20 +24,28 @@ class TransaksiDetail extends Model
         'jumlah' => 'integer',
     ];
 
+    // Menangani transaksi.
+
     public function transaksi()
     {
         return $this->belongsTo(Transaksi::class, 'transaksi_id');
     }
+
+    // Menangani produk.
 
     public function produk()
     {
         return $this->belongsTo(Produk::class, 'produk_id');
     }
 
+    // Mengambil Harga Format Attribute.
+
     public function getHargaFormatAttribute(): string
     {
         return 'Rp ' . number_format($this->harga_satuan, 0, ',', '.');
     }
+
+    // Mengambil Subtotal Format Attribute.
 
     public function getSubtotalFormatAttribute(): string
     {

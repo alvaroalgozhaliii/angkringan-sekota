@@ -3,6 +3,7 @@
     $editMode = $editMode ?? (bool) $produk;
     $sumberForm = old('form_sumber', $editMode ? 'edit' : 'tambah');
     $formAktif = $sumberForm === ($editMode ? 'edit' : 'tambah');
+    // Menangani fungsi pembantu pada bagian ini.
     $nilai = function (string $field, $default = null) use ($formAktif) {
         return $formAktif ? old($field, $default) : $default;
     };

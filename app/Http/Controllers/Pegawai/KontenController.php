@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class KontenController extends PegawaiController
 {
+    // Menampilkan.
     public function index()
     {
         return view('pegawai.konten.index', [
@@ -17,6 +18,8 @@ class KontenController extends PegawaiController
             'profilBanners' => Banner::orderBy('urutan')->orderByDesc('id')->get(),
         ]);
     }
+
+    // Memperbarui.
 
     public function update(Request $request)
     {
@@ -47,6 +50,8 @@ class KontenController extends PegawaiController
 
         return back()->with('success', 'Konten website berhasil diperbarui. Perubahan langsung tampil di website publik.');
     }
+
+    // Menangani simpan.
 
     private function simpan(array $data, string $aksi, array $field): void
     {

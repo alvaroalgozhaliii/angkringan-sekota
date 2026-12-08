@@ -26,6 +26,8 @@ final class OrderStatus
 
     public const KEDALUWARSA = 'kedaluwarsa';
 
+    // Menangani labels.
+
     public static function labels(): array
     {
         return [
@@ -42,6 +44,8 @@ final class OrderStatus
             self::KEDALUWARSA => 'Kedaluwarsa',
         ];
     }
+
+    // Menangani grup Status.
 
     public static function grupStatus(): array
     {
@@ -64,6 +68,8 @@ final class OrderStatus
         ];
     }
 
+    // Menangani grup Dari Status.
+
     public static function grupDariStatus(string $status): ?string
     {
         foreach (self::grupStatus() as $grup => $statuses) {
@@ -74,6 +80,8 @@ final class OrderStatus
 
         return null;
     }
+
+    // Menangani label.
 
     public static function label(string $status): string
     {
@@ -90,6 +98,8 @@ final class OrderStatus
         };
     }
 
+    // Menangani badge.
+
     public static function badge(string $status): string
     {
         return match ($status) {
@@ -103,10 +113,14 @@ final class OrderStatus
         };
     }
 
+    // Menangani grup Antrean.
+
     public static function grupAntrean(): array
     {
         return self::grupStatus();
     }
+
+    // Menangani label Grup Antrean.
 
     public static function labelGrupAntrean(string $grup): ?string
     {
@@ -116,6 +130,8 @@ final class OrderStatus
             'selesai' => 'Selesai',
         ][$grup] ?? null;
     }
+
+    // Menangani transisi.
 
     public static function transisi(): array
     {
@@ -134,10 +150,14 @@ final class OrderStatus
         ];
     }
 
+    // Menangani boleh.
+
     public static function boleh(string $dari, string $ke): bool
     {
         return in_array($ke, self::transisi()[$dari] ?? [], true);
     }
+
+    // Menangani tahapan Pegawai.
 
     public static function tahapanPegawai(string $status): ?string
     {
@@ -146,6 +166,8 @@ final class OrderStatus
             default => null,
         };
     }
+
+    // Menangani tahap Publik.
 
     public static function tahapPublik(string $status): int
     {
@@ -158,6 +180,8 @@ final class OrderStatus
             default => -1,
         };
     }
+
+    // Menangani pesan Status.
 
     public static function pesanStatus(string $status, string $nomor): array
     {

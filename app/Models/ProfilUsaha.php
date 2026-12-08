@@ -19,6 +19,8 @@ class ProfilUsaha extends Model
         'tampilkan_banner' => 'boolean',
     ];
 
+    // Menangani warna Tema.
+
     public function warnaTema(): string
     {
         $warna = $this->warna_tema ?? '#C8102E';

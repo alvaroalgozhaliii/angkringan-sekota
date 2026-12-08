@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class BannerController extends PegawaiController
 {
+    // Menyimpan.
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -41,6 +42,8 @@ class BannerController extends PegawaiController
 
         return back()->with('success', 'Banner berhasil ditambahkan.');
     }
+
+    // Memperbarui.
 
     public function update(Request $request, Banner $banner)
     {
@@ -78,6 +81,8 @@ class BannerController extends PegawaiController
 
         return back()->with('success', 'Banner berhasil diperbarui.');
     }
+
+    // Menghapus.
 
     public function destroy(Banner $banner)
     {

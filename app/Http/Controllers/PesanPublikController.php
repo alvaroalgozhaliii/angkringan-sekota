@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 class PesanPublikController extends Controller
 {
+    // Menyimpan.
     public function store(Request $request)
     {
         $request->validate([
