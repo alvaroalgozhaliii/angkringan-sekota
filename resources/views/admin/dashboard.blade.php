@@ -40,11 +40,6 @@
                     <input id="qris_nama_merchant" name="qris_nama_merchant" class="form-control" value="{{ old('qris_nama_merchant', $pengaturanTransaksi->qris_nama_merchant) }}" maxlength="100" placeholder="ANGKRINGAN SEKOTA">
                     @error('qris_nama_merchant') <div class="field-error">{{ $message }}</div> @enderror
                 </div>
-                <div class="form-group">
-                    <label class="form-label" for="batas_bayar_menit">Batas waktu bayar QRIS (menit)</label>
-                    <input id="batas_bayar_menit" name="batas_bayar_menit" type="number" min="1" max="10080" class="form-control" value="{{ old('batas_bayar_menit', $pengaturanTransaksi->batas_bayar_menit) }}" required>
-                    @error('batas_bayar_menit') <div class="field-error">{{ $message }}</div> @enderror
-                </div>
             </div>
             <div>
                 @if($pengaturanTransaksi->qrisUrl())

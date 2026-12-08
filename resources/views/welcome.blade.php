@@ -3711,9 +3711,9 @@
                 </div>
 
                 <div class="order-form-group">
-                    <label>Nomor WhatsApp <span style="color:#DC2626">*</span></label>
-                    <input type="tel" id="orderWa" class="order-input" placeholder="Contoh: 0812-3456-7890" required>
-                    <div class="hint" style="font-size:.75rem;color:#666;margin-top:.4rem">Dipakai untuk verifikasi pembayaran QRIS dan mengecek status pesanan.</div>
+                    <label for="orderWa">Nomor WhatsApp <span style="color:#DC2626">*</span></label>
+                    <input type="tel" inputmode="numeric" id="orderWa" class="order-input" minlength="10" maxlength="13" pattern="[0-9]{10,13}" placeholder="Contoh: 081234567890" autocomplete="tel" required>
+                    <div class="hint" style="font-size:.75rem;color:#666;margin-top:.4rem">10 sampai 13 angka saja, dipakai untuk verifikasi pembayaran QRIS dan mengecek status pesanan.</div>
                 </div>
 
                 <div id="orderStatusMsg" style="display:none;margin-top:0.75rem;padding:0.75rem;border-radius:8px;font-size:0.83rem;font-weight:600;"></div>
@@ -4114,6 +4114,11 @@ function buatTeksPesanan() {
         document.getElementById('orderWa')?.focus();
         return null;
     }
+    if (!/^\d{10,13}$/.test(wa)) {
+        showToast('⚠️ Nomor WhatsApp harus 10 sampai 13 angka saja.');
+        document.getElementById('orderWa')?.focus();
+        return null;
+    }
     if (orderType === 'pengiriman' && !alamat) {
         showToast('⚠️ Alamat pengiriman wajib diisi.');
         document.getElementById('orderAlamat')?.focus();
@@ -4293,6 +4298,9 @@ document.getElementById('orderNama')?.addEventListener('input', function() {
     this.classList.remove('is-invalid');
     const err = document.getElementById('orderNamaError');
     if (err) err.style.display = 'none';
+});
+document.getElementById('orderWa')?.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(0, 13);
 });
 </script>
 

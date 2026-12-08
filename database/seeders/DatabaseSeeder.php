@@ -46,12 +46,12 @@ class DatabaseSeeder extends Seeder
 
         // Produk
         $produk = [
-            ['nama' => 'Mix Platter',        'kategori' => 'Makanan', 'harga' => 12000, 'stok' => 50, 'status' => 'tayang', 'urutan' => 1],
-            ['nama' => 'Nasi Pecel',         'kategori' => 'Makanan', 'harga' => 8000,  'stok' => 50, 'status' => 'tayang', 'urutan' => 2],
-            ['nama' => 'Tempe Penyet',       'kategori' => 'Makanan', 'harga' => 12000, 'stok' => 50, 'status' => 'tayang', 'urutan' => 3],
-            ['nama' => 'MARSU',              'kategori' => 'Minuman', 'harga' => 6000,  'stok' => 50, 'status' => 'tayang', 'urutan' => 4],
-            ['nama' => 'Es Teh',             'kategori' => 'Minuman', 'harga' => 4000,  'stok' => 50, 'status' => 'tayang', 'urutan' => 5],
-            ['nama' => 'Es Kopi Susu Sekota', 'kategori' => 'Minuman', 'harga' => 12000, 'stok' => 50, 'status' => 'tayang', 'urutan' => 6],
+            ['nama' => 'Mix Platter',        'kategori' => 'Makanan', 'harga' => 12000, 'stok' => 50, 'status' => 'aktif', 'urutan' => 1],
+            ['nama' => 'Nasi Pecel',         'kategori' => 'Makanan', 'harga' => 8000,  'stok' => 50, 'status' => 'aktif', 'urutan' => 2],
+            ['nama' => 'Tempe Penyet',       'kategori' => 'Makanan', 'harga' => 12000, 'stok' => 50, 'status' => 'aktif', 'urutan' => 3],
+            ['nama' => 'MARSU',              'kategori' => 'Minuman', 'harga' => 6000,  'stok' => 50, 'status' => 'aktif', 'urutan' => 4],
+            ['nama' => 'Es Teh',             'kategori' => 'Minuman', 'harga' => 4000,  'stok' => 50, 'status' => 'aktif', 'urutan' => 5],
+            ['nama' => 'Es Kopi Susu Sekota', 'kategori' => 'Minuman', 'harga' => 12000, 'stok' => 50, 'status' => 'aktif', 'urutan' => 6],
         ];
         foreach ($produk as $p) {
             DB::table('produk')->insert(array_merge($p, [

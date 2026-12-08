@@ -12,9 +12,11 @@ class PesanPublikController extends Controller
     {
         $request->validate([
             'nama_pengirim' => 'required|string|max:255',
-            'nomor_wa'      => 'nullable|string|max:20',
+            'nomor_wa'      => ['nullable', 'string', 'regex:/^[0-9]{10,13}$/'],
             'email'         => 'nullable|email|max:255',
             'isi_pesan'     => 'required|string|max:2000',
+        ], [
+            'nomor_wa.regex' => 'Nomor WhatsApp harus terdiri dari 10 sampai 13 angka saja.',
         ]);
 
         Pesan::create($request->only(['nama_pengirim','nomor_wa','email','isi_pesan']));

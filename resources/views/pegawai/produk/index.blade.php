@@ -6,7 +6,7 @@
 <div class="page-header">
     <div>
         <div class="page-title">Produk &amp; Stok</div>
-        <div class="page-sub">Kelola menu, gambar, stok, status tayang, dan tanda Best Seller.</div>
+        <div class="page-sub">Kelola menu, gambar, stok, status menu, dan tanda Best Seller.</div>
     </div>
 </div>
 
@@ -29,8 +29,8 @@
             <label class="form-label">Status</label>
             <select name="status" class="form-control">
                 <option value="">Semua status</option>
-                @foreach(['tayang', 'aktif', 'nonaktif'] as $status)
-                    <option value="{{ $status }}" {{ request('status') === $status ? 'selected' : '' }}>{{ ucfirst($status) }}</option>
+                @foreach(['aktif' => 'Aktif', 'nonaktif' => 'Nonaktif'] as $status => $label)
+                    <option value="{{ $status }}" {{ request('status') === $status ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach
             </select>
         </div>
@@ -72,7 +72,7 @@
                                 <button class="btn-sm">Set</button>
                             </form>
                         </td>
-                        <td data-label="Status"><span class="badge {{ $item->status === 'tayang' ? 'badge-green' : 'badge-gray' }}">{{ ucfirst($item->status) }}</span></td>
+                        <td data-label="Status"><span class="badge {{ $item->status === 'aktif' ? 'badge-green' : 'badge-gray' }}">{{ $item->status === 'aktif' ? 'Aktif' : 'Nonaktif' }}</span></td>
                         <td data-label="Aksi">
                             @php
                                 $dataEdit = [
@@ -82,7 +82,7 @@
                                     'kategori' => $item->kategori,
                                     'harga' => $item->harga,
                                     'stok' => $item->stok,
-                                    'status' => $item->status,
+                                    'status' => $item->status === 'nonaktif' ? 'nonaktif' : 'aktif',
                                     'best_seller' => (bool) $item->is_best_seller,
                                     'deskripsi' => $item->deskripsi,
                                     'gambar' => $item->gambar_url,

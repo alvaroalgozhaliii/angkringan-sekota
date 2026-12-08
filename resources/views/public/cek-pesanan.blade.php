@@ -532,7 +532,7 @@
                                     <input type="hidden" name="nomor_transaksi" value="{{ $transaksi->nomor_transaksi }}">
                                     <div class="field" style="margin-bottom:10px">
                                         <label for="telepon-bukti">Nomor WhatsApp pemesan</label>
-                                        <input class="input" id="telepon-bukti" name="telepon" value="{{ old('telepon', request('telepon')) }}" required>
+                                        <input class="input" id="telepon-bukti" name="telepon" type="tel" inputmode="numeric" minlength="10" maxlength="13" pattern="[0-9]{10,13}" placeholder="081234567890" value="{{ old('telepon', request('telepon')) }}" required>
                                     </div>
                                     <div class="upload-box">
                                         <label for="bukti_pembayaran">Foto Bukti Transfer</label>
@@ -613,9 +613,15 @@
 // Menangani fungsi pembantu pada bagian ini.
 (function () {
     const form = document.getElementById('formUnggahBukti');
+    const teleponInput = document.getElementById('telepon-bukti');
     const input = document.getElementById('bukti_pembayaran');
     const button = document.getElementById('btnPilihBukti');
     const label = document.getElementById('namaBukti');
+    if (teleponInput) {
+        teleponInput.addEventListener('input', () => {
+            teleponInput.value = teleponInput.value.replace(/\D/g, '').slice(0, 13);
+        });
+    }
     if (form && input && button && label) {
         button.addEventListener('click', () => input.click());
         input.addEventListener('change', () => {

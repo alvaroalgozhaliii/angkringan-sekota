@@ -74,12 +74,12 @@ class AlurPesananTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => 12000,
             'stok' => 10,
-            'status' => 'tayang',
+            'status' => 'aktif',
         ]);
 
         $response = $this->post('/pesanan', [
             'nama_pengirim' => 'Pelanggan Test',
-            'nomor_wa' => '0812-3456-7890',
+            'nomor_wa' => '081234567890',
             'catatan' => '*PESANAN ANGKRINGAN SEKOTA*',
             'items' => json_encode([['id' => $produk->id, 'qty' => 2]]),
             'metode_pembayaran' => 'qris',
@@ -182,12 +182,12 @@ class AlurPesananTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => 15000,
             'stok' => 5,
-            'status' => 'tayang',
+            'status' => 'aktif',
         ]);
 
         $response = $this->post('/pesanan', [
             'nama_pengirim' => 'Pelanggan Tahap',
-            'nomor_wa' => '0812-1111-2222',
+            'nomor_wa' => '081211112222',
             'items' => json_encode([['id' => $produk->id, 'qty' => 2]]),
             'metode_pembayaran' => 'qris',
             'metode_pengambilan' => 'ambil_di_toko',
@@ -261,7 +261,7 @@ class AlurPesananTest extends TestCase
             'kategori' => 'Minuman',
             'harga' => 5000,
             'stok' => 4,
-            'status' => 'tayang',
+            'status' => 'aktif',
         ]);
 
         $response = $this->postJson('/pesanan', [
@@ -318,7 +318,7 @@ class AlurPesananTest extends TestCase
             'kategori' => 'Minuman',
             'harga' => 8000,
             'stok' => 6,
-            'status' => 'tayang',
+            'status' => 'aktif',
         ]);
 
         $pegawai = User::create([
@@ -353,7 +353,7 @@ class AlurPesananTest extends TestCase
             'kategori' => 'Minuman',
             'harga' => 8000,
             'stok' => 6,
-            'status' => 'tayang',
+            'status' => 'aktif',
         ]);
 
         $pegawai = User::create([
@@ -369,6 +369,25 @@ class AlurPesananTest extends TestCase
                 'metode_pembayaran' => 'tunai',
                 'uang_diterima' => 10000,
             ])->assertSessionHasErrors(['nama_pelanggan', 'nomor_wa']);
+
+        foreach (['081234567', '08123456789012', '0812-3456-7890', '0812345678a'] as $nomorTidakValid) {
+            $this->actingAs($pegawai)
+                ->post('/pegawai/kasir', [
+                    'nama_pelanggan' => 'Pelanggan Uji',
+                    'nomor_wa' => $nomorTidakValid,
+                    'items' => json_encode([['id' => $produk->id, 'qty' => 1]]),
+                    'metode_pembayaran' => 'tunai',
+                    'uang_diterima' => 10000,
+                ])->assertSessionHasErrors('nomor_wa');
+
+            $this->postJson('/pesanan', [
+                'nama_pengirim' => 'Pelanggan Uji',
+                'nomor_wa' => $nomorTidakValid,
+                'items' => json_encode([['id' => $produk->id, 'qty' => 1]]),
+                'metode_pembayaran' => 'tunai',
+                'metode_pengambilan' => 'ambil_di_toko',
+            ])->assertStatus(422)->assertJsonValidationErrors('nomor_wa');
+        }
     }
 
     public function test_super_admin_dapat_mengatur_qris_dari_dashboard(): void
@@ -384,7 +403,9 @@ class AlurPesananTest extends TestCase
             ->assertSee('Pengaturan QRIS')
             ->assertSee('id="qris_nama_merchant"', false)
             ->assertSee('id="qris_gambar"', false)
-            ->assertSee('id="batas_bayar_menit"', false)
+            ->assertDontSee('id="batas_bayar_menit"', false)
+            ->assertDontSee('name="batas_bayar_menit"', false)
+            ->assertDontSee('Batas waktu bayar QRIS (menit)')
             ->assertDontSee('name="tunai_aktif"', false)
             ->assertDontSee('name="qris_aktif"', false)
             ->assertDontSee('Metode pembayaran');
@@ -402,12 +423,10 @@ class AlurPesananTest extends TestCase
             ->put('/admin/dashboard/qris', [
                 'qris_nama_merchant' => 'ANGKRINGAN TEST',
                 'qris_gambar' => UploadedFile::fake()->image('qris.png', 120, 120),
-                'batas_bayar_menit' => 20,
             ])->assertRedirect();
 
         $pengaturan = PengaturanTransaksi::current();
         $this->assertSame('ANGKRINGAN TEST', $pengaturan->qris_nama_merchant);
-        $this->assertSame(20, (int) $pengaturan->batas_bayar_menit);
         $this->assertTrue($pengaturan->qris_aktif);
         $this->assertTrue($pengaturan->qrisTersedia());
         Storage::disk('public')->assertExists($pengaturan->qris_gambar);

@@ -52,7 +52,7 @@
 
         @if($produk->isEmpty())
             <div class="kasir-empty">
-                <strong>Belum ada menu tayang.</strong>
+                <strong>Belum ada menu aktif.</strong>
                 <span>Tambahkan produk di halaman Produk agar bisa dipilih di kasir.</span>
             </div>
         @else
@@ -145,7 +145,7 @@
                     </div>
                     <div class="order-form-group">
                         <label for="nomor_wa">Nomor WhatsApp <span class="wajib">*</span></label>
-                        <input id="nomor_wa" name="nomor_wa" class="order-input" value="{{ old('nomor_wa') }}" maxlength="30" placeholder="0812-3456-7890" autocomplete="tel" required>
+                        <input id="nomor_wa" name="nomor_wa" type="tel" inputmode="numeric" class="order-input" value="{{ old('nomor_wa') }}" minlength="10" maxlength="13" pattern="[0-9]{10,13}" placeholder="081234567890" autocomplete="tel" required>
                         @error('nomor_wa') <div class="field-error">{{ $message }}</div> @enderror
                     </div>
                     <div class="order-form-group">
@@ -759,6 +759,13 @@
             whatsapp.focus();
             return;
         }
+        if (!/^\d{10,13}$/.test(whatsapp.value.trim())) {
+            event.preventDefault();
+            bukaModal();
+            tampilkanError('Nomor WhatsApp harus 10 sampai 13 angka saja.');
+            whatsapp.focus();
+            return;
+        }
         if (metode.value === 'qris') {
             uang.value = totalPrice;
             uang.readOnly = true;
@@ -776,6 +783,9 @@
 
     filterMenu();
     renderKeranjang();
+    whatsapp?.addEventListener('input', () => {
+        whatsapp.value = whatsapp.value.replace(/\D/g, '').slice(0, 13);
+    });
     @if($errors->any())
         bukaModal();
     @endif

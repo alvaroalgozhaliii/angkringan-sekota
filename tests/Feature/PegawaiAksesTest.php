@@ -147,7 +147,7 @@ class PegawaiAksesTest extends TestCase
             'harga' => 12000,
             'stok' => 8,
             'is_best_seller' => true,
-            'status' => 'tayang',
+            'status' => 'aktif',
             'urutan' => 1,
         ]);
 
@@ -156,8 +156,17 @@ class PegawaiAksesTest extends TestCase
             'kategori' => 'Minuman',
             'harga' => 5000,
             'stok' => 0,
-            'status' => 'tayang',
+            'status' => 'aktif',
             'urutan' => 2,
+        ]);
+
+        Produk::create([
+            'nama' => 'Menu Nonaktif Uji',
+            'kategori' => 'Makanan',
+            'harga' => 9000,
+            'stok' => 5,
+            'status' => 'nonaktif',
+            'urutan' => 3,
         ]);
 
         $response = $this->actingAs($pegawai)->get('/pegawai/kasir')->assertOk()
@@ -177,6 +186,7 @@ class PegawaiAksesTest extends TestCase
             ->assertDontSee('id="checkout-modal"', false)
             ->assertSee('data-nama="nasi kucing"', false)
             ->assertSee('data-nama="es teh"', false)
+            ->assertDontSee('Menu Nonaktif Uji')
             ->assertSee('Terlaris')
             ->assertSee('Stok habis')
             ->assertSee('Menampilkan');
@@ -202,7 +212,7 @@ class PegawaiAksesTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => 12000,
             'stok' => 8,
-            'status' => 'tayang',
+            'status' => 'aktif',
             'is_best_seller' => true,
             'urutan' => 7,
         ]);
@@ -222,6 +232,10 @@ class PegawaiAksesTest extends TestCase
             ->assertSee('data-produk-edit=', false)
             ->assertSee('class="produk-form-grid"', false)
             ->assertSee('Best Seller')
+            ->assertSee('Aktif (muncul di menu)')
+            ->assertSee('Nonaktif (tidak muncul di menu)')
+            ->assertDontSee('Tayang di website')
+            ->assertDontSee('value="tayang"', false)
             ->assertDontSee('id="tambah_is_best_seller"', false)
             ->assertDontSee('Jadikan best seller')
             ->assertDontSee('Hapus best seller')
@@ -240,7 +254,7 @@ class PegawaiAksesTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => 13000,
             'stok' => 9,
-            'status' => 'tayang',
+            'status' => 'aktif',
             'is_best_seller' => 1,
             'urutan' => 99,
         ])->assertRedirect();
@@ -252,7 +266,7 @@ class PegawaiAksesTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => 13000,
             'stok' => 9,
-            'status' => 'tayang',
+            'status' => 'aktif',
             'urutan' => 99,
         ])->assertRedirect();
         $this->assertFalse((bool) $produk->fresh()->is_best_seller);
@@ -261,11 +275,19 @@ class PegawaiAksesTest extends TestCase
         $this->actingAs($pegawai)->patch('/pegawai/produk/'.$produk->id.'/best-seller')->assertNotFound();
 
         $this->actingAs($pegawai)->post('/pegawai/produk', [
-            'nama' => 'Produk Baru Uji',
+            'nama' => 'Produk Tayang Ditolak',
             'kategori' => 'Minuman',
             'harga' => 5000,
             'stok' => 4,
             'status' => 'tayang',
+        ])->assertSessionHasErrors('status');
+
+        $this->actingAs($pegawai)->post('/pegawai/produk', [
+            'nama' => 'Produk Baru Uji',
+            'kategori' => 'Minuman',
+            'harga' => 5000,
+            'stok' => 4,
+            'status' => 'aktif',
             'urutan' => 88,
         ])->assertRedirect();
         $baru = Produk::where('nama', 'Produk Baru Uji')->firstOrFail();

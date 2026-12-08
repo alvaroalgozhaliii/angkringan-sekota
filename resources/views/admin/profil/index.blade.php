@@ -29,7 +29,8 @@
             </div>
             <div class="form-group">
                 <label class="form-label" for="whatsapp">WhatsApp</label>
-                <input type="text" class="form-control" id="whatsapp" name="whatsapp" value="{{ old('whatsapp', $profil->whatsapp) }}">
+                <input type="tel" inputmode="numeric" class="form-control" id="whatsapp" name="whatsapp" minlength="10" maxlength="13" pattern="[0-9]{10,13}" placeholder="081234567890" oninput="this.value=this.value.replace(/\D/g,'').slice(0,13)" value="{{ old('whatsapp', $profil->whatsapp) }}">
+                @error('whatsapp') <div class="field-error">{{ $message }}</div> @enderror
             </div>
             <div class="form-group">
                 <label class="form-label" for="instagram">Instagram</label>
