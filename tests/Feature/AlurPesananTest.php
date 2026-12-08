@@ -414,4 +414,48 @@ class AlurPesananTest extends TestCase
 
         $this->get('/')->assertOk()->assertSee('QRIS (unggah bukti bayar)');
     }
+
+    public function test_halaman_menu_menampilkan_sisa_stok_dan_blokir_stok_habis(): void
+    {
+        $produkTersedia = Produk::create([
+            'nama' => 'Sate Telur Puyuh Test',
+            'kategori' => 'Makanan',
+            'harga' => 4000,
+            'stok' => 7,
+            'status' => 'tayang',
+        ]);
+
+        $produkHabis = Produk::create([
+            'nama' => 'Sate Usus Habis Test',
+            'kategori' => 'Makanan',
+            'harga' => 3000,
+            'stok' => 0,
+            'status' => 'tayang',
+        ]);
+
+        $response = $this->get('/')->assertOk();
+        $response->assertSee('Sisa stok: 7');
+        $response->assertSee('Stok habis');
+        $response->assertSee('aria-label="Sate Usus Habis Test, stok habis"', false);
+        $response->assertDontSee('tambahPesanan('.$produkHabis->id.',', false);
+
+        $this->postJson('/pesanan', [
+            'nama_pengirim' => 'Pelanggan Stok Habis',
+            'nomor_wa' => '081234567890',
+            'items' => json_encode([['id' => $produkHabis->id, 'qty' => 1]]),
+            'metode_pembayaran' => 'tunai',
+            'metode_pengambilan' => 'ambil_di_toko',
+        ])->assertStatus(422)->assertJsonValidationErrors(['items']);
+
+        $this->postJson('/pesanan', [
+            'nama_pengirim' => 'Pelanggan Melebihi Stok',
+            'nomor_wa' => '081234567890',
+            'items' => json_encode([
+                ['id' => $produkTersedia->id, 'qty' => 5],
+                ['id' => $produkTersedia->id, 'qty' => 4],
+            ]),
+            'metode_pembayaran' => 'tunai',
+            'metode_pengambilan' => 'ambil_di_toko',
+        ])->assertStatus(422)->assertJsonValidationErrors(['items']);
+    }
 }

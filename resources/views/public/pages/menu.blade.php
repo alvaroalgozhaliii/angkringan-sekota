@@ -43,6 +43,11 @@
             $pMakanan = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'makanan');
             $pMinuman = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'minuman');
             $pCamilan = $produk->filter(fn($p) => strtolower($p->kategori ?? '') === 'camilan');
+            $kategoriBlok = [
+                ['key' => 'makanan', 'label' => 'Makanan', 'sub' => 'Menu Paling Diburu', 'items' => $pMakanan],
+                ['key' => 'minuman', 'label' => 'Minuman', 'sub' => 'Segar & Menyegarkan', 'items' => $pMinuman],
+                ['key' => 'camilan', 'label' => 'Camilan', 'sub' => 'Tersedia Juga', 'items' => $pCamilan],
+            ];
         @endphp
 
         {{-- Filter Row --}}
@@ -70,98 +75,25 @@
         <div class="menu-empty">🍽️ Menu sedang dipersiapkan. Silakan kunjungi kembali.</div>
         @endif
 
-        {{-- Makanan --}}
-        @if($pMakanan->count())
-        <div class="menu-cat-block" data-kat="makanan">
-            <div class="menu-cat-label">
-                <div class="sub">Menu Paling Diburu</div>
-                <h4><span>Makanan</span></h4>
-            </div>
-            <div class="cards-grid">
-                @foreach($pMakanan as $item)
-                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="makanan">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             loading="lazy">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
+        @foreach($kategoriBlok as $blok)
+            @if($blok['items']->count())
+            <div class="menu-cat-block" data-kat="{{ $blok['key'] }}">
+                <div class="menu-cat-label">
+                    <div class="sub">{{ $blok['sub'] }}</div>
+                    <h4><span>{{ $blok['label'] }}</span></h4>
                 </div>
-                @endforeach
-            </div>
-        </div>
-        @endif
-
-        {{-- Minuman --}}
-        @if($pMinuman->count())
-        <div class="menu-cat-block" data-kat="minuman">
-            <div class="menu-cat-label">
-                <div class="sub">Segar &amp; Menyegarkan</div>
-                <h4><span>Minuman</span></h4>
-            </div>
-            <div class="cards-grid">
-                @foreach($pMinuman as $item)
-                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="minuman">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             loading="lazy">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
+                <div class="cards-grid">
+                    @foreach($blok['items'] as $item)
+                        @include('public.partials.product-card', [
+                            'item' => $item,
+                            'kategori' => $blok['key'],
+                            'showFilterData' => true,
+                        ])
+                    @endforeach
                 </div>
-                @endforeach
             </div>
-        </div>
-        @endif
-
-        {{-- Camilan --}}
-        @if($pCamilan->count())
-        <div class="menu-cat-block" data-kat="camilan">
-            <div class="menu-cat-label">
-                <div class="sub">Tersedia Juga</div>
-                <h4><span>Camilan</span></h4>
-            </div>
-            <div class="cards-grid">
-                @foreach($pCamilan as $item)
-                <div class="product-card" data-nama="{{ strtolower($item->nama) }}" data-kategori="camilan">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             loading="lazy">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-        @endif
+            @endif
+        @endforeach
     </div>
 
     @include('public.partials.footer')

@@ -723,8 +723,11 @@
             box-shadow: 0 4px 18px rgba(0,0,0,0.08);
             border: 1px solid rgba(0,0,0,0.05);
             transition: all 0.28s;
+            display: flex;
+            flex-direction: column;
         }
         .product-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(0,0,0,0.14); }
+        .product-card.is-out:hover { transform: none; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
         .product-card-img {
             width: 100%;
             aspect-ratio: 1;
@@ -742,17 +745,46 @@
             transition: transform 0.35s ease;
             filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12));
         }
+        .product-card.is-out .product-card-img img {
+            opacity: 0.72;
+            filter: grayscale(25%) drop-shadow(0 6px 14px rgba(0,0,0,0.08));
+        }
         .product-card:hover .product-card-img img {
             transform: scale(1.08) translateY(-2px);
         }
-        .product-card-body { padding: clamp(0.7rem, 2.5vw, 0.9rem) clamp(0.75rem, 2.5vw, 1rem); }
-        .product-card-name { font-size: clamp(0.78rem, 2.2vw, 0.88rem); font-weight: 600; color: var(--text-dark); margin-bottom: 0.4rem; line-height: 1.3; overflow-wrap: anywhere; }
+        .product-card.is-out:hover .product-card-img img {
+            transform: none;
+        }
+        .product-card-body {
+            padding: clamp(0.7rem, 2.5vw, 0.9rem) clamp(0.75rem, 2.5vw, 1rem);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card-name { font-size: clamp(0.78rem, 2.2vw, 0.88rem); font-weight: 600; color: var(--text-dark); margin-bottom: 0.3rem; line-height: 1.3; overflow-wrap: anywhere; }
+        .product-card-stock {
+            font-size: clamp(0.72rem, 1.8vw, 0.78rem);
+            font-weight: 500;
+            color: #57534E;
+            line-height: 1.35;
+            margin-bottom: 0.45rem;
+            overflow-wrap: anywhere;
+        }
+        .product-card-stock.is-low {
+            color: #9A3412;
+            font-weight: 600;
+        }
+        .product-card-stock.is-out {
+            color: #B91C1C;
+            font-weight: 600;
+        }
         .product-card-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: clamp(0.4rem, 1.5vw, 0.5rem);
-            margin-top: 0.6rem;
+            margin-top: auto;
+            padding-top: 0.25rem;
             flex-wrap: wrap;
         }
         .product-card-price {
@@ -785,17 +817,25 @@
             gap: 0.25rem;
             text-align: center;
         }
-        .btn-pesan-item:hover {
+        .btn-pesan-item:hover:not(:disabled) {
             background: var(--red);
             color: var(--white);
             transform: scale(1.04);
             box-shadow: 0 4px 12px rgba(200,16,46,0.25);
         }
-        .btn-pesan-item:active { transform: scale(0.96); }
+        .btn-pesan-item:active:not(:disabled) { transform: scale(0.96); }
         .btn-pesan-item.added {
             background: #059669;
             color: #fff;
             border-color: #059669;
+        }
+        .btn-pesan-item:disabled {
+            background: #F3F4F6;
+            color: #4B5563;
+            border-color: #D1D5DB;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
 
         /* ── FLOATING CART BAR ── */
@@ -1006,10 +1046,20 @@
             font-size: 0.85rem;
             transition: all 0.15s;
         }
-        .btn-qty:hover {
+        .btn-qty:hover:not(:disabled) {
             background: var(--red);
             border-color: var(--red);
             color: #fff;
+        }
+        .btn-qty:focus-visible {
+            outline: 2px solid var(--red);
+            outline-offset: 2px;
+        }
+        .btn-qty:disabled {
+            background: #F3F4F6;
+            color: #6B7280;
+            border-color: #E5E7EB;
+            cursor: not-allowed;
         }
         .order-qty-val {
             font-size: 0.85rem;
@@ -3712,6 +3762,74 @@
 //  SISTEM KERANJANG & PEMESANAN MENU
 // =============================================
 let keranjang = {};
+const produkStokMap = @json($produk->pluck('stok', 'id')->map(fn ($stok) => max(0, (int) $stok)));
+
+// Menangani escape HTML sederhana untuk teks item di DOM.
+
+function escapeHtml(text) {
+    return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Mengambil sisa stok produk dari peta stok atau atribut kartu.
+
+function getStokProduk(id, el) {
+    const key = String(id);
+    if (Object.prototype.hasOwnProperty.call(produkStokMap, key)) {
+        return Math.max(0, Number(produkStokMap[key]) || 0);
+    }
+    const card = el ? el.closest('.product-card') : document.querySelector(`.product-card[data-produk-id="${key}"]`);
+    if (card && card.dataset.stok !== undefined) {
+        return Math.max(0, Number(card.dataset.stok) || 0);
+    }
+    return 0;
+}
+
+// Menyinkronkan tampilan sisa stok dan status tombol pesan pada semua kartu menu.
+
+function syncMenuStockCards() {
+    document.querySelectorAll('.product-card[data-produk-id]').forEach(card => {
+        const id = card.dataset.produkId;
+        const stok = Math.max(0, Number(card.dataset.stok ?? produkStokMap[id] ?? 0) || 0);
+        const qtyInCart = keranjang[id] ? keranjang[id].qty : 0;
+        const habis = stok <= 0;
+        const penuh = !habis && qtyInCart >= stok;
+        const stokMenipis = !habis && stok <= 5;
+
+        card.classList.toggle('is-out', habis);
+
+        const stockEl = card.querySelector('[data-stock-label]');
+        if (stockEl) {
+            stockEl.classList.toggle('is-out', habis);
+            stockEl.classList.toggle('is-low', !habis && (stokMenipis || penuh));
+            if (habis) {
+                stockEl.textContent = 'Stok habis';
+            } else if (!penuh && qtyInCart > 0) {
+                stockEl.textContent = `Sisa stok: ${stok} (${qtyInCart} di keranjang)`;
+            } else {
+                stockEl.textContent = `Sisa stok: ${stok}`;
+            }
+        }
+
+        const btn = card.querySelector('.btn-pesan-item');
+        if (btn) {
+            btn.disabled = habis || penuh;
+            if (!btn.classList.contains('added')) {
+                if (habis) {
+                    btn.textContent = 'Habis';
+                } else if (penuh) {
+                    btn.textContent = 'Beli';
+                } else {
+                    btn.textContent = '+ Pesan';
+                }
+            }
+        }
+    });
+}
 
 // Memformat Rupiah.
 
@@ -3721,22 +3839,40 @@ function formatRupiah(angka) {
 
 // Menangani tambah Pesanan.
 
-function tambahPesanan(id, nama, harga, kategori, btnEl) {
+function tambahPesanan(id, nama, harga, kategori, btnEl, stokArg) {
+    const stok = stokArg !== undefined ? Math.max(0, Number(stokArg) || 0) : getStokProduk(id, btnEl);
+    if (stok <= 0) {
+        showToast('⚠️ Stok ' + nama + ' sudah habis.');
+        syncMenuStockCards();
+        return;
+    }
+
+    const qtySaatIni = keranjang[id] ? keranjang[id].qty : 0;
+    if (qtySaatIni >= stok) {
+        showToast('⚠️ Sisa stok ' + nama + ' hanya ' + stok + '.');
+        syncMenuStockCards();
+        return;
+    }
+
     if (!keranjang[id]) {
-        keranjang[id] = { id, nama, harga, kategori, qty: 1 };
+        keranjang[id] = { id, nama, harga, kategori, stok, qty: 1 };
     } else {
+        keranjang[id].stok = stok;
         keranjang[id].qty++;
     }
 
     // Feedback tombol
     if (btnEl) {
-        const origText = btnEl.innerHTML;
+        if (btnEl._addedTimer) {
+            clearTimeout(btnEl._addedTimer);
+        }
         btnEl.classList.add('added');
-        btnEl.innerHTML = '✓ ' + keranjang[id].qty + 'x';
-        setTimeout(() => {
+        btnEl.textContent = '✓ ' + keranjang[id].qty + 'x';
+        btnEl._addedTimer = setTimeout(() => {
             btnEl.classList.remove('added');
-            btnEl.innerHTML = '+ Pesan';
-        }, 1000);
+            btnEl._addedTimer = null;
+            syncMenuStockCards();
+        }, 900);
     }
 
     renderKeranjang();
@@ -3747,6 +3883,15 @@ function tambahPesanan(id, nama, harga, kategori, btnEl) {
 
 function ubahQty(id, delta) {
     if (!keranjang[id]) return;
+    const stok = getStokProduk(id);
+    keranjang[id].stok = stok;
+
+    if (delta > 0 && keranjang[id].qty + delta > stok) {
+        showToast('⚠️ Stok ' + keranjang[id].nama + ' tersisa ' + stok + '.');
+        renderKeranjang();
+        return;
+    }
+
     keranjang[id].qty += delta;
     if (keranjang[id].qty <= 0) {
         delete keranjang[id];
@@ -3830,6 +3975,7 @@ function renderKeranjang() {
     if (totalQty === 0) {
         container.innerHTML = '<div class="order-empty-state">🍽️ Belum ada menu yang dipilih.<br><span style="font-size:0.8rem;color:#888;">Silakan klik "+ Pesan" pada menu makanan atau minuman.</span></div>';
         btnOrderSystem.disabled = true;
+        syncMenuStockCards();
         return;
     }
 
@@ -3838,24 +3984,28 @@ function renderKeranjang() {
     let html = '';
     for (const id in keranjang) {
         const item = keranjang[id];
+        const stok = getStokProduk(item.id);
+        item.stok = stok;
         const subtotal = item.harga * item.qty;
+        const atMax = item.qty >= stok;
         html += `
             <div class="order-item-row">
                 <div class="order-item-info">
-                    <div class="order-item-name">${item.nama}</div>
-                    <div class="order-item-price">${formatRupiah(item.harga)}</div>
+                    <div class="order-item-name">${escapeHtml(item.nama)}</div>
+                    <div class="order-item-price">${formatRupiah(item.harga)} · Sisa stok: ${stok}</div>
                 </div>
                 <div class="order-qty-control">
-                    <button type="button" class="btn-qty" onclick="ubahQty(${item.id}, -1)">−</button>
+                    <button type="button" class="btn-qty" onclick="ubahQty(${item.id}, -1)" aria-label="Kurangi jumlah ${escapeHtml(item.nama)}">−</button>
                     <span class="order-qty-val">${item.qty}</span>
-                    <button type="button" class="btn-qty" onclick="ubahQty(${item.id}, 1)">+</button>
+                    <button type="button" class="btn-qty" onclick="ubahQty(${item.id}, 1)" ${atMax ? 'disabled aria-label="Batas stok tercapai"' : `aria-label="Tambah jumlah ${escapeHtml(item.nama)}"`}>+</button>
                 </div>
                 <div class="order-item-subtotal">${formatRupiah(subtotal)}</div>
-                <button type="button" class="btn-del-item" onclick="hapusItem(${item.id})" title="Hapus">✕</button>
+                <button type="button" class="btn-del-item" onclick="hapusItem(${item.id})" title="Hapus" aria-label="Hapus ${escapeHtml(item.nama)}">✕</button>
             </div>
         `;
     }
     container.innerHTML = html;
+    syncMenuStockCards();
 }
 
 // Mengatur ulang Modal Pesanan.

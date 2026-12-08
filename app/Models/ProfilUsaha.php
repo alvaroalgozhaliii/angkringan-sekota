@@ -55,7 +55,7 @@ class ProfilUsaha extends Model
         return self::firstOrCreate(['id' => 1], [
             'nama_usaha' => 'Angkringan Sekota Tulungagung',
             'whatsapp' => '0812-3456-7890',
-            'instagram' => '@angkringan.sekota',
+            'instagram' => '@angkringan_sekota',
             'facebook' => 'Angkringan Sekota',
             'tiktok' => '@angkringan.sekota',
             'alamat' => 'Tulungagung, Jawa Timur',

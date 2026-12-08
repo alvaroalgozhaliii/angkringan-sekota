@@ -325,7 +325,7 @@ INSERT INTO `site_settings` (`key`, `value`, `type`, `label`, `created_at`, `upd
   ('phone',            '+62 812-3456-7890',                                                  'text',  'Nomor Telepon',     NOW(), NOW()),
   ('whatsapp',         '6281234567890',                                                      'text',  'Nomor WhatsApp',    NOW(), NOW()),
   ('email',            'halo@angkringansekota.id',                                           'text',  'Email',             NOW(), NOW()),
-  ('instagram',        '@angkringansekota',                                                  'text',  'Instagram',         NOW(), NOW()),
+  ('instagram',        '@angkringan_sekota',                                                  'text',  'Instagram',         NOW(), NOW()),
   ('facebook',         'Angkringan Sekota',                                                  'text',  'Facebook',          NOW(), NOW()),
   ('tiktok',           '@angkringansekota',                                                  'text',  'TikTok',            NOW(), NOW()),
   ('maps_link',        'https://maps.google.com',                                            'text',  'Link Google Maps',  NOW(), NOW()),

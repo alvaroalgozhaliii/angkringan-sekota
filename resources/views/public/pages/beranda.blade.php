@@ -168,26 +168,10 @@
 
             <div class="cards-grid">
                 @forelse($produk->take(6) as $item)
-                <div class="product-card">
-                    <div class="product-card-img">
-                        <img src="{{ $item->gambar_url }}"
-                             alt="{{ $item->nama }}"
-                             width="400"
-                             height="400"
-                             loading="lazy"
-                             decoding="async">
-                    </div>
-                    <div class="product-card-body">
-                        <div class="product-card-name">{{ $item->nama }} @if($item->is_best_seller)<span title="Best Seller">⭐</span>@endif</div>
-                        @if($item->stok <= 0)<div class="hint" style="color:#B91C1C">Stok habis</div>@endif
-                        <div class="product-card-footer">
-                            <span class="product-card-price">Rp{{ number_format($item->harga, 0, ',', '.') }}</span>
-                            <button type="button" class="btn-pesan-item" @if($item->stok <= 0) disabled style="opacity:.5;cursor:not-allowed" @else onclick="tambahPesanan({{ $item->id }}, '{{ addslashes($item->nama) }}', {{ $item->harga }}, '{{ $item->kategori }}', this)" @endif>
-                                {{ $item->stok <= 0 ? 'Habis' : '+ Pesan' }}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                    @include('public.partials.product-card', [
+                        'item' => $item,
+                        'showFilterData' => false,
+                    ])
                 @empty
                 <div class="home-empty-menu">
                     Menu sedang dipersiapkan. Silakan cek lagi nanti, atau langsung mampir ke warung.

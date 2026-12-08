@@ -59,16 +59,27 @@ class PesananPublikController extends Controller
             throw ValidationException::withMessages(['items' => 'Pilih minimal satu menu.']);
         }
 
-        $ringkasan = collect();
+        $jumlahPerProduk = [];
         foreach ($items as $item) {
             $id = (int) ($item['id'] ?? 0);
             $qty = (int) ($item['qty'] ?? 0);
-            $produk = Produk::find($id);
-            if (! $produk || $qty < 1 || $qty > 999) {
+            if ($id < 1 || $qty < 1 || $qty > 999) {
                 throw ValidationException::withMessages(['items' => 'Menu yang dipilih tidak valid.']);
             }
-            if ($produk->stok < $qty) {
-                throw ValidationException::withMessages(['items' => 'Stok '.$produk->nama.' tidak mencukupi.']);
+            $jumlahPerProduk[$id] = ($jumlahPerProduk[$id] ?? 0) + $qty;
+        }
+
+        $ringkasan = collect();
+        foreach ($jumlahPerProduk as $id => $qty) {
+            $produk = Produk::find($id);
+            if (! $produk || $produk->status !== 'tayang' || $qty > 999) {
+                throw ValidationException::withMessages(['items' => 'Menu yang dipilih tidak valid atau sedang tidak tersedia.']);
+            }
+            if ((int) $produk->stok <= 0) {
+                throw ValidationException::withMessages(['items' => 'Stok '.$produk->nama.' sudah habis.']);
+            }
+            if ((int) $produk->stok < $qty) {
+                throw ValidationException::withMessages(['items' => 'Stok '.$produk->nama.' tersisa '.$produk->stok.'.']);
             }
             $ringkasan->push([
                 'produk' => $produk,

@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
         DB::table('profil_usaha')->insert([
             'nama_usaha' => 'Angkringan Sekota Tulungagung',
             'whatsapp' => '0812-3456-7890',
-            'instagram' => '@angkringan.sekota',
+            'instagram' => '@angkringan_sekota',
             'facebook' => 'Angkringan Sekota',
             'alamat' => 'Jl. Raya Tulungagung, Jawa Timur',
             'teks_tentang_kami' => 'Angkringan Sekota hadir dari kecintaan kami pada suasana sederhana, rasa yang jujur, dan obrolan yang tak ada habisnya. Kami menyajikan menu khas angkringan dengan cita rasa autentik yang terjangkau.',
