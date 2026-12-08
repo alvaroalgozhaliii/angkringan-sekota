@@ -62,8 +62,7 @@
         <div id="menuNoResults" class="menu-empty-state" style="display:none;">
             <div class="empty-icon">🍽️🔍</div>
             <h4>Menu Tidak Ditemukan</h4>
-            <p>Tidak ada hidangan yang cocok dengan pencarian "<strong id="searchQueryEcho"></strong>".</p>
-            <button type="button" class="btn-reset-filter" onclick="resetMenuFilters()">Reset Filter</button>
+            <p>Tidak ada hidangan yang cocok dengan pencarian "<strong id="searchQueryEcho"></strong>".</p>gi
         </div>
 
         @if($produk->isEmpty())

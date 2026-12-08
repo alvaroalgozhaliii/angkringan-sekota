@@ -10,7 +10,7 @@
     $id = fn (string $field) => $prefix.$field;
     $kategoriPilihan = ['Makanan', 'Minuman', 'Camilan'];
     $kategoriSaatIni = $nilai('kategori', $produk?->kategori ?? 'Makanan');
-    $statusSaatIni = $nilai('status', $produk?->status ?? 'tayang');
+    $statusSaatIni = $nilai('status', $produk?->status ?? 'aktif');
 @endphp
 
 <div class="produk-form-grid">
@@ -36,7 +36,7 @@
     <div class="form-group">
         <label class="form-label" for="{{ $id('status') }}">Status</label>
         <select id="{{ $id('status') }}" name="status" class="form-control">
-            @foreach(['tayang' => 'Tayang di website', 'aktif' => 'Aktif', 'nonaktif' => 'Nonaktif'] as $value => $label)
+            @foreach(['aktif' => 'Aktif (muncul di menu)', 'nonaktif' => 'Nonaktif (tidak muncul di menu)'] as $value => $label)
                 <option value="{{ $value }}" {{ $statusSaatIni === $value ? 'selected' : '' }}>{{ $label }}</option>
             @endforeach
         </select>

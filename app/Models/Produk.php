@@ -20,14 +20,21 @@ class Produk extends Model
         'urutan' => 'integer',
     ];
 
-    // Menyaring Tayang.
+    // Menyaring Aktif.
 
-    public function scopeTayang($query)
+    public function scopeAktif($query)
     {
-        return $query->where('status', 'tayang')
+        return $query->where('status', 'aktif')
             ->orderByDesc('is_best_seller')
             ->orderBy('urutan')
             ->orderBy('id');
+    }
+
+    // Alias kompatibilitas untuk scopeAktif.
+
+    public function scopeTayang($query)
+    {
+        return $this->scopeAktif($query);
     }
 
     // Mengambil Harga Format Attribute.

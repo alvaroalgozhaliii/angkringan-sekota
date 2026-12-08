@@ -12,7 +12,7 @@ class KasirController extends PegawaiController
     // Menampilkan.
     public function index()
     {
-        $produk = Produk::tayang()->orderBy('nama')->get();
+        $produk = Produk::aktif()->orderBy('nama')->get();
 
         return view('pegawai.kasir.index', compact('produk'));
     }
@@ -23,7 +23,7 @@ class KasirController extends PegawaiController
     {
         $data = $request->validate([
             'nama_pelanggan' => 'required|string|max:100',
-            'nomor_wa' => 'required|string|max:30',
+            'nomor_wa' => ['required', 'string', 'regex:/^[0-9]{10,13}$/'],
             'catatan' => 'nullable|string|max:500',
             'items' => 'required|string',
             'metode_pembayaran' => 'required|in:tunai,qris',
@@ -31,6 +31,7 @@ class KasirController extends PegawaiController
         ], [
             'nama_pelanggan.required' => 'Nama pelanggan wajib diisi.',
             'nomor_wa.required' => 'Nomor WhatsApp wajib diisi.',
+            'nomor_wa.regex' => 'Nomor WhatsApp harus terdiri dari 10 sampai 13 angka saja.',
             'items.required' => 'Pilih minimal satu menu.',
             'metode_pembayaran.required' => 'Metode pembayaran wajib dipilih.',
             'uang_diterima.required' => 'Nominal uang diterima wajib diisi.',

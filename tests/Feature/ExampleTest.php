@@ -55,7 +55,7 @@ class ExampleTest extends TestCase
             'kategori' => 'Camilan',
             'harga' => 5000,
             'stok' => 10,
-            'status' => 'tayang',
+            'status' => 'aktif',
             'urutan' => 99,
         ]);
 

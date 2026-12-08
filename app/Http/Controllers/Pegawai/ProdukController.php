@@ -25,7 +25,7 @@ class ProdukController extends PegawaiController
         if ($request->filled('kategori')) {
             $query->where('kategori', 'like', '%'.trim($request->kategori).'%');
         }
-        if ($request->filled('status') && in_array($request->status, ['tayang', 'aktif', 'nonaktif'], true)) {
+        if ($request->filled('status') && in_array($request->status, ['aktif', 'nonaktif'], true)) {
             $query->where('status', $request->status);
         }
         if ($request->boolean('stok_menipis')) {
@@ -126,7 +126,7 @@ class ProdukController extends PegawaiController
             'kategori' => 'nullable|string|max:100',
             'harga' => 'required|numeric|min:0|max:999999999',
             'stok' => 'required|integer|min:0|max:999999',
-            'status' => 'required|in:tayang,aktif,nonaktif',
+            'status' => 'required|in:aktif,nonaktif',
             'is_best_seller' => 'nullable|boolean',
             'deskripsi' => 'nullable|string|max:2000',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:'.UploadGambar::UKURAN_MAKSIMAL,

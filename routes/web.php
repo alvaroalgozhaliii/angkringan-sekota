@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Route;
 // ============================================================
 Route::get('/', function () {
     $profil = ProfilUsaha::getSingleton();
-    $produk = Produk::tayang()->get();
+    $produk = Produk::aktif()->get();
     $ulasan = Testimonial::aktif()->terbaru()->get();
     $banners = Banner::aktif()->get();
     $pengaturanTransaksi = PengaturanTransaksi::current();

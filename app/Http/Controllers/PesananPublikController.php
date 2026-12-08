@@ -22,7 +22,7 @@ class PesananPublikController extends Controller
     {
         $data = $request->validate([
             'nama_pengirim' => 'required|string|max:100',
-            'nomor_wa' => 'required|string|max:30',
+            'nomor_wa' => ['required', 'string', 'regex:/^[0-9]{10,13}$/'],
             'email' => 'nullable|email|max:255',
             'items' => 'required|string',
             'metode_pembayaran' => 'required|in:tunai,qris',
@@ -32,6 +32,7 @@ class PesananPublikController extends Controller
         ], [
             'nama_pengirim.required' => 'Nama pemesan wajib diisi.',
             'nomor_wa.required' => 'Nomor WhatsApp wajib diisi untuk verifikasi pesanan.',
+            'nomor_wa.regex' => 'Nomor WhatsApp harus terdiri dari 10 sampai 13 angka saja.',
             'items.required' => 'Pilih minimal satu menu.',
             'metode_pembayaran.in' => 'Metode pembayaran tidak valid.',
             'metode_pengambilan.in' => 'Cara pesanan tidak valid.',
@@ -179,7 +180,7 @@ class PesananPublikController extends Controller
     {
         $data = $request->validate([
             'nomor_transaksi' => 'required|string|max:50',
-            'telepon' => 'required|string|max:30',
+            'telepon' => ['required', 'string', 'regex:/^[0-9]{10,13}$/'],
             'bukti_pembayaran' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], [
             'bukti_pembayaran.required' => 'Bukti bayar wajib diunggah.',
@@ -187,6 +188,7 @@ class PesananPublikController extends Controller
             'bukti_pembayaran.mimes' => 'Format gambar harus JPG, PNG, atau WebP.',
             'bukti_pembayaran.max' => 'Ukuran gambar maksimal 2 MB.',
             'telepon.required' => 'Nomor WhatsApp pemesan wajib diisi.',
+            'telepon.regex' => 'Nomor WhatsApp harus terdiri dari 10 sampai 13 angka saja.',
         ]);
 
         if ($transaksi->nomor_transaksi !== $data['nomor_transaksi']
