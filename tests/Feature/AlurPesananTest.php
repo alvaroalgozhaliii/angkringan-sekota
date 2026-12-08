@@ -441,7 +441,7 @@ class AlurPesananTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => 4000,
             'stok' => 7,
-            'status' => 'tayang',
+            'status' => 'aktif',
         ]);
 
         $produkHabis = Produk::create([
@@ -449,7 +449,15 @@ class AlurPesananTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => 3000,
             'stok' => 0,
-            'status' => 'tayang',
+            'status' => 'aktif',
+        ]);
+
+        $produkNonaktif = Produk::create([
+            'nama' => 'Menu Nonaktif Test',
+            'kategori' => 'Makanan',
+            'harga' => 5000,
+            'stok' => 5,
+            'status' => 'nonaktif',
         ]);
 
         $response = $this->get('/')->assertOk();
@@ -457,6 +465,14 @@ class AlurPesananTest extends TestCase
         $response->assertSee('Stok habis');
         $response->assertSee('aria-label="Sate Usus Habis Test, stok habis"', false);
         $response->assertDontSee('tambahPesanan('.$produkHabis->id.',', false);
+
+        $this->postJson('/pesanan', [
+            'nama_pengirim' => 'Pelanggan Nonaktif',
+            'nomor_wa' => '081234567890',
+            'items' => json_encode([['id' => $produkNonaktif->id, 'qty' => 1]]),
+            'metode_pembayaran' => 'tunai',
+            'metode_pengambilan' => 'ambil_di_toko',
+        ])->assertStatus(422)->assertJsonValidationErrors(['items']);
 
         $this->postJson('/pesanan', [
             'nama_pengirim' => 'Pelanggan Stok Habis',
@@ -476,5 +492,56 @@ class AlurPesananTest extends TestCase
             'metode_pembayaran' => 'tunai',
             'metode_pengambilan' => 'ambil_di_toko',
         ])->assertStatus(422)->assertJsonValidationErrors(['items']);
+
+        $this->postJson('/pesanan', [
+            'nama_pengirim' => 'Pelanggan Valid',
+            'nomor_wa' => '081234567890',
+            'items' => json_encode([['id' => $produkTersedia->id, 'qty' => 2]]),
+            'metode_pembayaran' => 'tunai',
+            'metode_pengambilan' => 'ambil_di_toko',
+        ])->assertOk()->assertJsonPath('success', true);
+    }
+
+    public function test_waktu_pesanan_menggunakan_wib(): void
+    {
+        $this->assertSame('Asia/Jakarta', config('app.timezone'));
+
+        PengaturanTransaksi::current()->update([
+            'tunai_aktif' => true,
+            'qris_aktif' => false,
+            'pengiriman_aktif' => false,
+            'ambil_di_toko_aktif' => true,
+        ]);
+
+        $produk = Produk::create([
+            'nama' => 'Es Teh WIB',
+            'kategori' => 'Minuman',
+            'harga' => 4000,
+            'stok' => 5,
+            'status' => 'aktif',
+        ]);
+
+        $response = $this->postJson('/pesanan', [
+            'nama_pengirim' => 'Pelanggan WIB',
+            'nomor_wa' => '081234567890',
+            'items' => json_encode([['id' => $produk->id, 'qty' => 1]]),
+            'metode_pembayaran' => 'tunai',
+            'metode_pengambilan' => 'ambil_di_toko',
+        ])->assertOk();
+
+        $nomor = $response->json('nomor_transaksi');
+        $transaksi = Transaksi::where('nomor_transaksi', $nomor)->firstOrFail();
+
+        $this->assertSame('Asia/Jakarta', $transaksi->created_at->timezoneName);
+        $this->assertStringEndsWith(' WIB', $transaksi->formatted_waktu);
+        $this->assertStringEndsWith(' WIB', $transaksi->formatted_tanggal_waktu);
+
+        $this->get('/cek-pesanan?nomor='.$nomor)
+            ->assertOk()
+            ->assertSee($transaksi->formatted_tanggal_waktu);
+
+        $this->get('/nota-pesanan?nomor='.$nomor)
+            ->assertOk()
+            ->assertSee($transaksi->formatted_tanggal_waktu);
     }
 }

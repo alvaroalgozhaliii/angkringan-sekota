@@ -85,13 +85,17 @@
         }
 
         html,
-        body {
+        body,
+        * {
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
         html::-webkit-scrollbar,
-        body::-webkit-scrollbar {
+        body::-webkit-scrollbar,
+        *::-webkit-scrollbar {
             display: none;
+            width: 0;
+            height: 0;
         }
 
         body {
@@ -2561,20 +2565,13 @@
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
         .reviews-feed-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .reviews-feed-scroll::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.03);
-            border-radius: 10px;
-        }
-        .reviews-feed-scroll::-webkit-scrollbar-thumb {
-            background: rgba(200, 16, 46, 0.2);
-            border-radius: 10px;
-        }
-        .reviews-feed-scroll::-webkit-scrollbar-thumb:hover {
-            background: var(--red);
+            display: none;
+            width: 0;
+            height: 0;
         }
 
         .review-item-card {

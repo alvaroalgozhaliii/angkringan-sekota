@@ -39,13 +39,16 @@
             display: none;
             margin: 0;
         }
-        html, body {
+        html, body, * {
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
         html::-webkit-scrollbar,
-        body::-webkit-scrollbar {
+        body::-webkit-scrollbar,
+        *::-webkit-scrollbar {
             display: none;
+            width: 0;
+            height: 0;
         }
         body {
             margin: 0;
@@ -426,7 +429,7 @@
         </div>
 
         @if($bisaUnggah && $transaksi->batas_bayar_at)
-            <div class="alert warn"><span>⏳</span><div>Selesaikan pembayaran sebelum <strong>{{ $transaksi->batas_bayar_at->translatedFormat('d M Y, H:i') }}</strong> (<span id="sisaWaktu" aria-live="polite">menunggu...</span>).</div></div>
+            <div class="alert warn"><span>⏳</span><div>Selesaikan pembayaran sebelum <strong>{{ $transaksi->batas_bayar_at->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y, H:i') }} WIB</strong> (<span id="sisaWaktu" aria-live="polite">menunggu...</span>).</div></div>
         @endif
         @if($status === \App\Support\OrderStatus::MENUNGGU_PEMBAYARAN && ! $qris)
             <div class="alert info"><span>🕒</span><div>Pesanan tunai Anda sudah masuk. Silakan lunasi di kasir saat pengambilan atau pengiriman.</div></div>
@@ -499,7 +502,7 @@
                                 <div class="timeline-dot">•</div>
                                 <div class="timeline-title">{{ $notif->judul }}</div>
                                 <div class="timeline-message">{{ $notif->pesan }}</div>
-                                <div class="timeline-meta">{{ $notif->created_at?->translatedFormat('d M Y, H:i') }}</div>
+                                <div class="timeline-meta">{{ $notif->created_at ? $notif->created_at->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y, H:i').' WIB' : '-' }}</div>
                             </li>
                         @empty
                             <li><div class="timeline-message">Belum ada riwayat status.</div></li>
@@ -525,7 +528,7 @@
                                 <div class="info-list">
                                     <div class="info-row"><span>Merchant</span><strong>{{ $pengaturan->qris_nama_merchant ?: '-' }}</strong></div>
                                     <div class="info-row"><span>Nominal</span><strong>{{ $transaksi->formatted_total }}</strong></div>
-                                    <div class="info-row"><span>Batas bayar</span><strong>{{ $transaksi->batas_bayar_at?->translatedFormat('d M Y, H:i') ?: '-' }}</strong></div>
+                                    <div class="info-row"><span>Batas bayar</span><strong>{{ $transaksi->batas_bayar_at ? $transaksi->batas_bayar_at->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y, H:i').' WIB' : '-' }}</strong></div>
                                 </div>
                                 <form id="formUnggahBukti" method="POST" action="{{ route('pesanan.bukti', $transaksi) }}" enctype="multipart/form-data">
                                     @csrf

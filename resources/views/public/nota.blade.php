@@ -11,6 +11,8 @@
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; display: none; margin: 0; }
         html, body { margin: 0; padding: 0; background: #fff; }
+        html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }
         body { color: #111; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.45; }
         .print-bar { display: flex; justify-content: center; padding: 12px; font-family: Arial, sans-serif; }
         .print-btn {

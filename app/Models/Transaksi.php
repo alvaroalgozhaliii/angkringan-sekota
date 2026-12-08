@@ -168,14 +168,14 @@ class Transaksi extends Model
 
     public function getFormattedWaktuAttribute(): string
     {
-        return $this->created_at ? $this->created_at->format('H:i') : '-';
+        return $this->created_at ? $this->created_at->timezone('Asia/Jakarta')->format('H:i').' WIB' : '-';
     }
 
     // Mengambil Formatted Tanggal Waktu Attribute.
 
     public function getFormattedTanggalWaktuAttribute(): string
     {
-        return $this->created_at ? $this->created_at->translatedFormat('d M Y, H:i') : '-';
+        return $this->created_at ? $this->created_at->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y, H:i').' WIB' : '-';
     }
 
     /**

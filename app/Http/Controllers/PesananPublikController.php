@@ -73,7 +73,7 @@ class PesananPublikController extends Controller
         $ringkasan = collect();
         foreach ($jumlahPerProduk as $id => $qty) {
             $produk = Produk::find($id);
-            if (! $produk || $produk->status !== 'tayang' || $qty > 999) {
+            if (! $produk || $produk->status !== 'aktif' || $qty > 999) {
                 throw ValidationException::withMessages(['items' => 'Menu yang dipilih tidak valid atau sedang tidak tersedia.']);
             }
             if ((int) $produk->stok <= 0) {
